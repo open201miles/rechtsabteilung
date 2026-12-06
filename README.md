@@ -233,20 +233,20 @@ EU AI Act self-classification: see [`docs/ai-act-note.md`](docs/ai-act-note.md).
 |---|---|---|
 | **`ellmos-ai`** | Core AI infrastructure organization and MCP server collective | [ellmos-ai](https://github.com/ellmos-ai) |
 | **`open-bricks`** | Umbrella open-source developer tooling and desktop ecosystem | [open-bricks](https://github.com/open-bricks) |
-| **`policy-registry`** | Cross-agent governance policy management and signed delegation authority | [policy-registry](https://github.com/ellmos-ai/policy-registry) |
-| **`anonymizer`** | Fail-closed document pseudonymization library for privacy-first pre-processing | [anonymizer](https://github.com/ellmos-ai/anonymizer) |
-| **`lock-master`** | Multi-agent concurrency coordination and project locking system | [lock-master](https://github.com/ellmos-ai/lock-master) |
+| **`policy-registry`** | Cross-agent governance policy management and signed delegation authority | [policy-registry](https://github.com/open201miles/policy-registry) |
+| **`anonymizer`** | Fail-closed document pseudonymization library for privacy-first pre-processing | [anonymizer](https://github.com/open201miles/anonymizer) |
+| **`lock-master`** | Multi-agent concurrency coordination and project locking system | [lock-master](https://github.com/open201miles/lock-master) |
 | **`automation-master`** | Event-sourced credit and reservation management for autonomous background agents | [automation-master](https://github.com/dev-bricks/automation-master) |
-| **`system-gap-master`** | Multi-agent gap detection, policy enforcement, and repository hygiene auditing | [system-gap-master](https://github.com/ellmos-ai/system-gap-master) |
+| **`system-gap-master`** | Multi-agent gap detection, policy enforcement, and repository hygiene auditing | [system-gap-master](https://github.com/open201miles/system-gap-master) |
 | **`companion-for-agy`** | Headless CLI runner, PTY lifecycle supervision, and diagnostic session recording | [companion-for-agy](https://github.com/ellmos-ai/companion-for-agy) |
-| **`gardener`** | Ephemeral, sandboxed tool runner and local SQLite knowledgebase repository | [gardener](https://github.com/ellmos-ai/gardener) |
-| **`marblerun`** | Multi-agent turn-based tactical orchestration and worker handoff engine | [marblerun](https://github.com/ellmos-ai/marblerun) |
-| **`report-forge`** | Domain-neutral core engine for formatted report generation pipelines | [report-forge](https://github.com/ellmos-ai/report-forge) |
-| **`steuer-assistent`** | Standalone tool for self-application tax expense documentation and orientation | [steuer-assistent](https://github.com/ellmos-ai/steuer-assistent) |
+| **`gardener`** | Ephemeral, sandboxed tool runner and local SQLite knowledgebase repository | [gardener](https://github.com/open201miles/gardener) |
+| **`marblerun`** | Multi-agent turn-based tactical orchestration and worker handoff engine | [marblerun](https://github.com/open201miles/marblerun) |
+| **`report-forge`** | Domain-neutral core engine for formatted report generation pipelines | [report-forge](https://github.com/open201miles/report-forge) |
+| **`steuer-assistent`** | Standalone tool for self-application tax expense documentation and orientation | [steuer-assistent](https://github.com/open201miles/steuer-assistent) |
 
 ### FolderHome consumer (pinned source)
 
-At FolderHome source commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c), the `law-checker` component pins this repository at [revision a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2). Its bridge validates the pinned `pyproject.toml`, module manifest, and local registry configuration without importing the law-checker agent workflow or exposing a legal-review API. The qualification reports no network invocation. The component manifest declares `legal.registry.read` without a gate and `legal.orientation.handoff` with a gate; neither declares side effects. This documents local metadata qualification and a separately gated handoff, not a legal assessment or a compatibility guarantee for later revisions.
+At FolderHome source commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c), the `law-checker` component pins this repository at [revision a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2). Its bridge validates the pinned `pyproject.toml`, module manifest, and local registry configuration without importing the law-checker agent workflow or exposing a legal-review API. The qualification reports no network invocation. The component manifest declares `legal.registry.read` without a gate and `legal.orientation.handoff` with a gate; neither declares side effects. This documents local metadata qualification and a separately gated handoff, not a legal assessment or a compatibility guarantee for later revisions.
 
 ---
 
@@ -310,7 +310,7 @@ Expanding the statute catalog does not require modifying agent code:
 
 Legal inquiries frequently involve sensitive personal data, business secrets, or privileged correspondence. Adhere to these principles:
 
-- **Data Minimization First:** Redact or pseudonymize names, addresses, docket numbers, and identifiable business details before prompting. Consider using [`anonymizer`](https://github.com/ellmos-ai/anonymizer) for automated pre-processing.
+- **Data Minimization First:** Redact or pseudonymize names, addresses, docket numbers, and identifiable business details before prompting. Consider using [`anonymizer`](https://github.com/open201miles/anonymizer) for automated pre-processing.
 - **Cloud LLM Exposure:** Prompts sent to cloud models are processed by the respective provider. Never enter unredacted confidential legal mail, trade secrets, or medical data into third-party LLMs without appropriate data processing agreements.
 - **Zero Data Egress in Local Tooling:** The tool operates entirely offline on your workstation. Statute downloads and generated assessments stay in `_data/gesetze/` and `_gutachten/`; nothing is transmitted to the authors.
 - **Never Post Case Facts to Public Issues:** For GitHub issues or bug reports, use purely hypothetical, fabricated factual examples.
