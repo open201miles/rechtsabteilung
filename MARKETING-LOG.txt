@@ -6,7 +6,7 @@ Dieses Dokument erfasst alle nicht-automatisierten oder externen Empfehlungen zu
 
 ## 1. Durchgeführte Maßnahmen (Stand: 2026-09-09)
 
-- **GitHub Repository Homepage URL:** Live-Metadatum im GitHub-Repository von der veralteten URL (law-checker#readme) auf die kanonische URL `https://github.com/ellmos-ai/rechtsabteilung#readme` korrigiert.
+- **GitHub Repository Homepage URL:** Live-Metadatum im GitHub-Repository von der veralteten URL (law-checker#readme) auf die kanonische URL `https://github.com/open201miles/rechtsabteilung#readme` korrigiert.
 - **Zweisprachige Dokumentations-Architektur (EN/DE):** Vollständiges deutsches Dokument `README_de.md` angelegt und englisches `README.md` auf 100% Sprachparität ausgebaut. Beide Dokumente verfügen über standardisierte Sprachumschalter im Kopf und konsistente Shields.io-Badges.
 - **14-Punkte-Schnellnavigation:** Standardisierte Schnellnavigation mit vollständiger Ankerparität in beiden READMEs etabliert.
 - **Interaktive zweisprachige Mermaid-Diagramme:**

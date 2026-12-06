@@ -233,20 +233,20 @@ Projektbezogene EU-AI-Act-Selbsteinordnung: siehe [`docs/ai-act-note.md`](docs/a
 |---|---|---|
 | **`ellmos-ai`** | KI-Infrastruktur-Organisation & MCP-Server-Kollektiv | [ellmos-ai](https://github.com/ellmos-ai) |
 | **`open-bricks`** | Dachorganisation für modulare Entwickler- und Desktopwerkzeuge | [open-bricks](https://github.com/open-bricks) |
-| **`policy-registry`** | Multi-Agenten Governance- und Richtlinienverwaltung | [policy-registry](https://github.com/ellmos-ai/policy-registry) |
-| **`anonymizer`** | Fail-Closed Dokumenten-Pseudonymisierung für sicheres Pre-Processing | [anonymizer](https://github.com/ellmos-ai/anonymizer) |
-| **`lock-master`** | Multi-Agenten Dateisperr- und Koordinationssystem | [lock-master](https://github.com/ellmos-ai/lock-master) |
+| **`policy-registry`** | Multi-Agenten Governance- und Richtlinienverwaltung | [policy-registry](https://github.com/open201miles/policy-registry) |
+| **`anonymizer`** | Fail-Closed Dokumenten-Pseudonymisierung für sicheres Pre-Processing | [anonymizer](https://github.com/open201miles/anonymizer) |
+| **`lock-master`** | Multi-Agenten Dateisperr- und Koordinationssystem | [lock-master](https://github.com/open201miles/lock-master) |
 | **`automation-master`** | Event-Sourced Reservierungs- und Guthabenverwaltung für Hintergrundagenten | [automation-master](https://github.com/dev-bricks/automation-master) |
-| **`system-gap-master`** | Automatisiertes Lücken- und Hygiene-Audit-System | [system-gap-master](https://github.com/ellmos-ai/system-gap-master) |
+| **`system-gap-master`** | Automatisiertes Lücken- und Hygiene-Audit-System | [system-gap-master](https://github.com/open201miles/system-gap-master) |
 | **`companion-for-agy`** | Headless CLI-Runner, PTY-Lifecycle-Supervision und Session-Recording | [companion-for-agy](https://github.com/ellmos-ai/companion-for-agy) |
-| **`gardener`** | Sandboxed Tool-Execution und lokale SQLite-Wissensdatenbank | [gardener](https://github.com/ellmos-ai/gardener) |
-| **`marblerun`** | Multi-Agenten Rundenablauf- und Handoff-Steuerung | [marblerun](https://github.com/ellmos-ai/marblerun) |
-| **`report-forge`** | Domänenneutraler Kern für formatierte Gutachten- und Berichts-Pipelines | [report-forge](https://github.com/ellmos-ai/report-forge) |
-| **`steuer-assistent`** | Standalone-Werkzeug für Selbstanwendungs-Werbungskosten und Nachweiserfassung | [steuer-assistent](https://github.com/ellmos-ai/steuer-assistent) |
+| **`gardener`** | Sandboxed Tool-Execution und lokale SQLite-Wissensdatenbank | [gardener](https://github.com/open201miles/gardener) |
+| **`marblerun`** | Multi-Agenten Rundenablauf- und Handoff-Steuerung | [marblerun](https://github.com/open201miles/marblerun) |
+| **`report-forge`** | Domänenneutraler Kern für formatierte Gutachten- und Berichts-Pipelines | [report-forge](https://github.com/open201miles/report-forge) |
+| **`steuer-assistent`** | Standalone-Werkzeug für Selbstanwendungs-Werbungskosten und Nachweiserfassung | [steuer-assistent](https://github.com/open201miles/steuer-assistent) |
 
 ### FolderHome-Verbraucher mit festgelegten Source-Revisionen
 
-Im FolderHome-Source-Commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c) ist die Komponente `law-checker` auf [diese Repository-Revision a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2) gepinnt. Die Bridge prüft das gepinnte `pyproject.toml`, Modulmanifest und die lokale Registry-Konfiguration, ohne den law-checker-Agentenworkflow zu laden oder eine API für Rechtsprüfungen bereitzustellen. Die Qualifizierung meldet keinen Netzwerkaufruf. Das Komponentenmanifest deklariert `legal.registry.read` ohne Gate und `legal.orientation.handoff` mit erforderlichem Gate; für beide sind keine Seiteneffekte deklariert. Das beschreibt eine lokale Metadatenqualifizierung und eine separat freigabepflichtige Übergabe, keine rechtliche Begutachtung oder Kompatibilitätsgarantie für spätere Revisionen.
+Im FolderHome-Source-Commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c) ist die Komponente `law-checker` auf [diese Repository-Revision a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2) gepinnt. Die Bridge prüft das gepinnte `pyproject.toml`, Modulmanifest und die lokale Registry-Konfiguration, ohne den law-checker-Agentenworkflow zu laden oder eine API für Rechtsprüfungen bereitzustellen. Die Qualifizierung meldet keinen Netzwerkaufruf. Das Komponentenmanifest deklariert `legal.registry.read` ohne Gate und `legal.orientation.handoff` mit erforderlichem Gate; für beide sind keine Seiteneffekte deklariert. Das beschreibt eine lokale Metadatenqualifizierung und eine separat freigabepflichtige Übergabe, keine rechtliche Begutachtung oder Kompatibilitätsgarantie für spätere Revisionen.
 
 ---
 
@@ -310,7 +310,7 @@ Das Hinzufügen weiterer Gesetze erfordert keine Code-Änderung an den Agenten:
 
 Rechtliche Fragestellungen berühren regelmäßig sensible persönliche Daten, Geschäftsgeheimnisse oder vertrauliche Kommunikation. Bitte beachte:
 
-- **Datenminimierung:** Schwärze oder anonymisiere Namen, Adressen, Aktenzeichen und finanzielle Details vor der Eingabe in ein LLM. Nutze hierfür ggf. das Partnerprojekt [`anonymizer`](https://github.com/ellmos-ai/anonymizer).
+- **Datenminimierung:** Schwärze oder anonymisiere Namen, Adressen, Aktenzeichen und finanzielle Details vor der Eingabe in ein LLM. Nutze hierfür ggf. das Partnerprojekt [`anonymizer`](https://github.com/open201miles/anonymizer).
 - **Cloud-LLM-Exposition:** Bei der Nutzung von Cloud-Modellen gelangen Eingabedaten an den jeweiligen Modellanbieter. Verwende keine vertraulichen Mandatsunterlagen ohne entsprechende Auftragsverarbeitungsvereinbarung (AVV).
 - **Lokale Datenhaltung:** Normtexte und erzeugte Gutachten verbleiben lokal auf deinem System (`_data/gesetze/`, `_gutachten/`). Es erfolgt keinerlei Übermittlung an die Entwickler von `law-checker`.
 - **Keine Realdaten in GitHub-Issues:** Verwende für Fehlerberichte oder Feature-Anfragen ausschließlich frei erfundene Mustersachverhalte.
