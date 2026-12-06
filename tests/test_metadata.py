@@ -35,10 +35,7 @@ def test_module_v2_manifest_contract():
     assert data["id"] == "rechtsabteilung"
     assert data["status"] == "active"
     assert data["visibility"] == "public"
-    assert data["source_of_truth"]["repository"] in [
-        "https://github.com/ellmos-ai/rechtsabteilung",
-        "https://github.com/ellmos-ai/law-checker",
-    ]
+    assert data["source_of_truth"]["repository"] == "https://github.com/ellmos-ai/rechtsabteilung"
     assert set(data["boundaries"]["platforms"]) == {"windows", "macos", "linux"}
 
 
@@ -62,14 +59,17 @@ def test_ci_workflow_matrix_and_concurrency():
 def test_pyproject_pep621_metadata():
     """Verify pyproject.toml PEP 621 compliance and PEP 639 SPDX license."""
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    project = data.get("project", {})
+    build_requires = data.get("build-system", {}).get("requires", [])
+    assert any("setuptools>=77.0.3" in req for req in build_requires)
 
+    project = data.get("project", {})
     assert project.get("name") == "law-checker"
     assert project.get("license") == "MIT"
     assert "LICENSE" in project.get("license-files", [])
     assert project.get("requires-python") == ">=3.10"
 
     classifiers = project.get("classifiers", [])
+    assert not any(c.startswith("License ::") for c in classifiers)
     for expected in [
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
@@ -81,43 +81,44 @@ def test_pyproject_pep621_metadata():
 
 
 def test_pyproject_ecosystem_urls():
-    """Verify PEP 621 [project.urls] include parent org, umbrella, security, licenses, and repository."""
+    """Verify PEP 621 [project.urls] point to canonical ellmos-ai/rechtsabteilung without internal logs."""
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     urls = data.get("project", {}).get("urls", {})
 
     expected_urls = {
-        "Homepage": "https://github.com/ellmos-ai/law-checker",
-        "Repository": "https://github.com/ellmos-ai/law-checker",
-        "Documentation": "https://github.com/ellmos-ai/law-checker#readme",
-        "Changelog": "https://github.com/ellmos-ai/law-checker/blob/main/CHANGELOG.md",
-        "Issues": "https://github.com/ellmos-ai/law-checker/issues",
-        "Security": "https://github.com/ellmos-ai/law-checker/blob/main/SECURITY.md",
-        "Third-Party Licenses": "https://github.com/ellmos-ai/law-checker/blob/main/THIRD_PARTY_LICENSES.md",
-        "Marketing Log": "https://github.com/ellmos-ai/law-checker/blob/main/MARKETING-LOG.txt",
-        "LLM Ready": "https://raw.githubusercontent.com/ellmos-ai/law-checker/main/llms.txt",
+        "Homepage": "https://github.com/ellmos-ai/rechtsabteilung",
+        "Repository": "https://github.com/ellmos-ai/rechtsabteilung",
+        "Documentation": "https://github.com/ellmos-ai/rechtsabteilung#readme",
+        "Changelog": "https://github.com/ellmos-ai/rechtsabteilung/blob/main/CHANGELOG.md",
+        "Issues": "https://github.com/ellmos-ai/rechtsabteilung/issues",
+        "Security": "https://github.com/ellmos-ai/rechtsabteilung/blob/main/SECURITY.md",
+        "Third-Party Licenses": "https://github.com/ellmos-ai/rechtsabteilung/blob/main/THIRD_PARTY_LICENSES.md",
+        "LLM Ready": "https://raw.githubusercontent.com/ellmos-ai/rechtsabteilung/main/llms.txt",
         "Parent Organization": "https://github.com/ellmos-ai",
         "Umbrella Ecosystem": "https://github.com/open-bricks",
     }
 
+    assert "Marketing Log" not in urls
     for key, expected_val in expected_urls.items():
         assert urls.get(key) == expected_val, f"URL mismatch for {key}: expected {expected_val}"
 
 
 def test_security_policy_contract():
-    """Verify SECURITY.md is bilingual and declares supported versions matrix, 48h SLA, and contacts."""
+    """Verify SECURITY.md is bilingual, uses canonical reporting + fallback, and has no dead mailboxes."""
     sec_path = ROOT / "SECURITY.md"
     assert sec_path.is_file(), "SECURITY.md must exist in root"
 
     content = sec_path.read_text(encoding="utf-8")
     assert "## Supported Versions" in content
-    assert "## Unterstützte Versionen" in content
+    assert "### Unterstützte Versionen" in content
     assert "0.2.x" in content
     assert "48 hours" in content or "48-hour" in content
     assert "48 Stunden" in content
-    assert "security@ellmos.ai" in content
-    assert "support@lukasgeiger.com" in content
-    assert "lukas@open-bricks.org" in content
-    assert "https://github.com/ellmos-ai/law-checker/security/advisories" in content
+    assert "Response SLA" not in content
+    assert "https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new" in content
+    assert "https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request" in content
+    for retired_domain in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
+        assert retired_domain not in content, f"Retired domain {retired_domain} found in SECURITY.md"
 
 
 def test_gitignore_hygiene_patterns():
@@ -136,24 +137,38 @@ def test_gitignore_hygiene_patterns():
         "htmlcov/",
         "LOCK*.txt",
         "*.lock",
+        "*MARKETING-LOG.txt",
     ]:
         assert pattern in content, f".gitignore missing pattern: {pattern}"
 
 
 def test_llms_txt_structure_and_date():
-    """Verify llms.txt contains synchronized Last-checked header and core file references."""
+    """Verify llms.txt and llm.txt contain synchronized Last-checked header and core file references."""
     llms_path = ROOT / "llms.txt"
+    llm_compat_path = ROOT / "llm.txt"
     assert llms_path.is_file(), "llms.txt must exist"
+    assert llm_compat_path.is_file(), "llm.txt compatibility pointer must exist"
 
     content = llms_path.read_text(encoding="utf-8")
-    assert "## Last-checked: 2026-09-19" in content, "llms.txt Last-checked date must be 2026-09-19"
-    assert "README.md" in content
-    assert "README_de.md" in content
-    assert "SKILL.md" in content
-    assert "config.json" in content
-    assert "SECURITY.md" in content
-    assert "CHANGELOG.md" in content
-    assert "THIRD_PARTY_LICENSES.md" in content
+    assert "## Last-checked: 2026-12-06" in content
+    assert "https://github.com/ellmos-ai/rechtsabteilung" in content
+    for required_ref in (
+        "README.md",
+        "README_de.md",
+        "SKILL.md",
+        "llm.txt",
+        "config.json",
+        "SECURITY.md",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md",
+        "THIRD_PARTY_LICENSES.md",
+    ):
+        assert required_ref in content, f"llms.txt missing reference: {required_ref}"
+
+    compat_text = llm_compat_path.read_text(encoding="utf-8")
+    assert "llms.txt" in compat_text
+    assert "SKILL.md" in compat_text
 
 
 def test_readme_bilingual_and_badges():
@@ -181,11 +196,9 @@ def test_readme_bilingual_parity_and_navigation():
     text_en = readme_en.read_text(encoding="utf-8")
     text_de = readme_de.read_text(encoding="utf-8")
 
-    # Language switcher checks
     assert "**English** | [Deutsch](README_de.md)" in text_en, "README.md missing language switcher"
     assert "[English](README.md) | **Deutsch**" in text_de, "README_de.md missing language switcher"
 
-    # 18 English anchors
     en_expected_anchors = [
         "#overview",
         "#target-personas--high-intent-use-cases",
@@ -209,7 +222,6 @@ def test_readme_bilingual_parity_and_navigation():
     for anchor in en_expected_anchors:
         assert f"]({anchor})" in text_en, f"README.md missing navigation anchor: {anchor}"
 
-    # 18 German anchors
     de_expected_anchors = [
         "#übersicht",
         "#zielgruppen--anwendungsfälle",
@@ -251,14 +263,21 @@ def test_governance_invariants_table_contract():
             assert f"| {inv_num} |" in text, f"{readme_name} missing Governance Invariant #{inv_num}"
 
 
-def test_marketing_log_contract():
-    """Verify local MARKETING-LOG.txt exists and contains structured Pfad B backlog."""
-    log_path = ROOT / "MARKETING-LOG.txt"
-    assert log_path.is_file(), "MARKETING-LOG.txt must exist in repository root"
-    content = log_path.read_text(encoding="utf-8")
-    assert "MARKETING-LOG.txt" in content
-    assert "Pfad B" in content
-    assert "2026-09-09" in content
+def test_public_boundary_and_governance_files():
+    """Verify bilingual governance files exist and internal marketing/status logs are not git-tracked."""
+    coc = ROOT / "CODE_OF_CONDUCT.md"
+    contrib = ROOT / "CONTRIBUTING.md"
+    assert coc.is_file(), "CODE_OF_CONDUCT.md must exist"
+    assert contrib.is_file(), "CONTRIBUTING.md must exist"
+    coc_text = coc.read_text(encoding="utf-8")
+    contrib_text = contrib.read_text(encoding="utf-8")
+    assert "## Deutsch" in coc_text and "## English" in coc_text
+    assert "## Deutsch" in contrib_text and "## English" in contrib_text
+
+    tracked = set(
+        subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True, encoding="utf-8").splitlines()
+    )
+    assert "MARKETING-LOG.txt" not in tracked, "Internal MARKETING-LOG.txt must not be git-tracked"
 
 
 def test_sibling_ecosystem_matrix():
@@ -306,6 +325,7 @@ def test_pytest_ini_options_and_os_classifiers():
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     ini_opts = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
     assert "-ra -v" in ini_opts.get("addopts", "")
+    assert "--basetemp=." not in ini_opts.get("addopts", "")
 
     classifiers = data.get("project", {}).get("classifiers", [])
     for expected_os in [
@@ -344,15 +364,14 @@ def test_stale_workflow_present():
 
 
 def test_multihost_conflict_and_lock_patterns():
-    """Verify .gitignore contains full multi-host conflict, multi-agent lock, and packaging patterns."""
+    """Verify .gitignore contains generic conflict, multi-agent lock, and packaging patterns."""
     gi_path = ROOT / ".gitignore"
     assert gi_path.is_file(), ".gitignore must exist"
     content = gi_path.read_text(encoding="utf-8")
     for pattern in [
         "*-conflict-*",
+        "*.sync-conflict-*",
         "*.sync-temp-*",
-        "*-ASUS-GEI.*",
-        "*-WORKSTATION-LG.*",
         "LOCK",
         "LOCK.*",
         "LOCK.permissions.json",
@@ -407,3 +426,63 @@ def test_pyproject_license_files():
     assert "LICENSE" in license_files
     assert "THIRD_PARTY_LICENSES.md" in license_files
 
+
+def test_worldset_eleven_language_parity():
+    """Verify all 11 World-Set README guides exist with reciprocal switchers, canonical URLs, and parity."""
+    world_langs = [
+        ("en", "README.md", "English"),
+        ("de", "README_de.md", "Deutsch"),
+        ("es", "README_es.md", "Español"),
+        ("fr", "README_fr.md", "Français"),
+        ("pt", "README_pt.md", "Português"),
+        ("ru", "README_ru.md", "Русский"),
+        ("zh", "README_zh.md", "简体中文"),
+        ("ja", "README_ja.md", "日本語"),
+        ("ar", "README_ar.md", "العربية"),
+        ("hi", "README_hi.md", "हिन्दी"),
+        ("bn", "README_bn.md", "বাংলা"),
+    ]
+    bidi_controls = set("\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069\ufffd")
+
+    for code, fname, _label in world_langs:
+        fpath = ROOT / fname
+        assert fpath.is_file(), f"Missing World-Set guide: {fname}"
+        text = fpath.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        assert lines, f"Empty World-Set guide: {fname}"
+
+        expected_switcher = " | ".join(
+            f"**{lbl}**" if c == code else f"[{lbl}]({fn})"
+            for c, fn, lbl in world_langs
+        )
+        assert lines[0].strip() == expected_switcher, f"{fname} line 1 switcher mismatch"
+        assert not any(ch in bidi_controls for ch in text), f"{fname} has forbidden control chars"
+        assert "flowchart TD" in text, f"{fname} missing flowchart TD"
+        assert "sequenceDiagram" in text, f"{fname} missing sequenceDiagram"
+        assert "autonumber" in text, f"{fname} missing autonumber"
+        assert "§ 521 BGB" in text, f"{fname} missing § 521 BGB"
+        assert "§ 2 Abs. 1 RDG" in text, f"{fname} missing § 2 Abs. 1 RDG"
+        assert "2026-12-06" in text, f"{fname} missing updated verification date 2026-12-06"
+        assert "48h%20SLA" not in text, f"{fname} still uses SLA badge"
+        inv10_lines = [ln for ln in lines if ln.startswith("| 10 |")]
+        assert inv10_lines and "World-Set" in inv10_lines[0], f"{fname} invariant #10 missing World-Set"
+        assert "https://github.com/ellmos-ai/rechtsabteilung.git" in text, f"{fname} missing canonical clone URL"
+        assert "https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new" in text, (
+            f"{fname} missing canonical PVR URL"
+        )
+        assert "https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request" in text, (
+            f"{fname} missing detail-free security contact fallback URL"
+        )
+        assert "ellmos-ai/law-checker" not in text, f"{fname} still references non-canonical ellmos-ai/law-checker"
+        assert "MARKETING-LOG.txt" not in text, f"{fname} still lists internal MARKETING-LOG.txt"
+        for retired_domain in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
+            assert retired_domain not in text, f"{fname} contains retired mailbox {retired_domain}"
+        for persona in ("[PERSONA-01]", "[PERSONA-02]", "[PERSONA-03]", "[PERSONA-04]"):
+            assert persona in text, f"{fname} missing {persona}"
+        for inv_num in range(1, 11):
+            assert f"| {inv_num} |" in text, f"{fname} missing invariant #{inv_num}"
+        if code not in ("en", "de"):
+            for sec_idx in range(1, 19):
+                aid = f"sec-{sec_idx:02d}"
+                assert f"](#{aid})" in text, f"{fname} missing TOC link #{aid}"
+                assert f'<a id="{aid}"></a>' in text, f"{fname} missing anchor #{aid}"

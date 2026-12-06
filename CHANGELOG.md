@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The statute registry carries its own `version` counter in `config.json`;
 registry changes are listed under the release that shipped them.
 
+## Unreleased
+
+### Added
+
+- **11-Language World-Set Documentation Parity:** Added complete localized guides in Spanish (`README_es.md`), French (`README_fr.md`), Portuguese (`README_pt.md`), Russian (`README_ru.md`), Simplified Chinese (`README_zh.md`), Japanese (`README_ja.md`), Arabic (`README_ar.md`), Hindi (`README_hi.md`), and Bengali (`README_bn.md`) with 11×11 reciprocal language switchers, deterministic 18-section navigation anchors, localized Mermaid diagrams, copyable LLM installation prompts, synchronized `llms.txt` (`2026-12-06`) & `llm.txt` compatibility pointer, and automated World-Set contract tests in `tests/test_metadata.py` (version `0.2.7` frozen).
+- **Public Governance & P-022 Files:** Added bilingual `CODE_OF_CONDUCT.md` (Contributor Covenant v2.1), `CONTRIBUTING.md`, and `llm.txt` compatibility pointer.
+
+### Changed
+
+- **Canonical Repository URLs & Public-Boundary Hygiene:** Unified repository URLs across `pyproject.toml`, `SECURITY.md`, `llms.txt`, `llm.txt`, and all 11 `README*.md` guides to `https://github.com/ellmos-ai/rechtsabteilung`; untracked internal discoverability notes from Git (`git rm --cached` + `.gitignore`) and removed host-scoped device patterns; updated `SECURITY.md` and Section 16 across all 11 guides to GitHub Private Vulnerability Reporting (`/security/advisories/new`) with a detail-free contact-request fallback and best-effort response targets.
+
 ## 0.2.7 — 2026-09-19
 
 ### Added
@@ -14,7 +25,7 @@ registry changes are listed under the release that shipped them.
 - **Statutory Open-Source Notice (§ 521 BGB Gefälligkeitsrecht):** Explicit statutory disclaimer for gratuitous open-source provision under German civil law in both English and German documentation.
 - **Third-Party License Audit & SBOM:** New canonical `THIRD_PARTY_LICENSES.md` documenting runtime dependencies, build tooling, and official public domain status (§ 5 Abs. 1 UrhG / Decision 2011/833/EU) with Zero-Copyleft isolation.
 - **Visual Terminal & Report Architecture Walkthrough:** Structured ASCII and visual workflow representation detailing the 6-section legal orientation format and interactive execution model.
-- **PEP 621 Metadata & Contract Test Expansion:** Updated `pyproject.toml` with `THIRD_PARTY_LICENSES.md` in `license-files`, enriched SEO keywords, and extended ecosystem URLs (`Third-Party Licenses`, `Marketing Log`, `LLM Ready`). Expanded `tests/test_metadata.py` with 6 new contract tests covering 18-point navigation, target personas, comparative matrix, third-party SBOM, § 521 BGB statutory notice, and version parity.
+- **PEP 621 Metadata & Contract Test Expansion:** Updated `pyproject.toml` with `THIRD_PARTY_LICENSES.md` in `license-files`, enriched SEO keywords, and extended ecosystem URLs (`Third-Party Licenses`, `LLM Ready`). Expanded `tests/test_metadata.py` with 6 new contract tests covering 18-point navigation, target personas, comparative matrix, third-party SBOM, § 521 BGB statutory notice, and version parity.
 
 ### Changed
 
@@ -34,7 +45,7 @@ registry changes are listed under the release that shipped them.
 ### Changed
 
 - Hardened CI workflow (`.github/workflows/ci.yml`) with explicit `permissions: { contents: read }`, standardized `pytest -ra -v` runner, and repository-wide bytecode compilation check (`python -m compileall -q .`).
-- Hardened `.gitignore` with multi-host synchronization conflict patterns (`*-conflict-*`, `*.sync-temp-*`, `*-ASUS-GEI.*`, `*-WORKSTATION-LG.*`), multi-agent lock patterns (`LOCK`, `LOCK.*`, `LOCK.permissions.json`), and packaging caches (`wheelhouse/`, `coverage/`, `*.swp`, `*.log`).
+- Hardened `.gitignore` with multi-host synchronization conflict patterns (`*-conflict-*`, `*.sync-conflict-*`, `*.sync-temp-*`), multi-agent lock patterns (`LOCK`, `LOCK.*`, `LOCK.permissions.json`), and packaging caches (`wheelhouse/`, `coverage/`, `*.swp`, `*.log`).
 - Bumped project version to `0.2.6` in `pyproject.toml` and synchronized `llms.txt` (version 0.2.6, Last-checked: 2026-09-10).
 - Updated Shields.io badges in `README.md` and `README_de.md` to reflect version `0.2.6`, 24 passing tests, and updated discovery date.
 
@@ -49,7 +60,7 @@ registry changes are listed under the release that shipped them.
   - 10-step legal orientation lifecycle sequence diagram (`sequenceDiagram` with `autonumber`) illustrating the step-by-step execution path, incoming mail deadline triage, parallel statute embodiment, web-verified jurisprudence, and adversarial review.
 - Comprehensive table of 10 immutable Governance & Runtime Invariants (100% local-first isolation, strict source grounding, web-verified jurisprudence, RDG self-use boundaries, strict deadline discipline, statute registry versioning, non-elevation safety, deterministic risk scoring, multi-OS CI matrix, and bilingual documentation parity).
 - Sibling Tools & Ecosystem integration matrix cross-linking 12 partner repositories across `ellmos-ai` and `open-bricks` (including `anonymizer`, `policy-registry`, `lock-master`, `automation-master`, `companion-for-agy`, etc.).
-- Local marketing and discoverability log (`MARKETING-LOG.txt`) tracking completed visibility enhancements, homepage URL fixes, and open external recommendations (screencast walkthrough, legal tech publications, MCP server directory listings, D-A-CH statute expansion, local UI demo).
+- Local discoverability backlog notes (subsequently untracked as local-only workspace state) tracking visibility enhancements, homepage URL fixes, and open external recommendations (screencast walkthrough, legal tech publications, MCP server directory listings, D-A-CH statute expansion, local UI demo).
 - Expanded automated contract test suite in `tests/test_metadata.py` verifying navigation anchor parity, bilingual language switchers, mermaid diagram syntax validity, governance invariants, and marketing log presence.
 
 ### Changed
@@ -66,7 +77,7 @@ registry changes are listed under the release that shipped them.
 - Comprehensive automated contract test suite (`tests/test_metadata.py`) verifying PEP 621 metadata, PEP 639 SPDX license, CI matrix integrity, bilingual security policy, .gitignore patterns, llms.txt parity, and zero path leaks (14/14 Pytest tests passing | 100% pass).
 - Full PEP 621 `[project.urls]` in `pyproject.toml` including Parent Organization (`ellmos-ai`), Umbrella Ecosystem (`open-bricks`), and Security policy links.
 - `_tools/__init__.py` and explicit `[tool.setuptools.packages.find]` packaging configuration in `pyproject.toml` resolving flat-layout packaging build error.
-- Bilingual security policy (`SECURITY.md`) with structured Supported Versions table (`0.2.x`), 48-hour response SLA, and official security contacts (`security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`, `security@open-bricks.org`).
+- Bilingual security policy (`SECURITY.md`) with structured Supported Versions table (`0.2.x`), 48-hour response target, and private vulnerability reporting instructions.
 - Repository hygiene and `.gitignore` hardening with sync conflict patterns, test caches, coverage artifacts, and lock file rules.
 - Shields.io badges in `README.md` synchronized to 14 passed Pytest tests, multi-OS CI matrix, ecosystem, umbrella, and AI-friendly discovery.
 - Synchronized `llms.txt` with version `0.2.4` and Last-checked date `2026-09-06`.

@@ -1,16 +1,24 @@
-## Last-checked: 2026-09-19
+## Last-checked: 2026-12-06
 
-# ellmos-ai/law-checker
+# ellmos-ai/rechtsabteilung (law-checker)
 
 - Version: 0.2.7
 - Status: Active
 - License: MIT
+- Repository: https://github.com/ellmos-ai/rechtsabteilung
 - Ecosystem: ellmos-ai / open-bricks
 
 Source-grounded legal first-look skill for German law. The repository contains
 Markdown prompts, a configurable statute registry and a small fetch tool for
 official German law texts. It is designed for local self-use in an LLM
 environment such as Claude Code.
+
+## Installation & Verification (P-022)
+
+- **Prerequisites:** Python >= 3.10 (`requests>=2.28.0`, `urllib3>=1.26.0`)
+- **Install command:** `pip install -e .` (inside an isolated `.venv`)
+- **Verification command:** `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` and `python -m pytest -q`
+- **Minimal example:** Deploy `SKILL.md` to `~/.claude/skills/rechtsabteilung/SKILL.md` and `agents/gesetzbuch.md` to `~/.claude/agents/gesetzbuch.md`, set `<MODUL>` to the local clone path, and invoke `/rechtsabteilung <synthetic legal orientation question>`.
 
 ## Audience
 
@@ -31,14 +39,17 @@ environment such as Claude Code.
 
 - `README.md` - public overview in English, 18-point navigation, target personas, comparative matrix, system architecture, sequence diagram, and invariants
 - `README_de.md` - vollständige deutsche Dokumentation mit 100% Parität, 18-Punkte-Schnellnavigation, Zielgruppen und Vergleichsmatrix
+- `README_es.md`, `README_fr.md`, `README_pt.md`, `README_ru.md`, `README_zh.md`, `README_ja.md`, `README_ar.md`, `README_hi.md`, `README_bn.md` - complete 11-language World-Set documentation guides with full structural, anchor, diagram, and link parity
 - `SKILL.md` - orchestration workflow for the legal first-look skill
+- `llms.txt` / `llm.txt` - canonical machine-readable LLM entry point and compatibility pointer
 - `config.json` - statute registry and workflow configuration
 - `agents/gesetzbuch.md` - generic statute embodiment agent
 - `references/berichtsformat.md` - report format and citation discipline
 - `references/eskalation_risiko.md` - risk escalation and lawyer referral matrix
 - `_tools/gesetze_fetch.py` - fetches official statute texts into local ignored data files
 - `docs/ai-act-note.md` - EU AI Act self-classification note
-- `SECURITY.md` - confidentiality of case material, cloud-LLM exposure, reporting path
+- `SECURITY.md` - confidentiality of case material, cloud-LLM exposure, private vulnerability reporting and detail-free fallback
+- `CODE_OF_CONDUCT.md` & `CONTRIBUTING.md` - bilingual community standards and pull request verification gates
 - `THIRD_PARTY_LICENSES.md` - third-party software bill of materials, license inventory and statutory public domain classification
 - `CHANGELOG.md` - release history including statute-registry versions
 

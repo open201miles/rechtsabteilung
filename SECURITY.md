@@ -15,8 +15,8 @@ correspondence.
 
 ## Confidential Material — What Stays Local
 
-The tool itself sends nothing to the authors. Two directories hold whatever you
-feed in or generate, and both are excluded from version control:
+The tool itself sends nothing to the authors. Local directories hold whatever you
+feed in or generate, and all of them are excluded from version control:
 
 | Path | Content | Tracked? |
 |---|---|---|
@@ -51,19 +51,16 @@ permanent.
 
 Please report security issues responsibly:
 
-1. **Do not open a public issue.**
-2. Use [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories) on this repository (private vulnerability report).
-3. Alternatively, report directly to our official security team:
-   - `security@ellmos.ai`
-   - `support@lukasgeiger.com`
-   - `lukas@open-bricks.org`
-   - `security@open-bricks.org`
+1. **Do not publish vulnerability details in a public issue.**
+2. **GitHub Private Vulnerability Reporting (Preferred):** Use [Report a vulnerability](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) on this repository to submit a confidential report.
+3. **Fallback if the link above shows no reporting form** (private reporting not yet enabled for this repository): open a [detail-free security contact request](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) containing **only** the words `"Security contact request"` — no vulnerability details, exploit steps, logs, paths or case data. A maintainer will then arrange a private channel.
+4. There is currently no monitored security e-mail mailbox; please do not report by e-mail and never include sensitive facts or exploit details in a public issue.
 
-### Response SLA
+### Response Targets
 
-- **Acknowledgment:** Within 48 hours.
-- **Initial Assessment & Triage:** Within 5 business days.
-- **Remediation & Advisory:** Coordinated release and advisory publication.
+- **Acknowledgment:** Maintainers aim to acknowledge valid reports within **48 hours**.
+- **Initial Assessment & Triage:** Within **5 business days**.
+- **Remediation & Advisory:** Coordinated fix and advisory publication. These are best-effort maintainer working targets, not a contractual service-level guarantee.
 
 Relevant findings include: a path that writes assessment content outside the ignored directories, a registry entry pointing at a non-official source, or a change that causes local data to be committed or transmitted.
 
@@ -90,10 +87,11 @@ Das Werkzeug selbst übermittelt keine Daten an die Autoren. Bewertungsdaten ver
 
 ### Verantwortliche Schwachstellenmeldung
 
-Bitte melden Sie Sicherheitslücken nicht über öffentliche GitHub-Issues, sondern über [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories) oder direkt an:
-- `security@ellmos.ai`
-- `support@lukasgeiger.com`
-- `lukas@open-bricks.org`
-- `security@open-bricks.org`
+Bitte melde Sicherheitslücken verantwortungsvoll:
 
-**Reaktions-SLA:** Empfangsbestätigung innerhalb von 48 Stunden, qualifizierte Ersteinschätzung innerhalb von 5 Werktagen.
+1. **Veröffentliche niemals Schwachstellendetails in einem öffentlichen GitHub-Issue.**
+2. **GitHub Private Vulnerability Reporting (bevorzugt):** Nutze [Schwachstelle melden](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) in diesem Repository für eine vertrauliche Meldung.
+3. **Ausweichweg, falls der obige Link kein Meldeformular anzeigt** (private Schwachstellenmeldung für dieses Repository noch nicht aktiviert): eröffne eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request), die **ausschließlich** die Worte `"Security contact request"` enthält — keinerlei Schwachstellendetails, Exploit-Schritte, Logs, Pfade oder Falldaten. Ein Maintainer vereinbart anschließend einen vertraulichen Rückkanal.
+4. Derzeit gibt es kein überwachtes Sicherheits-E-Mail-Postfach; bitte nicht per E-Mail melden und niemals sensible Sachverhalte in öffentlichen Issues posten.
+
+**Reaktionsziele:** Die Maintainer streben eine Empfangsbestätigung innerhalb von **48 Stunden** und eine qualifizierte Ersteinschätzung innerhalb von **5 Werktagen** an (unverbindliche Arbeitsziele, keine vertragliche SLA-Zusage).
