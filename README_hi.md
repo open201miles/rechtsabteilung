@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Security SLA](https://img.shields.io/badge/Security-48h%20SLA-blue.svg)](SECURITY.md)
+[![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **जर्मन कानून के अंतर्गत स्रोत-आधारित प्रारंभिक विधिक अभिविन्यास (First-Look Orientation) के लिए ओपन-सोर्स AI वर्कफ़्लो।**
 
 > [!NOTE]
-> **AI / LLM एजेंट खोज:** मशीन-पठनीय सारांश [`llms.txt`](llms.txt) में उपलब्ध है (अंतिम जाँच: 2026-09-19)।
+> **AI / LLM एजेंट खोज:** मशीन-पठनीय सारांश [`llms.txt`](llms.txt) तथा संगतता सूचक [`llm.txt`](llm.txt) में उपलब्ध है (अंतिम जाँच: 2026-12-06)।
 
 > [!IMPORTANT]
 > **महत्वपूर्ण सूचना / Wichtig: AI-सहायता प्राप्त प्रारंभिक विधिक अभिविन्यास, कोई विधिक सलाह नहीं।** यह टूल न तो कोई लॉ फ़र्म है, न ही कोई होस्टेड कानूनी सेवा, और न ही किसी अधिकृत अधिवक्ता (Attorney-at-Law) द्वारा किए जाने वाले व्यक्तिगत विधिक मूल्यांकन का विकल्प। कोई विशिष्ट परिनियोजन जर्मन विधिक सेवा अधिनियम (*Rechtsdienstleistungsgesetz*, RDG) के तहत विनियमित विधिक सेवा माना जाएगा या नहीं, यह संचालन मॉडल, संचालक की भूमिका और व्यक्तिगत मामले पर निर्भर करता है। इसमें कोई स्वचालित समय-सीमा (Deadline) निगरानी नहीं है और पूर्णता या अद्यतन होने की कोई गारंटी नहीं है। यदि आधिकारिक, प्रशासनिक या न्यायिक विधिक पत्राचार और चल रही समय-सीमाएँ शामिल हैं, तो तुरंत योग्य विधिक परामर्शदाता से संपर्क करें।
@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **नॉन-एलिवेशन एवं यूज़र-मोड सुरक्षा** | बिना किसी प्रशासनिक विशेषाधिकार (`RunAsInvoker`) के मानक गैर-विशेषाधिकार प्राप्त उपयोगकर्ता खातों में चलता है। | सिस्टम-स्तरीय हुक के बिना शुद्ध Python 3 मानक लाइब्रेरी और CLI आह्वान। |
 | 8 | **नियतात्मक जोखिम स्कोरिंग** | विधिक निष्कर्षों को विशेषज्ञता रूटिंग सहित वस्तुनिष्ठ 4-स्तरीय ट्रैफ़िक लाइट (Low, Medium, High, Critical) में मैप करता है। | `references/eskalation_risiko.md` में निश्चित मूल्यांकन मैट्रिक्स। |
 | 9 | **मल्टी-OS CI मैट्रिक्स एवं समवर्तीता** | समवर्ती रन रद्दीकरण (`cancel-in-progress: true`) के साथ Ubuntu, Windows और macOS पर परीक्षित। | Python 3.10 से 3.13 पर GitHub Actions वर्कफ़्लो (`.github/workflows/ci.yml`)। |
-| 10 | **द्विभाषी प्रलेखन समरूपता** | अंग्रेजी और जर्मन दस्तावेजों में पूर्ण संरचनात्मक, वैचारिक और नेविगेशन समानता। | `tests/test_metadata.py` में स्वचालित अनुबंध सत्यापन। |
+| 10 | **11-भाषा World-Set प्रलेखन समरूपता** | सभी 11 World-Set मार्गदर्शिकाओं (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`) में पूर्ण संरचनात्मक, वैचारिक, आरेख और नेविगेशन समानता। | `check_language_parity.py`, `lint_mermaid.py` और `tests/test_metadata.py` के माध्यम से स्वचालित अनुबंध सत्यापन। |
 
 ---
 
@@ -262,8 +262,8 @@ FolderHome स्रोत कमिट [51d5dc71](https://github.com/ellmos-ai/
 ### 1. रिपॉजिटरी क्लोन करें और निर्भरताएँ इंस्टॉल करें
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 Claude Code में आह्वान करें:
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. अपने LLM के साथ इंस्टॉल करें
+
+```text
+https://github.com/ellmos-ai/rechtsabteilung को स्थानीय रूप से इंस्टॉल और सत्यापित करें (पिन किए गए commit या रिलीज़ टैग को प्राथमिकता दें; अविश्वसनीय स्क्रिप्ट को कभी भी सीधे शेल में पाइप न करें):
+1. सबसे पहले रिपॉजिटरी रूट में मौजूद llms.txt और SKILL.md पढ़ें।
+2. एक पृथक वर्चुअल एनवायरनमेंट (.venv) बनाएँ और llms.txt में दिए गए निर्देशों के अनुसार `pip install -e .` चलाएँ।
+3. `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` और `python -m pytest -q` से सेटअप को सत्यापित करें और परिणाम रिपोर्ट करें।
 ```
 
 ---
@@ -405,7 +414,7 @@ Claude Code में आह्वान करें:
 ## रिपॉजिटरी संरचना
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← मल्टी-OS CI मैट्रिक्स (Ubuntu, Windows, macOS)
 ├── .github/workflows/stale.yml ← निष्क्रिय Issue और Pull Request स्वचालन
 ├── SKILL.md                    ← ऑर्केस्ट्रेटिंग Skill वर्कफ़्लो (10-चरणीय प्रक्रिया)
@@ -424,10 +433,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← विधि प्राप्ति व निष्कर्षण के लिए यूनिट परीक्षण
 │   └── test_metadata.py        ← स्वचालित अनुबंध व मेटाडेटा समरूपता परीक्षण
 ├── CHANGELOG.md                ← संस्करण एवं रिलीज़ इतिहास
-├── SECURITY.md                 ← 48 घंटे प्रतिक्रिया SLA के साथ सुरक्षा नीति
+├── CODE_OF_CONDUCT.md          ← Contributor Covenant आचार संहिता (DE/EN)
+├── CONTRIBUTING.md             ← योगदान दिशानिर्देश एवं PR जाँच गेट्स (DE/EN)
+├── SECURITY.md                 ← 48 घंटे प्रतिक्रिया लक्ष्य के साथ सुरक्षा नीति
 ├── THIRD_PARTY_LICENSES.md     ← तृतीय-पक्ष लाइसेंस ऑडिट, SBOM व § 5 UrhG वर्गीकरण
-├── MARKETING-LOG.txt           ← स्थानीय विपणन एवं खोज-योग्यता बैकलॉग
 ├── llms.txt                    ← AI कोडिंग एजेंटों के लिए मशीन-पठनीय संदर्भ
+├── llm.txt                     ← llms.txt एवं SKILL.md के लिए संगतता सूचक
 ├── ellmos-module.v2.json       ← मानकीकृत मॉड्यूल मेनिफ़ेस्ट (rechtsabteilung)
 ├── pyproject.toml              ← PEP 621 पैकेज मेटाडेटा एवं परीक्षण विन्यास
 ├── _data/gesetze/              ← डाउनलोड की गई विधि फ़ाइलें (.gitignore द्वारा अनदेखा)
@@ -439,11 +450,12 @@ law-checker/
 <a id="sec-16"></a>
 ## सुरक्षा नीति
 
-सुरक्षा, गोपनीयता और डेटा संरक्षण इस परियोजना की आधारशिला हैं। सुरक्षा कमजोरियों की निजी तौर पर रिपोर्ट निम्नलिखित माध्यमों से की जा सकती है:
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- प्रत्यक्ष सुरक्षा संपर्क: `security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+सुरक्षा, गोपनीयता और डेटा संरक्षण इस परियोजना की आधारशिला हैं। सुरक्षा कमजोरियों की रिपोर्ट करने के लिए कृपया निम्नलिखित माध्यम अपनाएँ:
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (पसंदीदा गोपनीय रिपोर्टिंग माध्यम)।
+- वैकल्पिक विकल्प (यदि इस रिपॉजिटरी के लिए Private Vulnerability Reporting अभी सक्षम नहीं है): केवल अंग्रेज़ी शब्दों `"Security contact request"` वाला एक [विवरण-रहित सुरक्षा संपर्क अनुरोध](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) खोलें — इसमें कोई भी भेद्यता विवरण, एक्सप्लॉइट चरण, लॉग, पथ या केस डेटा शामिल न करें। इसके बाद एक मेंटेनर निजी चैनल स्थापित करेगा।
+- वर्तमान में कोई निगरानी वाला सुरक्षा ईमेल इनबॉक्स उपलब्ध नहीं है; कृपया ईमेल के माध्यम से रिपोर्ट न करें और सार्वजनिक Issues में कभी भी भेद्यता विवरण प्रकाशित न करें।
 
-**प्रतिबद्धताएँ:** 48 घंटों के भीतर पावती; 5 कार्य दिवसों के भीतर प्रारंभिक ट्राइएज और प्रभाव आकलन। पूर्ण विवरण [`SECURITY.md`](SECURITY.md) में प्रलेखित हैं।
+**प्रतिक्रिया लक्ष्य (Response Targets):** मेंटेनर 48 घंटों के भीतर प्राप्ति की पुष्टि और 5 कार्य दिवसों के भीतर प्रारंभिक मूल्यांकन (ट्राइएज) का लक्ष्य रखते हैं (गैर-बाध्यकारी कार्य लक्ष्य, कोई संविदात्मक SLA प्रतिबद्धता नहीं)। पूर्ण विवरण [`SECURITY.md`](SECURITY.md) में प्रलेखित हैं।
 
 ---
 

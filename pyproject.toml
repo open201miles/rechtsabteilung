@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -60,17 +60,16 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/law-checker"
-Repository = "https://github.com/ellmos-ai/law-checker"
-Documentation = "https://github.com/ellmos-ai/law-checker#readme"
-Changelog = "https://github.com/ellmos-ai/law-checker/blob/main/CHANGELOG.md"
-Issues = "https://github.com/ellmos-ai/law-checker/issues"
-Security = "https://github.com/ellmos-ai/law-checker/blob/main/SECURITY.md"
+Homepage = "https://github.com/ellmos-ai/rechtsabteilung"
+Repository = "https://github.com/ellmos-ai/rechtsabteilung"
+Documentation = "https://github.com/ellmos-ai/rechtsabteilung#readme"
+Changelog = "https://github.com/ellmos-ai/rechtsabteilung/blob/main/CHANGELOG.md"
+Issues = "https://github.com/ellmos-ai/rechtsabteilung/issues"
+Security = "https://github.com/ellmos-ai/rechtsabteilung/blob/main/SECURITY.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/law-checker/blob/main/THIRD_PARTY_LICENSES.md"
-"Marketing Log" = "https://github.com/ellmos-ai/law-checker/blob/main/MARKETING-LOG.txt"
-"LLM Ready" = "https://raw.githubusercontent.com/ellmos-ai/law-checker/main/llms.txt"
+"Third-Party Licenses" = "https://github.com/ellmos-ai/rechtsabteilung/blob/main/THIRD_PARTY_LICENSES.md"
+"LLM Ready" = "https://raw.githubusercontent.com/ellmos-ai/rechtsabteilung/main/llms.txt"
 
 [tool.setuptools.packages.find]
 where = ["."]

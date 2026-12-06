@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Security SLA](https://img.shields.io/badge/Security-48h%20SLA-blue.svg)](SECURITY.md)
+[![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **سير عمل مفتوح المصدر مدعوم بالذكاء الاصطناعي للتوجيه القانوني الأولي المستند إلى المصادر وفق القانون الألماني.**
 
 > [!NOTE]
-> **اكتشاف وكلاء الذكاء الاصطناعي والنماذج اللغوية الكبيرة (AI / LLM):** يتوفر ملخص قابل للقراءة آليا في [`llms.txt`](llms.txt) (آخر فحص: 2026-09-19).
+> **اكتشاف وكلاء الذكاء الاصطناعي والنماذج اللغوية الكبيرة (AI / LLM):** يتوفر ملخص قابل للقراءة آليا في [`llms.txt`](llms.txt) ومؤشر التوافق [`llm.txt`](llm.txt) (آخر فحص: 2026-12-06).
 
 > [!IMPORTANT]
 > **إشعار مهم / Wichtig: توجيه قانوني أولي بمساعدة الذكاء الاصطناعي، وليس استشارة قانونية.** هذه الأداة ليست مكتب محاماة، وليست خدمة قانونية مستضافة، وليست بديلا عن التقييم القانوني الفردي من محام مرخص. يعتمد ما إذا كان نشر معين يشكل خدمة قانونية خاضعة للتنظيم بموجب قانون الخدمات القانونية الألماني (*Rechtsdienstleistungsgesetz*، RDG) على نموذج التشغيل ودور المشغل والحالة الفردية. لا توجد مراقبة آلية للمهل القانونية ولا يوجد ضمان للاكتمال أو الحداثة. إذا كانت هناك مراسلات قانونية رسمية أو إدارية أو قضائية ومهل زمنية جارية، فاستشر مستشارا قانونيا مؤهلا على الفور.
@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **التشغيل دون رفع الصلاحيات ووضع المستخدم** | يعمل تحت حسابات المستخدمين العادية دون صلاحيات إدارية مرتفعة (`RunAsInvoker`). | مكتبة Python 3 القياسية الخالصة واستدعاء CLI دون خطافات على مستوى النظام. |
 | 8 | **تقييم مخاطر حتمي** | يربط النتائج القانونية بإشارة مرور موضوعية من 4 مستويات (منخفض، متوسط، مرتفع، حرج) مع توجيه التخصص. | مصفوفة تقييم ثابتة في `references/eskalation_risiko.md`. |
 | 9 | **مصفوفة CI متعددة الأنظمة والتزامن** | يتم اختباره عبر Ubuntu و Windows و macOS مع إلغاء التشغيل المتزامن (`cancel-in-progress: true`). | سير عمل GitHub Actions (`.github/workflows/ci.yml`) على Python 3.10 حتى 3.13. |
-| 10 | **تطابق التوثيق ثنائي اللغة** | تطابق هيكلي ومفاهيمي وملاحي كامل بين التوثيق الإنجليزي والألماني. | تحقق آلي من العقود البرمجية في `tests/test_metadata.py`. |
+| 10 | **تطابق التوثيق عبر 11 لغة (World-Set)** | تطابق هيكلي ومفاهيمي ومخططي وملاحي كامل عبر جميع أدلة World-Set الإحدى عشرة (`en`، `de`، `es`، `fr`، `pt`، `ru`، `zh`، `ja`، `ar`، `hi`، `bn`). | تحقق آلي من العقود البرمجية عبر `check_language_parity.py` و`lint_mermaid.py` و`tests/test_metadata.py`. |
 
 ---
 
@@ -262,8 +262,8 @@ sequenceDiagram
 ### 1. استنساخ المستودع وتثبيت التبعيات
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 الاستدعاء داخل Claude Code:
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. التثبيت باستخدام نموذجك اللغوي (LLM)
+
+```text
+ثبت المستودع https://github.com/ellmos-ai/rechtsabteilung محليا وتحقق منه (يفضل استخدام commit محدد أو وسم إصدار ثابت؛ ولا تمرر أبدا نصوصا برمجية غير موثوقة مباشرة إلى الصدفة عبر pipe):
+1. اقرأ أولا ملفي llms.txt و SKILL.md في جذر المستودع.
+2. أنشئ بيئة افتراضية معزولة (.venv) ونفذ `pip install -e .` كما هو موثق في llms.txt.
+3. تحقق من الإعداد عبر `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` و `python -m pytest -q`، ثم اعرض النتائج.
 ```
 
 ---
@@ -405,7 +414,7 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 ## هيكل المستودع
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← مصفوفة CI متعددة الأنظمة (Ubuntu و Windows و macOS)
 ├── .github/workflows/stale.yml ← أتمتة تنظيف البلاغات وطلبات السحب الراكدة
 ├── SKILL.md                    ← سير عمل المهارة المنسقة (عملية من 10 خطوات)
@@ -424,10 +433,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← اختبارات الوحدة لجلب التشريعات واستخلاصها
 │   └── test_metadata.py        ← اختبارات العقد البرمجي وتكافؤ البيانات الوصفية الآلية
 ├── CHANGELOG.md                ← سجل الإصدارات والإطلاقات
-├── SECURITY.md                 ← سياسة الأمان مع اتفاقية استجابة خلال 48 ساعة
+├── CODE_OF_CONDUCT.md          ← مدونة قواعد السلوك Contributor Covenant (DE/EN)
+├── CONTRIBUTING.md             ← إرشادات المساهمة وبوابات فحص طلبات السحب (DE/EN)
+├── SECURITY.md                 ← سياسة الأمان مع هدف استجابة خلال 48 ساعة
 ├── THIRD_PARTY_LICENSES.md     ← تدقيق تراخيص الطرف الثالث، SBOM، وتصنيف § 5 UrhG
-├── MARKETING-LOG.txt           ← سجل التسويق المحلي وقابلية الاكتشاف
 ├── llms.txt                    ← سياق قابل للقراءة آليا لوكلاء البرمجة بالذكاء الاصطناعي
+├── llm.txt                     ← مؤشر توافق يشير إلى llms.txt و SKILL.md
 ├── ellmos-module.v2.json       ← بيان الوحدة المعياري (rechtsabteilung)
 ├── pyproject.toml              ← البيانات الوصفية لحزمة PEP 621 وإعدادات الاختبار
 ├── _data/gesetze/              ← ملفات التشريعات المنزلة (مستبعدة عبر .gitignore)
@@ -439,11 +450,12 @@ law-checker/
 <a id="sec-16"></a>
 ## سياسة الأمان
 
-الأمان والسرية وسلامة البيانات ركائز أساسية. يمكن الإبلاغ عن الثغرات الأمنية بشكل خاص عبر:
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- جهات الاتصال الأمنية المباشرة: `security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+الأمان والسرية وسلامة البيانات ركائز أساسية. للإبلاغ عن الثغرات الأمنية يرجى اتباع ما يلي:
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (قناة الإبلاغ السرية المفضلة).
+- خيار بديل في حال عدم تفعيل Private Vulnerability Reporting لهذا المستودع بعد: افتح [طلب تواصل أمني خالٍ من التفاصيل](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) يتضمن الكلمات الإنجليزية `"Security contact request"` فقط — دون أي تفاصيل عن الثغرة أو خطوات استغلال أو سجلات أو مسارات أو بيانات قضايا. سيقوم أحد المشرفين بعد ذلك بإنشاء قناة خاصة.
+- لا يوجد حاليا صندوق بريد إلكتروني مراقب للبلاغات الأمنية؛ يرجى عدم الإبلاغ عبر البريد الإلكتروني وعدم نشر أي تفاصيل عن الثغرات في البلاغات العامة مطلقا.
 
-**الالتزامات:** تأكيد الاستلام خلال 48 ساعة، والفرز الأولي وتقييم الأثر خلال 5 أيام عمل. التفاصيل الكاملة موثقة في [`SECURITY.md`](SECURITY.md).
+**أهداف الاستجابة (Response Targets):** يسعى المشرفون إلى تأكيد الاستلام خلال 48 ساعة وإجراء تقييم أولي (فرز) خلال 5 أيام عمل (أهداف عمل غير ملزمة وليست التزاما تعاقديا لاتفاقية مستوى الخدمة SLA). التفاصيل الكاملة موثقة في [`SECURITY.md`](SECURITY.md).
 
 ---
 

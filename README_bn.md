@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Security SLA](https://img.shields.io/badge/Security-48h%20SLA-blue.svg)](SECURITY.md)
+[![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **জার্মান আইনের অধীনে উৎস-নির্ভর প্রাথমিক আইনি দিকনির্দেশনার জন্য ওপেন-সোর্স AI ওয়ার্কফ্লো।**
 
 > [!NOTE]
-> **AI / LLM এজেন্ট অনুসন্ধান:** মেশিন-পাঠযোগ্য সারসংক্ষেপ [`llms.txt`](llms.txt)-এ উপলব্ধ (সর্বশেষ যাচাই: 2026-09-19)।
+> **AI / LLM এজেন্ট অনুসন্ধান:** মেশিন-পাঠযোগ্য সারসংক্ষেপ [`llms.txt`](llms.txt) এবং সামঞ্জস্য নির্দেশক [`llm.txt`](llm.txt)-এ উপলব্ধ (সর্বশেষ যাচাই: 2026-12-06)।
 
 > [!IMPORTANT]
 > **গুরুত্বপূর্ণ বিজ্ঞপ্তি / Wichtig: AI-সহায়তাপ্রাপ্ত প্রাথমিক আইনি দিকনির্দেশনা, কোনো আইনি পরামর্শ নয়।** এই টুলটি কোনো ল ফার্ম নয়, কোনো হোস্টেড আইনি সেবা নয় এবং লাইসেন্সপ্রাপ্ত আইনজীবীর ব্যক্তিগত আইনি মূল্যায়নের বিকল্পও নয়। কোনো নির্দিষ্ট স্থাপনা জার্মান আইনি সেবা আইন (*Rechtsdienstleistungsgesetz*, RDG)-এর অধীনে নিয়ন্ত্রিত আইনি সেবা হিসেবে গণ্য হবে কি না, তা পরিচালন মডেল, পরিচালকের ভূমিকা এবং নির্দিষ্ট মামলার ওপর নির্ভর করে। এতে কোনো স্বয়ংক্রিয় সময়সীমা (Deadline) নজরদারি নেই এবং সম্পূর্ণতা বা হালনাগাদ থাকার কোনো নিশ্চয়তা নেই। যদি সরকারি, প্রশাসনিক বা বিচারিক আইনি চিঠিপত্র এবং চলমান সময়সীমা জড়িত থাকে, তবে অবিলম্বে যোগ্য আইনি পরামর্শদাতার সাথে যোগাযোগ করুন।
@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **অ-উন্নীত ও ব্যবহারকারী-মোড নিরাপত্তা** | কোনো প্রশাসনিক অধিকার বৃদ্ধি (`RunAsInvoker`) ছাড়াই সাধারণ অ-সুবিধাপ্রাপ্ত ব্যবহারকারী অ্যাকাউন্টে চলে। | সিস্টেম-স্তরের হুক ছাড়াই বিশুদ্ধ Python 3 স্ট্যান্ডার্ড লাইব্রেরি ও CLI আহ্বান। |
 | 8 | **নির্ণায়ক ঝুঁকি স্কোরিং** | বিশেষজ্ঞ রাউটিংসহ আইনি ফলাফলকে বস্তুনিষ্ঠ 4-স্তরের ট্র্যাফিক লাইটে (Low, Medium, High, Critical) ম্যাপ করে। | `references/eskalation_risiko.md`-এ নির্দিষ্ট মূল্যায়ন ম্যাট্রিক্স। |
 | 9 | **মাল্টি-OS CI ম্যাট্রিক্স ও সমসাময়িকতা** | সমসাময়িক রান বাতিলকরণসহ (`cancel-in-progress: true`) Ubuntu, Windows এবং macOS-এ পরীক্ষিত। | Python 3.10 থেকে 3.13 পর্যন্ত GitHub Actions ওয়ার্কফ্লো (`.github/workflows/ci.yml`)। |
-| 10 | **দ্বিভাষিক নথি সমতা** | ইংরেজি ও জার্মান নথিপত্র জুড়ে সম্পূর্ণ কাঠামোগত, ধারণাগত ও নেভিগেশন সমতা। | `tests/test_metadata.py`-এ স্বয়ংক্রিয় চুক্তি যাচাইকরণ। |
+| 10 | **11-ভাষার World-Set নথি সমতা** | সকল 11টি World-Set নির্দেশিকা (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`) জুড়ে সম্পূর্ণ কাঠামোগত, ধারণাগত, ডায়াগ্রাম এবং নেভিগেশন সমতা। | `check_language_parity.py`, `lint_mermaid.py` এবং `tests/test_metadata.py`-এর মাধ্যমে স্বয়ংক্রিয় চুক্তি যাচাইকরণ। |
 
 ---
 
@@ -262,8 +262,8 @@ FolderHome উৎস কমিট [51d5dc71](https://github.com/ellmos-ai/Folder
 ### 1. রিপোজিটরি ক্লোন করুন এবং ডিপেন্ডেন্সি ইনস্টল করুন
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 Claude Code-এ আহ্বান করুন:
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. আপনার LLM দিয়ে ইনস্টল করুন
+
+```text
+স্থানীয়ভাবে https://github.com/ellmos-ai/rechtsabteilung ইনস্টল ও যাচাই করুন (পিন করা commit বা রিলিজ ট্যাগ অগ্রাধিকার দিন; অবিশ্বস্ত স্ক্রিপ্ট কখনোই সরাসরি শেলে পাইপ করবেন না):
+1. প্রথমে রিপোজিটরি রুটে থাকা llms.txt এবং SKILL.md পড়ুন।
+2. একটি বিচ্ছিন্ন ভার্চুয়াল এনভায়রনমেন্ট (.venv) তৈরি করুন এবং llms.txt-এ নথিভুক্ত নির্দেশ অনুযায়ী `pip install -e .` চালান।
+3. `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` এবং `python -m pytest -q` দিয়ে সেটআপ যাচাই করুন, তারপর ফলাফল রিপোর্ট করুন।
 ```
 
 ---
@@ -405,7 +414,7 @@ Claude Code-এ আহ্বান করুন:
 ## রিপোজিটরি কাঠামো
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← মাল্টি-OS CI ম্যাট্রিক্স (Ubuntu, Windows, macOS)
 ├── .github/workflows/stale.yml ← পুরনো Issue এবং Pull Request স্বয়ংক্রিয়করণ
 ├── SKILL.md                    ← অর্কেস্ট্রেটিং Skill ওয়ার্কফ্লো (10-ধাপের প্রক্রিয়া)
@@ -424,10 +433,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← আইন সংগ্রহ ও নিষ্কাশনের ইউনিট টেস্ট
 │   └── test_metadata.py        ← স্বয়ংক্রিয় চুক্তি ও মেটাডাটা সমতা পরীক্ষা
 ├── CHANGELOG.md                ← সংস্করণ ও রিলিজ ইতিহাস
-├── SECURITY.md                 ← 48 ঘণ্টা প্রতিক্রিয়া SLA-সহ নিরাপত্তা নীতি
+├── CODE_OF_CONDUCT.md          ← Contributor Covenant আচরণবিধি (DE/EN)
+├── CONTRIBUTING.md             ← অবদান নির্দেশিকা ও PR যাচাইকরণ গেট (DE/EN)
+├── SECURITY.md                 ← 48 ঘণ্টা প্রতিক্রিয়া লক্ষ্য-সহ নিরাপত্তা নীতি
 ├── THIRD_PARTY_LICENSES.md     ← তৃতীয়-পক্ষ লাইসেন্স অডিট, SBOM ও § 5 UrhG শ্রেণিবিভাগ
-├── MARKETING-LOG.txt           ← স্থানীয় মার্কেটিং ও আবিষ্কারযোগ্যতা ব্যাকলগ
 ├── llms.txt                    ← AI কোডিং এজেন্টের জন্য মেশিন-পাঠযোগ্য প্রসঙ্গ
+├── llm.txt                     ← llms.txt ও SKILL.md-এর জন্য সামঞ্জস্য নির্দেশক
 ├── ellmos-module.v2.json       ← মানসম্মত মডিউল ম্যানিফেস্ট (rechtsabteilung)
 ├── pyproject.toml              ← PEP 621 প্যাকেজ মেটাডাটা ও পরীক্ষা কনফিগারেশন
 ├── _data/gesetze/              ← ডাউনলোডকৃত আইন ফাইল (.gitignore দ্বারা উপেক্ষিত)
@@ -439,11 +450,12 @@ law-checker/
 <a id="sec-16"></a>
 ## নিরাপত্তা নীতি
 
-নিরাপত্তা, গোপনীয়তা এবং ডেটা সুরক্ষা মৌলিক ভিত্তি। নিরাপত্তা দুর্বলতা ব্যক্তিগতভাবে নিম্নলিখিত মাধ্যমে জানানো যেতে পারে:
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- সরাসরি নিরাপত্তা যোগাযোগ: `security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+নিরাপত্তা, গোপনীয়তা এবং ডেটা সুরক্ষা মৌলিক ভিত্তি। নিরাপত্তা দুর্বলতা জানানোর জন্য অনুগ্রহ করে নিম্নলিখিত মাধ্যম ব্যবহার করুন:
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (পছন্দসই গোপনীয় রিপোর্টিং মাধ্যম)।
+- বিকল্প উপায় (যদি এই রিপোজিটরির জন্য Private Vulnerability Reporting এখনো সক্রিয় না হয়ে থাকে): শুধুমাত্র ইংরেজি শব্দ `"Security contact request"` সংবলিত একটি [বিস্তারিত-মুক্ত নিরাপত্তা যোগাযোগ অনুরোধ](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) খুলুন — এতে কোনো দুর্বলতার বিবরণ, এক্সপ্লয়েট ধাপ, লগ, পাথ বা কেস ডেটা যুক্ত করবেন না। এরপর একজন মেইনটেইনার একটি ব্যক্তিগত চ্যানেল স্থাপন করবেন।
+- বর্তমানে কোনো পর্যবেক্ষণাধীন নিরাপত্তা ইমেইল ইনবক্স নেই; অনুগ্রহ করে ইমেইলের মাধ্যমে রিপোর্ট করবেন না এবং সর্বজনীন Issue-তে কখনোই দুর্বলতার বিবরণ প্রকাশ করবেন না।
 
-**প্রতিশ্রুতি:** 48 ঘণ্টার মধ্যে প্রাপ্তিস্বীকার; 5 কার্যদিবসের মধ্যে প্রাথমিক ট্রায়াজ ও প্রভাব মূল্যায়ন। সম্পূর্ণ বিবরণ [`SECURITY.md`](SECURITY.md)-এ নথিভুক্ত রয়েছে।
+**প্রতিক্রিয়া লক্ষ্য (Response Targets):** মেইনটেইনাররা 48 ঘণ্টার মধ্যে প্রাপ্তিস্বীকার এবং 5 কার্যদিবসের মধ্যে প্রাথমিক মূল্যায়ন (ট্রায়াজ) করার লক্ষ্য রাখেন (বাধ্যতামূলক নয় এমন কার্যলক্ষ্য, কোনো চুক্তিভিত্তিক SLA প্রতিশ্রুতি নয়)। সম্পূর্ণ বিবরণ [`SECURITY.md`](SECURITY.md)-এ নথিভুক্ত রয়েছে।
 
 ---
 

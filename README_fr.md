@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/Confidentialit%C3%A9-100%25%20Hors--ligne%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Niveau%201%20Conforme-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![SLA Sécurité](https://img.shields.io/badge/S%C3%A9curit%C3%A9-48h%20SLA-blue.svg)](SECURITY.md)
+[![Objectif Sécurité](https://img.shields.io/badge/S%C3%A9curit%C3%A9-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Conforme-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Écosystème : ellmos-ai](https://img.shields.io/badge/%C3%89cosyst%C3%A8me-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **Flux de travail d'IA open source pour une première orientation juridique fondée sur les sources en droit allemand.**
 
 > [!NOTE]
-> **Découverte par les agents d'IA / LLM :** Un résumé lisible par machine est disponible dans [`llms.txt`](llms.txt) (dernière vérification : 2026-09-19).
+> **Découverte par les agents d'IA / LLM :** Un résumé lisible par machine est disponible dans [`llms.txt`](llms.txt) et [`llm.txt`](llm.txt) (dernière vérification : 2026-12-06).
 
 > [!IMPORTANT]
 > **Avis important / Wichtig : Première orientation juridique assistée par IA, ne constitue pas un conseil juridique.** Cet outil n'est ni un cabinet d'avocats, ni un service juridique hébergé, et ne remplace pas une analyse juridique individuelle par une avocate ou un avocat habilité. La qualification d'un déploiement spécifique en tant que prestation juridique réglementée au sens de la loi allemande sur les services juridiques (*Rechtsdienstleistungsgesetz*, RDG) dépend du modèle opérationnel, du rôle de l'opérateur et du cas d'espèce. Aucune surveillance automatisée des délais ni aucune garantie d'exhaustivité ou d'actualité n'est fournie. En présence d'un courrier officiel, administratif ou judiciaire et de délais en cours, consultez immédiatement un conseil juridique qualifié.
@@ -208,7 +208,7 @@ L'outil garantit 10 invariants architecturaux et d'exécution immuables :
 | 7 | **Sans élévation et sûreté en mode utilisateur** | S'exécute sous des comptes utilisateur standard sans privilèges ni élévation administrative (`RunAsInvoker`). | Bibliothèque standard Python 3 pure et invocation CLI sans crochets (*hooks*) système. |
 | 8 | **Notation déterministe du risque** | Associe les constats juridiques à un feu tricolore objectif à 4 niveaux (Faible, Moyen, Élevé, Critique) avec orientation par spécialité. | Matrice d'évaluation fixe dans `references/eskalation_risiko.md`. |
 | 9 | **Matrice CI Multi-OS et concurrence** | Testé sur Ubuntu, Windows et macOS avec annulation des exécutions concurrentes (`cancel-in-progress: true`). | Workflow GitHub Actions (`.github/workflows/ci.yml`) sur Python 3.10 à 3.13. |
-| 10 | **Parité documentaire bilingue** | Parité structurelle, conceptuelle et de navigation complète entre les documentations anglaise et allemande. | Vérification automatisée de contrat dans `tests/test_metadata.py`. |
+| 10 | **Parité documentaire World-Set en 11 langues** | Parité structurelle, conceptuelle, des diagrammes et de navigation complète sur les 11 guides World-Set (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Vérification automatisée des contrats via `check_language_parity.py`, `lint_mermaid.py` et `tests/test_metadata.py`. |
 
 ---
 
@@ -262,8 +262,8 @@ Au commit source FolderHome [51d5dc71](https://github.com/ellmos-ai/FolderHome/c
 ### 1. Cloner le dépôt et installer les dépendances
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ Dans `~/.claude/skills/rechtsabteilung/SKILL.md`, définissez `<MODUL>` sur le c
 Invocation dans Claude Code :
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. Installer avec votre LLM
+
+```text
+Installez et vérifiez https://github.com/ellmos-ai/rechtsabteilung localement (privilégiez un commit épinglé ou un tag de version ; ne redirigez jamais des scripts non fiables vers un shell) :
+1. Lisez d'abord llms.txt et SKILL.md à la racine du dépôt.
+2. Créez un environnement virtuel isolé (.venv) et exécutez `pip install -e .` comme documenté dans llms.txt.
+3. Vérifiez l'installation avec `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` et `python -m pytest -q`, puis rapportez les résultats.
 ```
 
 ---
@@ -405,7 +414,7 @@ Chaque évaluation juridique générée par `law-checker` respecte strictement l
 ## Structure du dépôt
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← Matrice CI Multi-OS (Ubuntu, Windows, macOS)
 ├── .github/workflows/stale.yml ← Automatisation des issues et PR inactives
 ├── SKILL.md                    ← Workflow orchestrateur du skill (processus en 10 étapes)
@@ -424,10 +433,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← Tests unitaires de collecte et d'extraction normative
 │   └── test_metadata.py        ← Tests automatisés de contrat et de parité des métadonnées
 ├── CHANGELOG.md                ← Historique des versions et des livraisons
-├── SECURITY.md                 ← Politique de sécurité avec SLA de réponse de 48h
+├── CODE_OF_CONDUCT.md          ← Code de conduite Contributor Covenant (DE/EN)
+├── CONTRIBUTING.md             ← Règles de contribution et contrôles PR (DE/EN)
+├── SECURITY.md                 ← Politique de sécurité avec objectif de réponse de 48h
 ├── THIRD_PARTY_LICENSES.md     ← Audit des licences tierces, SBOM et qualification § 5 UrhG
-├── MARKETING-LOG.txt           ← Backlog local de marketing et de découvrabilité
 ├── llms.txt                    ← Contexte lisible par machine pour les agents de code IA
+├── llm.txt                     ← Pointeur de compatibilité vers llms.txt et SKILL.md
 ├── ellmos-module.v2.json       ← Manifeste de module standardisé (rechtsabteilung)
 ├── pyproject.toml              ← Métadonnées de paquet PEP 621 et configuration des tests
 ├── _data/gesetze/              ← Fichiers de lois téléchargés (ignorés via .gitignore)
@@ -440,10 +451,11 @@ law-checker/
 ## Politique de sécurité
 
 La sécurité, la confidentialité et la sûreté des données sont fondamentales. Les vulnérabilités peuvent être signalées de manière confidentielle via :
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- Contacts sécurité directs : `security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (canal de signalement confidentiel privilégié).
+- Solution de repli si Private Vulnerability Reporting n'est pas encore activé pour ce dépôt : ouvrez une [demande de contact sécurité sans détails](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) contenant uniquement les mots `"Security contact request"` — sans aucun détail de vulnérabilité, étape d'exploitation, journal, chemin ni donnée de dossier. Un mainteneur mettra ensuite en place un canal privé.
+- Il n'existe actuellement aucune boîte e-mail de sécurité surveillée ; merci de ne pas effectuer de signalement par e-mail et de ne jamais publier de détails de vulnérabilité dans des issues publiques.
 
-**Engagements :** Accusé de réception sous 48 heures ; triage initial et évaluation d'impact sous 5 jours ouvrés. Tous les détails figurent dans [`SECURITY.md`](SECURITY.md).
+**Objectifs de réponse (Response Targets) :** Les mainteneurs visent un accusé de réception sous 48 heures et un triage initial sous 5 jours ouvrés (objectifs opérationnels non contraignants, sans engagement contractuel de SLA). Tous les détails figurent dans [`SECURITY.md`](SECURITY.md).
 
 ---
 

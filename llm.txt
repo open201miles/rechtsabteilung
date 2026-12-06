@@ -1,0 +1,12 @@
+# ellmos-ai/rechtsabteilung (law-checker) — LLM Compatibility Pointer
+
+Canonical machine-readable context: [llms.txt](llms.txt)
+Product workflow skill: [SKILL.md](SKILL.md)
+Repository: https://github.com/ellmos-ai/rechtsabteilung
+Version: 0.2.7 | License: MIT | Last-checked: 2026-12-06
+
+## Quick Verification
+- Prerequisites: Python >= 3.10, git
+- Install: `python -m venv .venv && .venv/bin/pip install -e .` (Windows: `.venv\Scripts\pip install -e .`)
+- Verify CLI: `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list`
+- Verify Tests: `python -m pytest -q`

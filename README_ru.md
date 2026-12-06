@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/%D0%9F%D1%80%D0%B8%D0%B2%D0%B0%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-%D0%A3%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%201%20%D0%A1%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![SLA безопасности](https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C-48h%20SLA-blue.svg)](SECURITY.md)
+[![Цель отклика](https://img.shields.io/badge/%D0%91%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20%D0%A1%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Экосистема: ellmos-ai](https://img.shields.io/badge/%D0%AD%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **ИИ-рабочий процесс с открытым исходным кодом для первичной правовой ориентировки по немецкому праву с опорой на первоисточники.**
 
 > [!NOTE]
-> **Обнаружение ИИ- / LLM-агентами:** Машиночитаемая сводка доступна в файле [`llms.txt`](llms.txt) (последняя проверка: 2026-09-19).
+> **Обнаружение ИИ- / LLM-агентами:** Машиночитаемая сводка доступна в файлах [`llms.txt`](llms.txt) и [`llm.txt`](llm.txt) (последняя проверка: 2026-12-06).
 
 > [!IMPORTANT]
 > **Важное уведомление / Wichtig: Первичная правовая ориентировка с поддержкой ИИ, не является юридической консультацией.** Данный инструмент не является адвокатским бюро или размещённым юридическим сервисом и не заменяет индивидуальную правовую оценку допущенным к практике адвокатом. Является ли конкретное развёртывание регулируемой юридической услугой согласно Закону Германии о юридических услугах (*Rechtsdienstleistungsgesetz*, RDG), зависит от операционной модели, роли оператора и конкретного случая. Автоматический контроль процессуальных сроков не осуществляется, а гарантия полноты или актуальности не предоставляется. При поступлении официальной, административной или судебной корреспонденции и течении сроков немедленно обратитесь к квалифицированному юристу.
@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **Работа без повышения привилегий** | Запускается под обычными непривилегированными учётными записями без прав администратора (`RunAsInvoker`). | Чистая стандартная библиотека Python 3 и вызов из CLI без системных перехватчиков. |
 | 8 | **Детерминированная оценка рисков** | Соотносит правовые выводы с объективным 4-уровневым светофором (Низкий, Средний, Высокий, Критический) и подбором специализации. | Фиксированная матрица оценки в `references/eskalation_risiko.md`. |
 | 9 | **Мульти-ОС матрица CI и параллелизм** | Тестируется на Ubuntu, Windows и macOS с отменой устаревших параллельных прогонов (`cancel-in-progress: true`). | Рабочий процесс GitHub Actions (`.github/workflows/ci.yml`) на Python 3.10–3.13. |
-| 10 | **Двуязычный паритет документации** | Полный структурный, концептуальный и навигационный паритет между английской и немецкой документацией. | Автоматическая проверка контрактов в `tests/test_metadata.py`. |
+| 10 | **Паритет документации World-Set на 11 языках** | Полный структурный, концептуальный, диаграммный и навигационный паритет по всем 11 руководствам World-Set (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Автоматическая проверка контрактов с помощью `check_language_parity.py`, `lint_mermaid.py` и `tests/test_metadata.py`. |
 
 ---
 
@@ -262,8 +262,8 @@ sequenceDiagram
 ### 1. Клонирование репозитория и установка зависимостей
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 Вызов в Claude Code:
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. Установка с помощью вашей LLM
+
+```text
+Установите и проверьте https://github.com/ellmos-ai/rechtsabteilung локально (предпочитайте зафиксированный коммит или тег релиза; никогда не передавайте недоверенные скрипты напрямую в оболочку):
+1. Сначала прочитайте llms.txt и SKILL.md в корне репозитория.
+2. Создайте изолированное виртуальное окружение (.venv) и выполните `pip install -e .`, как описано в llms.txt.
+3. Проверьте установку командами `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` и `python -m pytest -q`, затем сообщите о результатах.
 ```
 
 ---
@@ -406,7 +415,7 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 ## Структура репозитория
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← Мульти-ОС матрица CI (Ubuntu, Windows, macOS)
 ├── .github/workflows/stale.yml ← Автоматизация неактивных issues и PR
 ├── SKILL.md                    ← Оркестрирующий рабочий процесс навыка (10 шагов)
@@ -425,10 +434,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← Юнит-тесты загрузки и извлечения законов
 │   └── test_metadata.py        ← Автоматические тесты контрактов и паритета метаданных
 ├── CHANGELOG.md                ← История версий и релизов
-├── SECURITY.md                 ← Политика безопасности с SLA отклика 48 ч
+├── CODE_OF_CONDUCT.md          ← Кодекс поведения Contributor Covenant (DE/EN)
+├── CONTRIBUTING.md             ← Руководство по участию и шлюзы проверки PR (DE/EN)
+├── SECURITY.md                 ← Политика безопасности с целевым временем отклика 48 ч
 ├── THIRD_PARTY_LICENSES.md     ← Аудит сторонних лицензий, SBOM и статус § 5 UrhG
-├── MARKETING-LOG.txt           ← Локальный бэклог маркетинга и обнаруживаемости
 ├── llms.txt                    ← Машиночитаемый контекст для ИИ-агентов разработки
+├── llm.txt                     ← Указатель совместимости на llms.txt и SKILL.md
 ├── ellmos-module.v2.json       ← Стандартизированный манифест модуля (rechtsabteilung)
 ├── pyproject.toml              ← Метаданные пакета PEP 621 и конфигурация тестов
 ├── _data/gesetze/              ← Загруженные файлы законов (исключены через .gitignore)
@@ -440,11 +451,12 @@ law-checker/
 <a id="sec-16"></a>
 ## Политика безопасности
 
-Безопасность, конфиденциальность и сохранность данных являются основополагающими. Об уязвимостях можно сообщать конфиденциально через:
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- Прямые контакты по безопасности: `security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+Безопасность, конфиденциальность и сохранность данных являются основополагающими. Об уязвимостях можно конфиденциально сообщить через:
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (предпочтительный конфиденциальный канал).
+- Резервный вариант, если Private Vulnerability Reporting ещё не включён для данного репозитория: откройте [запрос контакта по безопасности без подробностей](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request), содержащий только слова `"Security contact request"` — без каких-либо сведений об уязвимости, шагов эксплуатации, логов, путей или данных дела. После этого мейнтейнер настроит закрытый канал.
+- В настоящее время отслеживаемый почтовый ящик безопасности отсутствует; пожалуйста, не отправляйте сообщения по электронной почте и никогда не публикуйте детали уязвимостей в открытых issues.
 
-**Обязательства:** Подтверждение получения в течение 48 часов; первичный триаж и оценка последствий в течение 5 рабочих дней. Подробные сведения приведены в [`SECURITY.md`](SECURITY.md).
+**Целевые сроки реагирования (Response Targets):** Мейнтейнеры стремятся подтвердить получение в течение 48 часов и провести первичный триаж в течение 5 рабочих дней (необязывающие рабочие ориентиры, не договорное SLA). Все подробности приведены в [`SECURITY.md`](SECURITY.md).
 
 ---
 

@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Security SLA](https://img.shields.io/badge/Security-48h%20SLA-blue.svg)](SECURITY.md)
+[![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **ドイツ法に基づく出典根拠付きの法的初期オリエンテーションのためのオープンソース AI ワークフロー。**
 
 > [!NOTE]
-> **AI / LLM エージェント向け検出情報：** 機械可読な概要は [`llms.txt`](llms.txt) に掲載されています（最終確認日：2026-09-19）。
+> **AI / LLM エージェント向け検出情報：** 機械可読な概要は [`llms.txt`](llms.txt) および互換ポインタ [`llm.txt`](llm.txt) に掲載されています（最終確認日：2026-12-06）。
 
 > [!IMPORTANT]
 > **重要なお知らせ / Wichtig：AI 支援による法的な初期オリエンテーションであり、法的助言ではありません。** 本ツールは法律事務所ではなく、ホスト型の法律サービスでもなく、資格を有する弁護士による個別具体的な法的評価に代わるものではありません。特定の運用形態がドイツ法律サービス法（*Rechtsdienstleistungsgesetz*、RDG）の規制対象となる法律サービスに該当するか否かは、運用モデル、運営者の立場、および個別事案の状況に依存します。自動的な期限管理機能はなく、完全性または最新性の保証もありません。官公庁、行政機関、または裁判所からの法的文書や進行中の法定・不服申立期限が関係する場合は、直ちに資格を有する弁護士へご相談ください。
@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **非昇格＆ユーザーモード安全性** | 管理者権限昇格なし（`RunAsInvoker`）で通常の非特権ユーザーアカウント上で動作。 | システムフックを使わない純粋な Python 3 標準ライブラリと CLI 呼び出し。 |
 | 8 | **決定論的リスクスコアリング** | 法的所見を客観的な 4 段階信号機（低、中、高、重大）と専門分野ルートへマッピング。 | `references/eskalation_risiko.md` に定義された固定評価マトリクス。 |
 | 9 | **マルチ OS CI マトリクス＆同時実行制御** | Ubuntu、Windows、macOS 横断テストと同時実行キャンセル（`cancel-in-progress: true`）。 | Python 3.10〜3.13 対象の GitHub Actions ワークフロー（`.github/workflows/ci.yml`）。 |
-| 10 | **バイリンガル文書パリティ** | 英語およびドイツ語ドキュメント間での完全な構造・概念・ナビゲーションの整合性。 | `tests/test_metadata.py` による自動契約検証。 |
+| 10 | **11 言語 World-Set 文書パリティ** | 全 11 言語の World-Set ガイド（`en`、`de`、`es`、`fr`、`pt`、`ru`、`zh`、`ja`、`ar`、`hi`、`bn`）間で完全な構造・概念・図表・ナビゲーションの整合性を維持。 | `check_language_parity.py`、`lint_mermaid.py`、および `tests/test_metadata.py` による自動契約検証。 |
 
 ---
 
@@ -262,8 +262,8 @@ FolderHome のソースコミット [51d5dc71](https://github.com/ellmos-ai/Fold
 ### 1. リポジトリのクローンと依存関係のインストール
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 Claude Code での呼び出し例：
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. LLM を使ったインストール
+
+```text
+https://github.com/ellmos-ai/rechtsabteilung をローカルにインストールして検証してください（固定されたコミットまたはリリースタグを優先し、信頼できないスクリプトをシェルへ直接パイプ実行しないでください）：
+1. まずリポジトリルートにある llms.txt と SKILL.md を読み込んでください。
+2. 分離された仮想環境（.venv）を作成し、llms.txt の記載に従って `pip install -e .` を実行してください。
+3. `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` と `python -m pytest -q` でセットアップを検証し、結果を報告してください。
 ```
 
 ---
@@ -405,7 +414,7 @@ Claude Code での呼び出し例：
 ## リポジトリ構成
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← マルチ OS CI マトリクス（Ubuntu、Windows、macOS）
 ├── .github/workflows/stale.yml ← 停滞 Issue および Pull Request 自動整理
 ├── SKILL.md                    ← オーケストレーション Skill ワークフロー（10 ステップ）
@@ -424,10 +433,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← 法令取得・抽出の単体テスト
 │   └── test_metadata.py        ← 自動契約およびメタデータ整合性テスト
 ├── CHANGELOG.md                ← バージョンおよびリリース履歴
-├── SECURITY.md                 ← 48 時間応答 SLA 付きセキュリティポリシー
+├── CODE_OF_CONDUCT.md          ← Contributor Covenant 行動規範（DE/EN）
+├── CONTRIBUTING.md             ← コントリビューションガイドラインおよび PR チェックゲート（DE/EN）
+├── SECURITY.md                 ← 48 時間応答目標付きセキュリティポリシー
 ├── THIRD_PARTY_LICENSES.md     ← サードパーティライセンス監査、SBOM、§ 5 UrhG 分類
-├── MARKETING-LOG.txt           ← ローカルマーケティングおよび発見可能性バックログ
 ├── llms.txt                    ← AI コーディングエージェント向け機械可読コンテキスト
+├── llm.txt                     ← llms.txt および SKILL.md への互換ポインタ
 ├── ellmos-module.v2.json       ← 標準モジュールマニフェスト（rechtsabteilung）
 ├── pyproject.toml              ← PEP 621 パッケージメタデータおよびテスト設定
 ├── _data/gesetze/              ← ダウンロード済み法令ファイル（.gitignore により除外）
@@ -439,11 +450,12 @@ law-checker/
 <a id="sec-16"></a>
 ## セキュリティポリシー
 
-セキュリティ、機密性、およびデータ保護は本プロジェクトの基盤です。脆弱性は以下を通じて非公開で報告できます：
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- 直接のセキュリティ連絡先：`security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+セキュリティ、機密性、およびデータ保護は本プロジェクトの基盤です。脆弱性の報告には以下の手順をご利用ください：
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new)（推奨される非公開報告ルート）。
+- フォールバック（本リポジトリで Private Vulnerability Reporting がまだ有効化されていない場合）：英語の文言 `"Security contact request"` のみを含む[詳細なしのセキュリティ連絡リクエスト](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request)を作成してください。脆弱性の詳細、悪用手順、ログ、パス、事例データは一切記載しないでください。メンテナーがその後、非公開チャネルを設置します。
+- 現在、監視対象のセキュリティ用メール受信箱は存在しません。メールでの報告や、公開 Issue への脆弱性詳細の投稿は絶対に行わないでください。
 
-**対応コミットメント：** 48 時間以内の受領確認、5 営業日以内の初期トリアージおよび影響評価。詳細は [`SECURITY.md`](SECURITY.md) に記載されています。
+**応答目標（Response Targets）：** メンテナーは 48 時間以内の受領確認および 5 営業日以内の初期トリアージ（第一次評価）を目指しています（拘束力のない運用目標であり、契約上の SLA 確約ではありません）。詳細は [`SECURITY.md`](SECURITY.md) に記載されています。
 
 ---
 

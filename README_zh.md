@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
 [![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Security SLA](https://img.shields.io/badge/Security-48h%20SLA-blue.svg)](SECURITY.md)
+[![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **基于官方权威法条文本的开源 AI 工作流，用于依据德国法律进行初步法律研判与合规参考。**
 
 > [!NOTE]
-> **AI / LLM 智能体发现：** 机器可读的项目摘要位于 [`llms.txt`](llms.txt)（最后核查日期：2026-09-19）。
+> **AI / LLM 智能体发现：** 机器可读的项目摘要位于 [`llms.txt`](llms.txt) 以及兼容指针 [`llm.txt`](llm.txt)（最后核查日期：2026-12-06）。
 
 > [!IMPORTANT]
 > **重要提示 / Wichtig：本工具仅提供 AI 辅助的初步法律参考，不构成法律意见或法律咨询。** 本工具不是律师事务所，也不是托管法律服务，不能替代执业律师的个案法律评估。具体部署是否构成德国《法律服务法》（*Rechtsdienstleistungsgesetz*，RDG）所规范的法律服务，取决于实际运营模式、运营方角色及具体个案情况。本工具不提供自动期限监控，也不对内容的完整性或时效性作出保证。如涉及行政机关、司法机关来函及正在进行的法定或诉讼期限，请立即咨询具备资质的专业律师。
@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **非提权与用户态安全** | 以普通非特权用户权限运行，无需任何系统管理员权限提升（`RunAsInvoker`）。 | 纯 Python 3 标准库与 CLI 调用，不使用系统级钩子。 |
 | 8 | **确定性风险评分** | 将分析结论映射至客观的 4 级风险交通灯（低、中、高、极高）并匹配专业领域。 | `references/eskalation_risiko.md` 中固化的评估矩阵。 |
 | 9 | **多系统 CI 矩阵与并发控制** | 在 Ubuntu、Windows 和 macOS 上运行测试，并启用并发取消（`cancel-in-progress: true`）。 | 覆盖 Python 3.10 至 3.13 的 GitHub Actions 工作流（`.github/workflows/ci.yml`）。 |
-| 10 | **双语文档一致性** | 英文与德文文档保持完整的结构、概念与导航一致性。 | 通过 `tests/test_metadata.py` 中的自动化契约测试校验。 |
+| 10 | **11 种语言 World-Set 文档一致性** | 在全部 11 份 World-Set 指南（`en`、`de`、`es`、`fr`、`pt`、`ru`、`zh`、`ja`、`ar`、`hi`、`bn`）之间保持完整的结构、概念、图表与导航一致性。 | 通过 `check_language_parity.py`、`lint_mermaid.py` 和 `tests/test_metadata.py` 进行自动化契约验证。 |
 
 ---
 
@@ -262,8 +262,8 @@ EU AI Act（欧盟人工智能法案）自我分类说明请参阅 [`docs/ai-act
 ### 1. 克隆仓库并安装依赖
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
 pip install -e .
@@ -294,6 +294,15 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 在 Claude Code 中调用示例：
 ```text
 /rechtsabteilung Is an imprint (Impressum) legally mandatory for purely personal open-source repositories on GitHub?
+```
+
+### 4. 使用你的 LLM 安装
+
+```text
+在本地安装并验证 https://github.com/ellmos-ai/rechtsabteilung（优先使用固定的 commit 或发布标签；切勿将不受信任的脚本通过管道直接输入 shell 执行）：
+1. 首先阅读仓库根目录中的 llms.txt 和 SKILL.md。
+2. 创建一个隔离的虚拟环境（.venv），并按照 llms.txt 中的说明运行 `pip install -e .`。
+3. 使用 `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` 和 `python -m pytest -q` 验证安装配置，然后汇报结果。
 ```
 
 ---
@@ -405,7 +414,7 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 ## 仓库目录结构
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← 跨平台 CI 矩阵（Ubuntu、Windows、macOS）
 ├── .github/workflows/stale.yml ← 过期 Issue 与 Pull Request 自动清理工作流
 ├── SKILL.md                    ← 编排主 Skill 工作流（10 步法流程）
@@ -424,10 +433,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← 法规抓取与提取单元测试
 │   └── test_metadata.py        ← 自动化契约与元数据一致性测试
 ├── CHANGELOG.md                ← 版本与发布历史记录
-├── SECURITY.md                 ← 含 48 小时响应 SLA 的安全策略
+├── CODE_OF_CONDUCT.md          ← Contributor Covenant 行为准则（DE/EN）
+├── CONTRIBUTING.md             ← 贡献指南与 PR 检查门禁（DE/EN）
+├── SECURITY.md                 ← 含 48 小时响应目标（非 SLA）的安全策略
 ├── THIRD_PARTY_LICENSES.md     ← 第三方许可证审计、SBOM 与 § 5 UrhG 定性说明
-├── MARKETING-LOG.txt           ← 本地推广与可发现性待办记录
 ├── llms.txt                    ← 面向 AI 编程智能体的机器可读上下文
+├── llm.txt                     ← 指向 llms.txt 与 SKILL.md 的兼容指针
 ├── ellmos-module.v2.json       ← 标准化模块清单（rechtsabteilung）
 ├── pyproject.toml              ← PEP 621 包元数据与测试配置
 ├── _data/gesetze/              ← 已下载的本地法规文件（通过 .gitignore 忽略）
@@ -439,11 +450,12 @@ law-checker/
 <a id="sec-16"></a>
 ## 安全策略
 
-安全性、保密性与数据防护是本项目的立身之本。如发现安全漏洞，可通过以下私密渠道报告：
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- 安全联系邮箱：`security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+安全性、保密性与数据防护是本项目的立身之本。如发现安全漏洞，请通过以下途径处理：
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new)（首选的私密报告渠道）。
+- 备选方案（若该仓库尚未开启 Private Vulnerability Reporting）：提交一份[无细节安全联系请求](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request)，内容仅包含英文单词 `"Security contact request"`——切勿附带任何漏洞细节、利用步骤、日志、路径或案件数据。维护者随后将建立私密沟通渠道。
+- 目前未设置专人监控的安全电子邮箱；请勿通过电子邮件报告，也切勿在公开 Issue 中披露任何漏洞细节。
 
-**响应承诺：** 48 小时内确认受理；5 个工作日内完成初步分诊与影响评估。完整细节请参阅 [`SECURITY.md`](SECURITY.md)。
+**响应目标（Response Targets）：** 维护者力争在 48 小时内确认受理，并在 5 个工作日内完成初步分诊（非约束性工作目标，不构成合同性质的 SLA 承诺）。完整细节请参阅 [`SECURITY.md`](SECURITY.md)。
 
 ---
 

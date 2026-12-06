@@ -12,7 +12,7 @@
 [![Local-First](https://img.shields.io/badge/Architektur-Local--First-green.svg)](#datenschutz-und-vertraulichkeit)
 [![Zero-Egress](https://img.shields.io/badge/Datenschutz-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#datenschutz-und-vertraulichkeit)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Konform-blue.svg)](THIRD_PARTY_LICENSES.md)
-[![Sicherheits-SLA](https://img.shields.io/badge/Sicherheit-48h%20SLA-blue.svg)](SECURITY.md)
+[![Sicherheits-Reaktionsziel](https://img.shields.io/badge/Sicherheit-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Konform-brightgreen.svg)](#rechtlicher-rahmen-und-rdg-einordnung)
 [![Claude Code Skill](https://img.shields.io/badge/Skill-Claude%20Code-purple.svg)](SKILL.md)
 [![Ökosystem: ellmos-ai](https://img.shields.io/badge/%C3%96kosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
@@ -23,7 +23,7 @@
 **Open-Source-KI-Workflow für quellbelegte rechtliche Ersteinschätzungen nach deutschem Recht.**
 
 > [!NOTE]
-> **KI- / LLM-Agenten-Erkennung:** Eine maschinenlesbare Zusammenfassung steht in [`llms.txt`](llms.txt) zur Verfügung (Stand: 2026-09-19).
+> **KI- / LLM-Agenten-Erkennung:** Eine maschinenlesbare Zusammenfassung steht in [`llms.txt`](llms.txt) und [`llm.txt`](llm.txt) zur Verfügung (Stand: 2026-12-06).
 
 > [!IMPORTANT]
 > **Wichtig: KI-gestützte Erstorientierung, keine Rechtsberatung.** Dieses Werkzeug ersetzt weder die individuelle Prüfung noch die Beratung durch eine zugelassene Rechtsanwältin oder einen zugelassenen Rechtsanwalt. Ob ein konkreter Einsatz eine Rechtsdienstleistung darstellt und zulässig ist, hängt von Einsatzform, Betreiberrolle und Einzelfall ab. Es erfolgt keine Fristenüberwachung und keine automatische Vollständigkeits- oder Aktualitätsgarantie. Bei behördlicher oder gerichtlicher Rechtspost sowie laufenden Rechtsbehelfsfristen ist unverzüglich professioneller Rechtsrat einzuholen.
@@ -204,7 +204,7 @@ Das System garantiert 10 unverletzliche Governance- und Laufzeit-Invarianten:
 | 7 | **Benutzermodus & Non-Elevation** | Sämtliche Skripte und Workflows laufen in regulären Benutzerrechten ohne administrative Elevation (`RunAsInvoker`). | Reiner Standard-Python-Interpreter ohne Systemtreiber oder Privilegieneskalation. |
 | 8 | **Deterministische Risikomatrix** | Jedes Gutachten ordnet Feststellungen einer 4-stufigen Skala (Gering, Mittel, Hoch, Kritisch) und einer Fachanwaltsdisziplin zu. | Feste Prüfungsmatrix in `references/eskalation_risiko.md`. |
 | 9 | **Multi-OS CI-Matrix & Concurrency** | Automatisierte Tests laufen auf Ubuntu, Windows und macOS mit strikter Concurrency-Stornierung (`cancel-in-progress`). | GitHub Actions Matrix (`.github/workflows/ci.yml`) über Python 3.10–3.13. |
-| 10 | **Zweisprachige Dokumentationsparität** | Vollständige Parität zwischen deutscher und englischer Dokumentation, verifiziert durch automatisierte Vertragstests. | Pytest-Vertragstestsuite in `tests/test_metadata.py`. |
+| 10 | **11-Sprachen-World-Set-Dokumentationsparität** | Vollständige Struktur-, Konzept-, Diagramm- und Navigationsparität über alle 11 World-Set-Sprachfassungen (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Automatisierte Vertragsprüfung via `check_language_parity.py`, `lint_mermaid.py` und `tests/test_metadata.py`. |
 
 ---
 
@@ -255,8 +255,8 @@ Im FolderHome-Source-Commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/c
 ### 1. Repository klonen und Abhängigkeiten einrichten
 
 ```bash
-git clone https://github.com/ellmos-ai/law-checker.git
-cd law-checker
+git clone https://github.com/ellmos-ai/rechtsabteilung.git
+cd rechtsabteilung
 
 # Abhängigkeiten installieren (erfordert Python >=3.10)
 pip install -e .
@@ -287,6 +287,15 @@ Passe in `~/.claude/skills/rechtsabteilung/SKILL.md` die Variable `<MODUL>` an d
 Aufruf in Claude Code:
 ```text
 /rechtsabteilung Ist ein Impressum für rein private Open-Source-Repositories auf GitHub verpflichtend?
+```
+
+### 4. Mit deinem LLM installieren
+
+```text
+Installiere und verifiziere https://github.com/ellmos-ai/rechtsabteilung lokal (bevorzuge einen gepinnten Commit oder Release-Tag; niemals ungeprüfte Skripte per curl|sh ausführen):
+1. Lies zuerst llms.txt und SKILL.md im Repository-Root.
+2. Erstelle eine isolierte virtuelle Umgebung (.venv) und führe `pip install -e .` gemäß llms.txt aus.
+3. Prüfe die Einrichtung mit `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` sowie `python -m pytest -q` und berichte das Ergebnis.
 ```
 
 ---
@@ -394,7 +403,7 @@ Jedes von `law-checker` erstellte Rechtsgutachten folgt strikt der standardisier
 ## Repository-Struktur
 
 ```text
-law-checker/
+rechtsabteilung/
 ├── .github/workflows/ci.yml    ← Multi-OS CI-Matrix (Ubuntu, Windows, macOS)
 ├── .github/workflows/stale.yml ← Automatisierte Bereinigung verwaister Issues & PRs
 ├── SKILL.md                    ← Orchestrierungs-Skill (10-Schritte-Workflow)
@@ -413,10 +422,12 @@ law-checker/
 │   ├── test_gesetze_fetch.py   ← Unit-Tests für Parser & XML-Extraktion
 │   └── test_metadata.py        ← Automatisierte Metadaten- & Paritäts-Tests
 ├── CHANGELOG.md                ← Chronologischer Versionsverlauf
-├── SECURITY.md                 ← Sicherheitsrichtlinie mit 48h-Reaktions-SLA
+├── CODE_OF_CONDUCT.md          ← Zweisprachiger Verhaltenskodex (Contributor Covenant v2.1)
+├── CONTRIBUTING.md             ← Zweisprachige Beitragsrichtlinie & PR-Prüfgates
+├── SECURITY.md                 ← Sicherheitsrichtlinie mit 48h-Reaktionsziel
 ├── THIRD_PARTY_LICENSES.md     ← Drittanbieter-Lizenzaudit, SBOM & § 5 UrhG Nachweis
-├── MARKETING-LOG.txt           ← Lokale Marketing- & Discoverability-Empfehlungen
 ├── llms.txt                    ← Maschinenlesbarer Kontext für KI-Agenten
+├── llm.txt                     ← Kompatibilitätsverweis auf llms.txt und SKILL.md
 ├── ellmos-module.v2.json       ← Modulmanifest (rechtsabteilung)
 ├── pyproject.toml              ← PEP 621 Metadaten & Test-Konfiguration
 ├── _data/gesetze/              ← Lokale Normtexte (unversioniert via .gitignore)
@@ -427,11 +438,12 @@ law-checker/
 
 ## Sicherheitsrichtlinie
 
-Sicherheit und Vertraulichkeit haben oberste Priorität. Schwachstellen können vertraulich gemeldet werden über:
-- [GitHub Security Advisories](https://github.com/ellmos-ai/law-checker/security/advisories)
-- E-Mail: `security@ellmos.ai` | `security@open-bricks.org` | `support@lukasgeiger.com` | `lukas@open-bricks.org`
+Sicherheit und Vertraulichkeit haben oberste Priorität. Schwachstellen bitte verantwortungsvoll melden über:
+- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (bevorzugter vertraulicher Meldeweg).
+- **Ausweichweg, falls private Meldungen noch nicht freigeschaltet sind:** eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) eröffnen, die ausschließlich die Worte `"Security contact request"` enthält — keinerlei Schwachstellendetails, Exploit-Schritte, Logs, Pfade oder Falldaten. Ein Maintainer richtet anschließend einen vertraulichen Rückkanal ein.
+- Derzeit existiert kein überwachtes Sicherheits-E-Mail-Postfach; bitte nicht per E-Mail melden und niemals Schwachstellendetails in öffentlichen Issues veröffentlichen.
 
-**Verbindliche SLAs:** Eingangsbestätigung innerhalb von 48 Stunden; Triage und Bewertung innerhalb von 5 Werktagen. Weitere Details in [`SECURITY.md`](SECURITY.md).
+**Reaktionsziele:** Die Maintainer streben eine Eingangsbestätigung innerhalb von 48 Stunden sowie eine Triage und Ersteinschätzung innerhalb von 5 Werktagen an (unverbindliche Arbeitsziele, keine vertragliche SLA-Zusage). Weitere Details in [`SECURITY.md`](SECURITY.md).
 
 ---
 
