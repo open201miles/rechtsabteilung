@@ -60,16 +60,16 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/rechtsabteilung"
-Repository = "https://github.com/ellmos-ai/rechtsabteilung"
-Documentation = "https://github.com/ellmos-ai/rechtsabteilung#readme"
-Changelog = "https://github.com/ellmos-ai/rechtsabteilung/blob/main/CHANGELOG.md"
-Issues = "https://github.com/ellmos-ai/rechtsabteilung/issues"
-Security = "https://github.com/ellmos-ai/rechtsabteilung/blob/main/SECURITY.md"
+Homepage = "https://github.com/open201miles/rechtsabteilung"
+Repository = "https://github.com/open201miles/rechtsabteilung"
+Documentation = "https://github.com/open201miles/rechtsabteilung#readme"
+Changelog = "https://github.com/open201miles/rechtsabteilung/blob/main/CHANGELOG.md"
+Issues = "https://github.com/open201miles/rechtsabteilung/issues"
+Security = "https://github.com/open201miles/rechtsabteilung/blob/main/SECURITY.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/rechtsabteilung/blob/main/THIRD_PARTY_LICENSES.md"
-"LLM Ready" = "https://raw.githubusercontent.com/ellmos-ai/rechtsabteilung/main/llms.txt"
+"Third-Party Licenses" = "https://github.com/open201miles/rechtsabteilung/blob/main/THIRD_PARTY_LICENSES.md"
+"LLM Ready" = "https://raw.githubusercontent.com/open201miles/rechtsabteilung/main/llms.txt"
 
 [tool.setuptools.packages.find]
 where = ["."]

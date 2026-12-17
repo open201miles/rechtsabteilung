@@ -2,7 +2,7 @@
 
 ## Deutsch
 
-Vielen Dank für dein Interesse, zu `ellmos-ai/rechtsabteilung` (`law-checker`) beizutragen!
+Vielen Dank für dein Interesse, zu `open201miles/rechtsabteilung` (`law-checker`) beizutragen!
 
 ### Wichtige Sicherheits- und Datenschutzgrenze
 
@@ -18,7 +18,7 @@ Bitte füge **niemals** reale Fallunterlagen, Klarnamen, Aktenzeichen, Schrifts�
 
 1. Repository klonen und in einer isolierten Umgebung installieren:
    ```bash
-   git clone https://github.com/ellmos-ai/rechtsabteilung.git
+   git clone https://github.com/open201miles/rechtsabteilung.git
    cd rechtsabteilung
    python -m venv .venv
    pip install -e ".[dev]"
@@ -39,7 +39,7 @@ Mit dem Einreichen eines Pull Requests erklärst du dich einverstanden, dass dei
 
 ## English
 
-Thank you for your interest in contributing to `ellmos-ai/rechtsabteilung` (`law-checker`)!
+Thank you for your interest in contributing to `open201miles/rechtsabteilung` (`law-checker`)!
 
 ### Mandatory Privacy & Case-Data Boundary
 
@@ -55,7 +55,7 @@ Thank you for your interest in contributing to `ellmos-ai/rechtsabteilung` (`law
 
 1. Clone the repository and install in an isolated virtual environment:
    ```bash
-   git clone https://github.com/ellmos-ai/rechtsabteilung.git
+   git clone https://github.com/open201miles/rechtsabteilung.git
    cd rechtsabteilung
    python -m venv .venv
    pip install -e ".[dev]"

@@ -208,7 +208,7 @@ La herramienta garantiza 10 invariantes arquitectónicas y de ejecución inmutab
 | 7 | **Sin elevación y seguridad en modo usuario** | Se ejecuta bajo cuentas de usuario estándar sin privilegios y sin elevación administrativa (`RunAsInvoker`). | Biblioteca estándar pura de Python 3 e invocación CLI sin ganchos a nivel de sistema. |
 | 8 | **Puntuación determinista de riesgo** | Asigna los hallazgos jurídicos a un semáforo objetivo de 4 niveles (Bajo, Medio, Alto, Crítico) con derivación por especialidad. | Matriz de evaluación fija en `references/eskalation_risiko.md`. |
 | 9 | **Matriz CI Multi-OS y concurrencia** | Probado en Ubuntu, Windows y macOS con cancelación de ejecuciones concurrentes (`cancel-in-progress: true`). | Flujo de trabajo de GitHub Actions (`.github/workflows/ci.yml`) en Python 3.10 a 3.13. |
-| 10 | **Paridad documental World-Set en 11 idiomas** | Paridad estructural, conceptual, de diagramas y de navegación completa en las 11 guías World-Set (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Verificación automatizada de contratos mediante `check_language_parity.py`, `lint_mermaid.py` y `tests/test_metadata.py`. |
+| 10 | **Paridad documental World-Set en 11 idiomas** | Paridad estructural, conceptual, de diagramas y de navegación completa en las 11 guías World-Set (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Verificación automatizada de contratos mediante `tests/test_metadata.py`. |
 
 ---
 
@@ -252,7 +252,7 @@ Autoclasificación respecto a la Ley de IA de la UE: véase [`docs/ai-act-note.m
 
 ### Consumidor FolderHome (fuente fijada)
 
-En el commit fuente de FolderHome [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c), el componente `law-checker` fija este repositorio en la [revisión a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2). Su puente valida el `pyproject.toml` fijado, el manifiesto del módulo y la configuración del registro local sin importar el flujo de trabajo del agente law-checker ni exponer una API de revisión jurídica. La cualificación informa cero invocaciones de red. El manifiesto del componente declara `legal.registry.read` sin puerta (*gate*) y `legal.orientation.handoff` con puerta (*gate*); ninguno declara efectos secundarios. Esto documenta una cualificación local de metadatos y una transferencia con puerta separada, no una evaluación jurídica ni una garantía de compatibilidad para revisiones posteriores.
+En el commit fuente de FolderHome [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c), el componente `law-checker` fija este repositorio en la [revisión a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2). Su puente valida el `pyproject.toml` fijado, el manifiesto del módulo y la configuración del registro local sin importar el flujo de trabajo del agente law-checker ni exponer una API de revisión jurídica. La cualificación informa cero invocaciones de red. El manifiesto del componente declara `legal.registry.read` sin puerta (*gate*) y `legal.orientation.handoff` con puerta (*gate*); ninguno declara efectos secundarios. Esto documenta una cualificación local de metadatos y una transferencia con puerta separada, no una evaluación jurídica ni una garantía de compatibilidad para revisiones posteriores.
 
 ---
 
@@ -262,7 +262,7 @@ En el commit fuente de FolderHome [51d5dc71](https://github.com/ellmos-ai/Folder
 ### 1. Clonar el repositorio e instalar las dependencias
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
@@ -299,7 +299,7 @@ Invocación en Claude Code:
 ### 4. Instalar con tu LLM
 
 ```text
-Instala y verifica https://github.com/ellmos-ai/rechtsabteilung localmente (prefiere un commit fijado o una etiqueta de lanzamiento; nunca canalices scripts no confiables a un shell):
+Instala y verifica https://github.com/open201miles/rechtsabteilung localmente (prefiere un commit fijado o una etiqueta de lanzamiento; nunca canalices scripts no confiables a un shell):
 1. Lee primero llms.txt y SKILL.md en la raíz del repositorio.
 2. Crea un entorno virtual aislado (.venv) y ejecuta `pip install -e .` según se documenta en llms.txt.
 3. Verifica la instalación con `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` y `python -m pytest -q`, y luego informa los resultados.
@@ -451,8 +451,8 @@ rechtsabteilung/
 ## Política de seguridad
 
 La seguridad, la confidencialidad y la protección de datos son fundamentales. Las vulnerabilidades pueden notificarse de forma confidencial a través de:
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (canal de notificación confidencial preferido).
-- Alternativa si Private Vulnerability Reporting aún no está habilitado para este repositorio: abre una [solicitud de contacto de seguridad sin detalles](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) que contenga únicamente las palabras `"Security contact request"` — sin detalles de la vulnerabilidad, pasos de explotación, registros, rutas ni datos del caso. Un mantenedor habilitará a continuación un canal privado.
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new) (canal de notificación confidencial preferido).
+- Alternativa si Private Vulnerability Reporting aún no está habilitado para este repositorio: abre una [solicitud de contacto de seguridad sin detalles](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request) que contenga únicamente las palabras `"Security contact request"` — sin detalles de la vulnerabilidad, pasos de explotación, registros, rutas ni datos del caso. Un mantenedor habilitará a continuación un canal privado.
 - Actualmente no existe un buzón de correo electrónico de seguridad supervisado; por favor, no notifiques por correo electrónico y nunca publiques detalles de vulnerabilidades en issues públicos.
 
 **Objetivos de respuesta (Response Targets):** Los mantenedores procuran enviar un acuse de recibo en un plazo de 48 horas y realizar un triaje inicial en un plazo de 5 días hábiles (objetivos operativos no vinculantes, no un compromiso contractual de SLA). Todos los detalles figuran en [`SECURITY.md`](SECURITY.md).

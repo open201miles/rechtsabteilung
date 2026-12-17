@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **التشغيل دون رفع الصلاحيات ووضع المستخدم** | يعمل تحت حسابات المستخدمين العادية دون صلاحيات إدارية مرتفعة (`RunAsInvoker`). | مكتبة Python 3 القياسية الخالصة واستدعاء CLI دون خطافات على مستوى النظام. |
 | 8 | **تقييم مخاطر حتمي** | يربط النتائج القانونية بإشارة مرور موضوعية من 4 مستويات (منخفض، متوسط، مرتفع، حرج) مع توجيه التخصص. | مصفوفة تقييم ثابتة في `references/eskalation_risiko.md`. |
 | 9 | **مصفوفة CI متعددة الأنظمة والتزامن** | يتم اختباره عبر Ubuntu و Windows و macOS مع إلغاء التشغيل المتزامن (`cancel-in-progress: true`). | سير عمل GitHub Actions (`.github/workflows/ci.yml`) على Python 3.10 حتى 3.13. |
-| 10 | **تطابق التوثيق عبر 11 لغة (World-Set)** | تطابق هيكلي ومفاهيمي ومخططي وملاحي كامل عبر جميع أدلة World-Set الإحدى عشرة (`en`، `de`، `es`، `fr`، `pt`، `ru`، `zh`، `ja`، `ar`، `hi`، `bn`). | تحقق آلي من العقود البرمجية عبر `check_language_parity.py` و`lint_mermaid.py` و`tests/test_metadata.py`. |
+| 10 | **تطابق التوثيق عبر 11 لغة (World-Set)** | تطابق هيكلي ومفاهيمي ومخططي وملاحي كامل عبر جميع أدلة World-Set الإحدى عشرة (`en`، `de`، `es`، `fr`، `pt`، `ru`، `zh`، `ja`، `ar`، `hi`، `bn`). | تحقق آلي من العقود البرمجية عبر `tests/test_metadata.py`. |
 
 ---
 
@@ -252,7 +252,7 @@ sequenceDiagram
 
 ### مستهلك FolderHome (مصدر مثبت الإصدار)
 
-في التزام مصدر FolderHome رقم [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c)، يثبت مكون `law-checker` هذا المستودع عند [المراجعة a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2). يتحقق الجسر الخاص به من ملف `pyproject.toml` المثبت، وبيان الوحدة، وتهيئة السجل المحلي دون استيراد سير عمل وكيل `law-checker` أو كشف واجهة برمجة تطبيقات للمراجعة القانونية. ولا يسجل التحقق أي استدعاء للشبكة. يعلن بيان المكون عن `legal.registry.read` دون بوابة تحكم و `legal.orientation.handoff` مع بوابة تحكم، ولا يعلن أي منهما عن آثار جانبية. يوثق هذا التأهيل المحلي للبيانات الوصفية وتسليما محكوما ببوابة منفصلة، وليس تقييما قانونيا أو ضمان توافق للمراجعات اللاحقة.
+في التزام مصدر FolderHome رقم [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c)، يثبت مكون `law-checker` هذا المستودع عند [المراجعة a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2). يتحقق الجسر الخاص به من ملف `pyproject.toml` المثبت، وبيان الوحدة، وتهيئة السجل المحلي دون استيراد سير عمل وكيل `law-checker` أو كشف واجهة برمجة تطبيقات للمراجعة القانونية. ولا يسجل التحقق أي استدعاء للشبكة. يعلن بيان المكون عن `legal.registry.read` دون بوابة تحكم و `legal.orientation.handoff` مع بوابة تحكم، ولا يعلن أي منهما عن آثار جانبية. يوثق هذا التأهيل المحلي للبيانات الوصفية وتسليما محكوما ببوابة منفصلة، وليس تقييما قانونيا أو ضمان توافق للمراجعات اللاحقة.
 
 ---
 
@@ -262,7 +262,7 @@ sequenceDiagram
 ### 1. استنساخ المستودع وتثبيت التبعيات
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
@@ -299,7 +299,7 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 ### 4. التثبيت باستخدام نموذجك اللغوي (LLM)
 
 ```text
-ثبت المستودع https://github.com/ellmos-ai/rechtsabteilung محليا وتحقق منه (يفضل استخدام commit محدد أو وسم إصدار ثابت؛ ولا تمرر أبدا نصوصا برمجية غير موثوقة مباشرة إلى الصدفة عبر pipe):
+ثبت المستودع https://github.com/open201miles/rechtsabteilung محليا وتحقق منه (يفضل استخدام commit محدد أو وسم إصدار ثابت؛ ولا تمرر أبدا نصوصا برمجية غير موثوقة مباشرة إلى الصدفة عبر pipe):
 1. اقرأ أولا ملفي llms.txt و SKILL.md في جذر المستودع.
 2. أنشئ بيئة افتراضية معزولة (.venv) ونفذ `pip install -e .` كما هو موثق في llms.txt.
 3. تحقق من الإعداد عبر `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` و `python -m pytest -q`، ثم اعرض النتائج.
@@ -451,8 +451,8 @@ rechtsabteilung/
 ## سياسة الأمان
 
 الأمان والسرية وسلامة البيانات ركائز أساسية. للإبلاغ عن الثغرات الأمنية يرجى اتباع ما يلي:
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (قناة الإبلاغ السرية المفضلة).
-- خيار بديل في حال عدم تفعيل Private Vulnerability Reporting لهذا المستودع بعد: افتح [طلب تواصل أمني خالٍ من التفاصيل](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) يتضمن الكلمات الإنجليزية `"Security contact request"` فقط — دون أي تفاصيل عن الثغرة أو خطوات استغلال أو سجلات أو مسارات أو بيانات قضايا. سيقوم أحد المشرفين بعد ذلك بإنشاء قناة خاصة.
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new) (قناة الإبلاغ السرية المفضلة).
+- خيار بديل في حال عدم تفعيل Private Vulnerability Reporting لهذا المستودع بعد: افتح [طلب تواصل أمني خالٍ من التفاصيل](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request) يتضمن الكلمات الإنجليزية `"Security contact request"` فقط — دون أي تفاصيل عن الثغرة أو خطوات استغلال أو سجلات أو مسارات أو بيانات قضايا. سيقوم أحد المشرفين بعد ذلك بإنشاء قناة خاصة.
 - لا يوجد حاليا صندوق بريد إلكتروني مراقب للبلاغات الأمنية؛ يرجى عدم الإبلاغ عبر البريد الإلكتروني وعدم نشر أي تفاصيل عن الثغرات في البلاغات العامة مطلقا.
 
 **أهداف الاستجابة (Response Targets):** يسعى المشرفون إلى تأكيد الاستلام خلال 48 ساعة وإجراء تقييم أولي (فرز) خلال 5 أيام عمل (أهداف عمل غير ملزمة وليست التزاما تعاقديا لاتفاقية مستوى الخدمة SLA). التفاصيل الكاملة موثقة في [`SECURITY.md`](SECURITY.md).

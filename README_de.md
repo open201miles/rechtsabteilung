@@ -204,7 +204,7 @@ Das System garantiert 10 unverletzliche Governance- und Laufzeit-Invarianten:
 | 7 | **Benutzermodus & Non-Elevation** | Sämtliche Skripte und Workflows laufen in regulären Benutzerrechten ohne administrative Elevation (`RunAsInvoker`). | Reiner Standard-Python-Interpreter ohne Systemtreiber oder Privilegieneskalation. |
 | 8 | **Deterministische Risikomatrix** | Jedes Gutachten ordnet Feststellungen einer 4-stufigen Skala (Gering, Mittel, Hoch, Kritisch) und einer Fachanwaltsdisziplin zu. | Feste Prüfungsmatrix in `references/eskalation_risiko.md`. |
 | 9 | **Multi-OS CI-Matrix & Concurrency** | Automatisierte Tests laufen auf Ubuntu, Windows und macOS mit strikter Concurrency-Stornierung (`cancel-in-progress`). | GitHub Actions Matrix (`.github/workflows/ci.yml`) über Python 3.10–3.13. |
-| 10 | **11-Sprachen-World-Set-Dokumentationsparität** | Vollständige Struktur-, Konzept-, Diagramm- und Navigationsparität über alle 11 World-Set-Sprachfassungen (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Automatisierte Vertragsprüfung via `check_language_parity.py`, `lint_mermaid.py` und `tests/test_metadata.py`. |
+| 10 | **11-Sprachen-World-Set-Dokumentationsparität** | Vollständige Struktur-, Konzept-, Diagramm- und Navigationsparität über alle 11 World-Set-Sprachfassungen (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Automatisierte Vertragsprüfung via `tests/test_metadata.py`. |
 
 ---
 
@@ -255,7 +255,7 @@ Im FolderHome-Source-Commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/c
 ### 1. Repository klonen und Abhängigkeiten einrichten
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Abhängigkeiten installieren (erfordert Python >=3.10)
@@ -292,7 +292,7 @@ Aufruf in Claude Code:
 ### 4. Mit deinem LLM installieren
 
 ```text
-Installiere und verifiziere https://github.com/ellmos-ai/rechtsabteilung lokal (bevorzuge einen gepinnten Commit oder Release-Tag; niemals ungeprüfte Skripte per curl|sh ausführen):
+Installiere und verifiziere https://github.com/open201miles/rechtsabteilung lokal (bevorzuge einen gepinnten Commit oder Release-Tag; niemals ungeprüfte Skripte per curl|sh ausführen):
 1. Lies zuerst llms.txt und SKILL.md im Repository-Root.
 2. Erstelle eine isolierte virtuelle Umgebung (.venv) und führe `pip install -e .` gemäß llms.txt aus.
 3. Prüfe die Einrichtung mit `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` sowie `python -m pytest -q` und berichte das Ergebnis.
@@ -439,8 +439,8 @@ rechtsabteilung/
 ## Sicherheitsrichtlinie
 
 Sicherheit und Vertraulichkeit haben oberste Priorität. Schwachstellen bitte verantwortungsvoll melden über:
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (bevorzugter vertraulicher Meldeweg).
-- **Ausweichweg, falls private Meldungen noch nicht freigeschaltet sind:** eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) eröffnen, die ausschließlich die Worte `"Security contact request"` enthält — keinerlei Schwachstellendetails, Exploit-Schritte, Logs, Pfade oder Falldaten. Ein Maintainer richtet anschließend einen vertraulichen Rückkanal ein.
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new) (bevorzugter vertraulicher Meldeweg).
+- **Ausweichweg, falls private Meldungen noch nicht freigeschaltet sind:** eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request) eröffnen, die ausschließlich die Worte `"Security contact request"` enthält — keinerlei Schwachstellendetails, Exploit-Schritte, Logs, Pfade oder Falldaten. Ein Maintainer richtet anschließend einen vertraulichen Rückkanal ein.
 - Derzeit existiert kein überwachtes Sicherheits-E-Mail-Postfach; bitte nicht per E-Mail melden und niemals Schwachstellendetails in öffentlichen Issues veröffentlichen.
 
 **Reaktionsziele:** Die Maintainer streben eine Eingangsbestätigung innerhalb von 48 Stunden sowie eine Triage und Ersteinschätzung innerhalb von 5 Werktagen an (unverbindliche Arbeitsziele, keine vertragliche SLA-Zusage). Weitere Details in [`SECURITY.md`](SECURITY.md).

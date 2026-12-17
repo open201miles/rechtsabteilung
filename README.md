@@ -204,7 +204,7 @@ The tool guarantees 10 immutable architectural and runtime invariants:
 | 7 | **Non-Elevation & User-Mode Safety** | Runs under standard unprivileged user accounts with no administrative elevation (`RunAsInvoker`). | Pure Python 3 standard library and CLI invocation without system-level hooks. |
 | 8 | **Deterministic Risk Scoring** | Maps legal findings to an objective 4-level traffic light (Low, Medium, High, Critical) with specialty routing. | Fixed evaluation matrix in `references/eskalation_risiko.md`. |
 | 9 | **Multi-OS CI Matrix & Concurrency** | Tested across Ubuntu, Windows, and macOS with concurrent run cancellation (`cancel-in-progress: true`). | GitHub Actions workflow (`.github/workflows/ci.yml`) on Python 3.10 through 3.13. |
-| 10 | **11-Language World-Set Documentation Parity** | Full structural, conceptual, diagram, and navigation parity across all 11 World-Set guides (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Automated contract verification via `check_language_parity.py`, `lint_mermaid.py`, and `tests/test_metadata.py`. |
+| 10 | **11-Language World-Set Documentation Parity** | Full structural, conceptual, diagram, and navigation parity across all 11 World-Set guides (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`). | Automated contract verification via `tests/test_metadata.py`. |
 
 ---
 
@@ -255,7 +255,7 @@ At FolderHome source commit [51d5dc71](https://github.com/ellmos-ai/FolderHome/c
 ### 1. Clone Repository and Install Dependencies
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
@@ -292,7 +292,7 @@ Invoke in Claude Code:
 ### 4. Install with Your LLM
 
 ```text
-Install and verify https://github.com/ellmos-ai/rechtsabteilung locally (prefer a pinned commit or release tag; never pipe untrusted scripts to a shell):
+Install and verify https://github.com/open201miles/rechtsabteilung locally (prefer a pinned commit or release tag; never pipe untrusted scripts to a shell):
 1. Read llms.txt and SKILL.md in the repository root first.
 2. Create an isolated virtual environment (.venv) and run `pip install -e .` as documented in llms.txt.
 3. Verify the setup with `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` and `python -m pytest -q`, then report the results.
@@ -439,8 +439,8 @@ rechtsabteilung/
 ## Security Policy
 
 Security, confidentiality, and data safety are foundational. Vulnerabilities should be reported responsibly:
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (preferred confidential channel).
-- **Fallback if private reporting is not enabled yet:** open a [detail-free security contact request](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) containing only the words `"Security contact request"` — no vulnerability details, exploit steps, logs, paths, or case facts. A maintainer will then arrange a private channel.
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new) (preferred confidential channel).
+- **Fallback if private reporting is not enabled yet:** open a [detail-free security contact request](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request) containing only the words `"Security contact request"` — no vulnerability details, exploit steps, logs, paths, or case facts. A maintainer will then arrange a private channel.
 - There is currently no monitored security e-mail mailbox; please do not report by e-mail and never publish vulnerability details in a public issue.
 
 **Response Targets:** Maintainers aim to acknowledge valid reports within 48 hours and provide an initial triage within 5 business days (best-effort working targets, not a contractual SLA). Full details are documented in [`SECURITY.md`](SECURITY.md).

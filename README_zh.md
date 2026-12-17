@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **非提权与用户态安全** | 以普通非特权用户权限运行，无需任何系统管理员权限提升（`RunAsInvoker`）。 | 纯 Python 3 标准库与 CLI 调用，不使用系统级钩子。 |
 | 8 | **确定性风险评分** | 将分析结论映射至客观的 4 级风险交通灯（低、中、高、极高）并匹配专业领域。 | `references/eskalation_risiko.md` 中固化的评估矩阵。 |
 | 9 | **多系统 CI 矩阵与并发控制** | 在 Ubuntu、Windows 和 macOS 上运行测试，并启用并发取消（`cancel-in-progress: true`）。 | 覆盖 Python 3.10 至 3.13 的 GitHub Actions 工作流（`.github/workflows/ci.yml`）。 |
-| 10 | **11 种语言 World-Set 文档一致性** | 在全部 11 份 World-Set 指南（`en`、`de`、`es`、`fr`、`pt`、`ru`、`zh`、`ja`、`ar`、`hi`、`bn`）之间保持完整的结构、概念、图表与导航一致性。 | 通过 `check_language_parity.py`、`lint_mermaid.py` 和 `tests/test_metadata.py` 进行自动化契约验证。 |
+| 10 | **11 种语言 World-Set 文档一致性** | 在全部 11 份 World-Set 指南（`en`、`de`、`es`、`fr`、`pt`、`ru`、`zh`、`ja`、`ar`、`hi`、`bn`）之间保持完整的结构、概念、图表与导航一致性。 | 通过 `tests/test_metadata.py` 进行自动化契约验证。 |
 
 ---
 
@@ -252,7 +252,7 @@ EU AI Act（欧盟人工智能法案）自我分类说明请参阅 [`docs/ai-act
 
 ### FolderHome 消费方（锁定源码修订版本）
 
-在 FolderHome 源码提交 [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c) 中，`law-checker` 组件将本仓库锁定于[修订版本 a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2)。其桥接模块仅校验已锁定的 `pyproject.toml`、模块清单和本地注册表配置，既不加载 law-checker 智能体工作流，也不对外暴露任何法律审查 API。该项校验报告无任何网络调用。组件清单声明了无需门控（gate）的 `legal.registry.read` 以及带门控的 `legal.orientation.handoff`；二者均未声明副作用。上述内容仅记录本地元数据校验及受独立门控保护的交互移交，不构成法律评估，亦不保证对后续修订版本的兼容性。
+在 FolderHome 源码提交 [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c) 中，`law-checker` 组件将本仓库锁定于[修订版本 a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2)。其桥接模块仅校验已锁定的 `pyproject.toml`、模块清单和本地注册表配置，既不加载 law-checker 智能体工作流，也不对外暴露任何法律审查 API。该项校验报告无任何网络调用。组件清单声明了无需门控（gate）的 `legal.registry.read` 以及带门控的 `legal.orientation.handoff`；二者均未声明副作用。上述内容仅记录本地元数据校验及受独立门控保护的交互移交，不构成法律评估，亦不保证对后续修订版本的兼容性。
 
 ---
 
@@ -262,7 +262,7 @@ EU AI Act（欧盟人工智能法案）自我分类说明请参阅 [`docs/ai-act
 ### 1. 克隆仓库并安装依赖
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
@@ -299,7 +299,7 @@ cp agents/gesetzbuch.md ~/.claude/agents/gesetzbuch.md
 ### 4. 使用你的 LLM 安装
 
 ```text
-在本地安装并验证 https://github.com/ellmos-ai/rechtsabteilung（优先使用固定的 commit 或发布标签；切勿将不受信任的脚本通过管道直接输入 shell 执行）：
+在本地安装并验证 https://github.com/open201miles/rechtsabteilung（优先使用固定的 commit 或发布标签；切勿将不受信任的脚本通过管道直接输入 shell 执行）：
 1. 首先阅读仓库根目录中的 llms.txt 和 SKILL.md。
 2. 创建一个隔离的虚拟环境（.venv），并按照 llms.txt 中的说明运行 `pip install -e .`。
 3. 使用 `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` 和 `python -m pytest -q` 验证安装配置，然后汇报结果。
@@ -451,8 +451,8 @@ rechtsabteilung/
 ## 安全策略
 
 安全性、保密性与数据防护是本项目的立身之本。如发现安全漏洞，请通过以下途径处理：
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new)（首选的私密报告渠道）。
-- 备选方案（若该仓库尚未开启 Private Vulnerability Reporting）：提交一份[无细节安全联系请求](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request)，内容仅包含英文单词 `"Security contact request"`——切勿附带任何漏洞细节、利用步骤、日志、路径或案件数据。维护者随后将建立私密沟通渠道。
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new)（首选的私密报告渠道）。
+- 备选方案（若该仓库尚未开启 Private Vulnerability Reporting）：提交一份[无细节安全联系请求](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request)，内容仅包含英文单词 `"Security contact request"`——切勿附带任何漏洞细节、利用步骤、日志、路径或案件数据。维护者随后将建立私密沟通渠道。
 - 目前未设置专人监控的安全电子邮箱；请勿通过电子邮件报告，也切勿在公开 Issue 中披露任何漏洞细节。
 
 **响应目标（Response Targets）：** 维护者力争在 48 小时内确认受理，并在 5 个工作日内完成初步分诊（非约束性工作目标，不构成合同性质的 SLA 承诺）。完整细节请参阅 [`SECURITY.md`](SECURITY.md)。

@@ -52,8 +52,8 @@ permanent.
 Please report security issues responsibly:
 
 1. **Do not publish vulnerability details in a public issue.**
-2. **GitHub Private Vulnerability Reporting (Preferred):** Use [Report a vulnerability](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) on this repository to submit a confidential report.
-3. **Fallback if the link above shows no reporting form** (private reporting not yet enabled for this repository): open a [detail-free security contact request](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) containing **only** the words `"Security contact request"` — no vulnerability details, exploit steps, logs, paths or case data. A maintainer will then arrange a private channel.
+2. **GitHub Private Vulnerability Reporting (Preferred):** Use [Report a vulnerability](https://github.com/open201miles/rechtsabteilung/security/advisories/new) on this repository to submit a confidential report.
+3. **Fallback if the link above shows no reporting form** (private reporting not yet enabled for this repository): open a [detail-free security contact request](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request) containing **only** the words `"Security contact request"` — no vulnerability details, exploit steps, logs, paths or case data. A maintainer will then arrange a private channel.
 4. There is currently no monitored security e-mail mailbox; please do not report by e-mail and never include sensitive facts or exploit details in a public issue.
 
 ### Response Targets
@@ -90,8 +90,8 @@ Das Werkzeug selbst übermittelt keine Daten an die Autoren. Bewertungsdaten ver
 Bitte melde Sicherheitslücken verantwortungsvoll:
 
 1. **Veröffentliche niemals Schwachstellendetails in einem öffentlichen GitHub-Issue.**
-2. **GitHub Private Vulnerability Reporting (bevorzugt):** Nutze [Schwachstelle melden](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) in diesem Repository für eine vertrauliche Meldung.
-3. **Ausweichweg, falls der obige Link kein Meldeformular anzeigt** (private Schwachstellenmeldung für dieses Repository noch nicht aktiviert): eröffne eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request), die **ausschließlich** die Worte `"Security contact request"` enthält — keinerlei Schwachstellendetails, Exploit-Schritte, Logs, Pfade oder Falldaten. Ein Maintainer vereinbart anschließend einen vertraulichen Rückkanal.
+2. **GitHub Private Vulnerability Reporting (bevorzugt):** Nutze [Schwachstelle melden](https://github.com/open201miles/rechtsabteilung/security/advisories/new) in diesem Repository für eine vertrauliche Meldung.
+3. **Ausweichweg, falls der obige Link kein Meldeformular anzeigt** (private Schwachstellenmeldung für dieses Repository noch nicht aktiviert): eröffne eine [detailfreie Sicherheitskontakt-Anfrage](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request), die **ausschließlich** die Worte `"Security contact request"` enthält — keinerlei Schwachstellendetails, Exploit-Schritte, Logs, Pfade oder Falldaten. Ein Maintainer vereinbart anschließend einen vertraulichen Rückkanal.
 4. Derzeit gibt es kein überwachtes Sicherheits-E-Mail-Postfach; bitte nicht per E-Mail melden und niemals sensible Sachverhalte in öffentlichen Issues posten.
 
 **Reaktionsziele:** Die Maintainer streben eine Empfangsbestätigung innerhalb von **48 Stunden** und eine qualifizierte Ersteinschätzung innerhalb von **5 Werktagen** an (unverbindliche Arbeitsziele, keine vertragliche SLA-Zusage).

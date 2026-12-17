@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **非昇格＆ユーザーモード安全性** | 管理者権限昇格なし（`RunAsInvoker`）で通常の非特権ユーザーアカウント上で動作。 | システムフックを使わない純粋な Python 3 標準ライブラリと CLI 呼び出し。 |
 | 8 | **決定論的リスクスコアリング** | 法的所見を客観的な 4 段階信号機（低、中、高、重大）と専門分野ルートへマッピング。 | `references/eskalation_risiko.md` に定義された固定評価マトリクス。 |
 | 9 | **マルチ OS CI マトリクス＆同時実行制御** | Ubuntu、Windows、macOS 横断テストと同時実行キャンセル（`cancel-in-progress: true`）。 | Python 3.10〜3.13 対象の GitHub Actions ワークフロー（`.github/workflows/ci.yml`）。 |
-| 10 | **11 言語 World-Set 文書パリティ** | 全 11 言語の World-Set ガイド（`en`、`de`、`es`、`fr`、`pt`、`ru`、`zh`、`ja`、`ar`、`hi`、`bn`）間で完全な構造・概念・図表・ナビゲーションの整合性を維持。 | `check_language_parity.py`、`lint_mermaid.py`、および `tests/test_metadata.py` による自動契約検証。 |
+| 10 | **11 言語 World-Set 文書パリティ** | 全 11 言語の World-Set ガイド（`en`、`de`、`es`、`fr`、`pt`、`ru`、`zh`、`ja`、`ar`、`hi`、`bn`）間で完全な構造・概念・図表・ナビゲーションの整合性を維持。 | `tests/test_metadata.py` による自動契約検証。 |
 
 ---
 
@@ -252,7 +252,7 @@ EU AI Act（欧州 AI 法）の自己分類については [`docs/ai-act-note.md
 
 ### FolderHome コンシューマー（ソースリビジョン固定）
 
-FolderHome のソースコミット [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c) において、`law-checker` コンポーネントは本リポジトリを[リビジョン a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2) にピン留めしています。そのブリッジは、`law-checker` エージェントワークフローをインポートしたり法務レビュー API を公開したりすることなく、ピン留めされた `pyproject.toml`、モジュールマニフェスト、およびローカルレジストリ設定を検証します。適格性確認ではネットワーク呼び出しが発生しないことが報告されています。コンポーネントマニフェストはゲートなしの `legal.registry.read` とゲート付きの `legal.orientation.handoff` を宣言しており、いずれも副作用は宣言されていません。これはローカルのメタデータ適格性確認および個別にゲート制御されたハンドオフを記述するものであり、法的評価や後続リビジョンに対する互換性保証ではありません。
+FolderHome のソースコミット [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c) において、`law-checker` コンポーネントは本リポジトリを[リビジョン a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2) にピン留めしています。そのブリッジは、`law-checker` エージェントワークフローをインポートしたり法務レビュー API を公開したりすることなく、ピン留めされた `pyproject.toml`、モジュールマニフェスト、およびローカルレジストリ設定を検証します。適格性確認ではネットワーク呼び出しが発生しないことが報告されています。コンポーネントマニフェストはゲートなしの `legal.registry.read` とゲート付きの `legal.orientation.handoff` を宣言しており、いずれも副作用は宣言されていません。これはローカルのメタデータ適格性確認および個別にゲート制御されたハンドオフを記述するものであり、法的評価や後続リビジョンに対する互換性保証ではありません。
 
 ---
 
@@ -262,7 +262,7 @@ FolderHome のソースコミット [51d5dc71](https://github.com/ellmos-ai/Fold
 ### 1. リポジトリのクローンと依存関係のインストール
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
@@ -299,7 +299,7 @@ Claude Code での呼び出し例：
 ### 4. LLM を使ったインストール
 
 ```text
-https://github.com/ellmos-ai/rechtsabteilung をローカルにインストールして検証してください（固定されたコミットまたはリリースタグを優先し、信頼できないスクリプトをシェルへ直接パイプ実行しないでください）：
+https://github.com/open201miles/rechtsabteilung をローカルにインストールして検証してください（固定されたコミットまたはリリースタグを優先し、信頼できないスクリプトをシェルへ直接パイプ実行しないでください）：
 1. まずリポジトリルートにある llms.txt と SKILL.md を読み込んでください。
 2. 分離された仮想環境（.venv）を作成し、llms.txt の記載に従って `pip install -e .` を実行してください。
 3. `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` と `python -m pytest -q` でセットアップを検証し、結果を報告してください。
@@ -451,8 +451,8 @@ rechtsabteilung/
 ## セキュリティポリシー
 
 セキュリティ、機密性、およびデータ保護は本プロジェクトの基盤です。脆弱性の報告には以下の手順をご利用ください：
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new)（推奨される非公開報告ルート）。
-- フォールバック（本リポジトリで Private Vulnerability Reporting がまだ有効化されていない場合）：英語の文言 `"Security contact request"` のみを含む[詳細なしのセキュリティ連絡リクエスト](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request)を作成してください。脆弱性の詳細、悪用手順、ログ、パス、事例データは一切記載しないでください。メンテナーがその後、非公開チャネルを設置します。
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new)（推奨される非公開報告ルート）。
+- フォールバック（本リポジトリで Private Vulnerability Reporting がまだ有効化されていない場合）：英語の文言 `"Security contact request"` のみを含む[詳細なしのセキュリティ連絡リクエスト](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request)を作成してください。脆弱性の詳細、悪用手順、ログ、パス、事例データは一切記載しないでください。メンテナーがその後、非公開チャネルを設置します。
 - 現在、監視対象のセキュリティ用メール受信箱は存在しません。メールでの報告や、公開 Issue への脆弱性詳細の投稿は絶対に行わないでください。
 
 **応答目標（Response Targets）：** メンテナーは 48 時間以内の受領確認および 5 営業日以内の初期トリアージ（第一次評価）を目指しています（拘束力のない運用目標であり、契約上の SLA 確約ではありません）。詳細は [`SECURITY.md`](SECURITY.md) に記載されています。

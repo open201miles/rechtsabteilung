@@ -84,19 +84,19 @@ def test_pyproject_pep621_metadata():
 
 
 def test_pyproject_ecosystem_urls():
-    """Verify PEP 621 [project.urls] point to canonical ellmos-ai/rechtsabteilung without internal logs."""
+    """Verify PEP 621 [project.urls] point to canonical open201miles/rechtsabteilung without internal logs."""
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     urls = data.get("project", {}).get("urls", {})
 
     expected_urls = {
-        "Homepage": "https://github.com/ellmos-ai/rechtsabteilung",
-        "Repository": "https://github.com/ellmos-ai/rechtsabteilung",
-        "Documentation": "https://github.com/ellmos-ai/rechtsabteilung#readme",
-        "Changelog": "https://github.com/ellmos-ai/rechtsabteilung/blob/main/CHANGELOG.md",
-        "Issues": "https://github.com/ellmos-ai/rechtsabteilung/issues",
-        "Security": "https://github.com/ellmos-ai/rechtsabteilung/blob/main/SECURITY.md",
-        "Third-Party Licenses": "https://github.com/ellmos-ai/rechtsabteilung/blob/main/THIRD_PARTY_LICENSES.md",
-        "LLM Ready": "https://raw.githubusercontent.com/ellmos-ai/rechtsabteilung/main/llms.txt",
+        "Homepage": "https://github.com/open201miles/rechtsabteilung",
+        "Repository": "https://github.com/open201miles/rechtsabteilung",
+        "Documentation": "https://github.com/open201miles/rechtsabteilung#readme",
+        "Changelog": "https://github.com/open201miles/rechtsabteilung/blob/main/CHANGELOG.md",
+        "Issues": "https://github.com/open201miles/rechtsabteilung/issues",
+        "Security": "https://github.com/open201miles/rechtsabteilung/blob/main/SECURITY.md",
+        "Third-Party Licenses": "https://github.com/open201miles/rechtsabteilung/blob/main/THIRD_PARTY_LICENSES.md",
+        "LLM Ready": "https://raw.githubusercontent.com/open201miles/rechtsabteilung/main/llms.txt",
         "Parent Organization": "https://github.com/ellmos-ai",
         "Umbrella Ecosystem": "https://github.com/open-bricks",
     }
@@ -118,8 +118,8 @@ def test_security_policy_contract():
     assert "48 hours" in content or "48-hour" in content
     assert "48 Stunden" in content
     assert "Response SLA" not in content
-    assert "https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new" in content
-    assert "https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request" in content
+    assert "https://github.com/open201miles/rechtsabteilung/security/advisories/new" in content
+    assert "https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request" in content
     for retired_domain in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
         assert retired_domain not in content, f"Retired domain {retired_domain} found in SECURITY.md"
 
@@ -154,7 +154,7 @@ def test_llms_txt_structure_and_date():
 
     content = llms_path.read_text(encoding="utf-8")
     assert "## Last-checked: 2026-12-06" in content
-    assert "https://github.com/ellmos-ai/rechtsabteilung" in content
+    assert "https://github.com/open201miles/rechtsabteilung" in content
     for required_ref in (
         "README.md",
         "README_de.md",
@@ -469,11 +469,11 @@ def test_worldset_eleven_language_parity():
         assert "48h%20SLA" not in text, f"{fname} still uses SLA badge"
         inv10_lines = [ln for ln in lines if ln.startswith("| 10 |")]
         assert inv10_lines and "World-Set" in inv10_lines[0], f"{fname} invariant #10 missing World-Set"
-        assert "https://github.com/ellmos-ai/rechtsabteilung.git" in text, f"{fname} missing canonical clone URL"
-        assert "https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new" in text, (
+        assert "https://github.com/open201miles/rechtsabteilung.git" in text, f"{fname} missing canonical clone URL"
+        assert "https://github.com/open201miles/rechtsabteilung/security/advisories/new" in text, (
             f"{fname} missing canonical PVR URL"
         )
-        assert "https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request" in text, (
+        assert "https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request" in text, (
             f"{fname} missing detail-free security contact fallback URL"
         )
         assert "ellmos-ai/law-checker" not in text, f"{fname} still references non-canonical ellmos-ai/law-checker"

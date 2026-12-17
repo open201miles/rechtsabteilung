@@ -208,7 +208,7 @@ sequenceDiagram
 | 7 | **অ-উন্নীত ও ব্যবহারকারী-মোড নিরাপত্তা** | কোনো প্রশাসনিক অধিকার বৃদ্ধি (`RunAsInvoker`) ছাড়াই সাধারণ অ-সুবিধাপ্রাপ্ত ব্যবহারকারী অ্যাকাউন্টে চলে। | সিস্টেম-স্তরের হুক ছাড়াই বিশুদ্ধ Python 3 স্ট্যান্ডার্ড লাইব্রেরি ও CLI আহ্বান। |
 | 8 | **নির্ণায়ক ঝুঁকি স্কোরিং** | বিশেষজ্ঞ রাউটিংসহ আইনি ফলাফলকে বস্তুনিষ্ঠ 4-স্তরের ট্র্যাফিক লাইটে (Low, Medium, High, Critical) ম্যাপ করে। | `references/eskalation_risiko.md`-এ নির্দিষ্ট মূল্যায়ন ম্যাট্রিক্স। |
 | 9 | **মাল্টি-OS CI ম্যাট্রিক্স ও সমসাময়িকতা** | সমসাময়িক রান বাতিলকরণসহ (`cancel-in-progress: true`) Ubuntu, Windows এবং macOS-এ পরীক্ষিত। | Python 3.10 থেকে 3.13 পর্যন্ত GitHub Actions ওয়ার্কফ্লো (`.github/workflows/ci.yml`)। |
-| 10 | **11-ভাষার World-Set নথি সমতা** | সকল 11টি World-Set নির্দেশিকা (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`) জুড়ে সম্পূর্ণ কাঠামোগত, ধারণাগত, ডায়াগ্রাম এবং নেভিগেশন সমতা। | `check_language_parity.py`, `lint_mermaid.py` এবং `tests/test_metadata.py`-এর মাধ্যমে স্বয়ংক্রিয় চুক্তি যাচাইকরণ। |
+| 10 | **11-ভাষার World-Set নথি সমতা** | সকল 11টি World-Set নির্দেশিকা (`en`, `de`, `es`, `fr`, `pt`, `ru`, `zh`, `ja`, `ar`, `hi`, `bn`) জুড়ে সম্পূর্ণ কাঠামোগত, ধারণাগত, ডায়াগ্রাম এবং নেভিগেশন সমতা। | `tests/test_metadata.py`-এর মাধ্যমে স্বয়ংক্রিয় চুক্তি যাচাইকরণ। |
 
 ---
 
@@ -252,7 +252,7 @@ EU AI Act স্ব-শ্রেণিবিভাগ: দেখুন [`docs/ai
 
 ### FolderHome ব্যবহারকারী (পিনকৃত উৎস)
 
-FolderHome উৎস কমিট [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c)-এ, `law-checker` উপাদানটি এই রিপোজিটরিকে [সংশোধন a5b0cd51](https://github.com/ellmos-ai/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2)-এ পিন করে। এর ব্রিজটি `law-checker` এজেন্ট ওয়ার্কফ্লো আমদানি না করেই বা কোনো আইনি-পর্যালোচনা API উন্মুক্ত না করেই পিনকৃত `pyproject.toml`, মডিউল ম্যানিফেস্ট এবং স্থানীয় রেজিস্ট্রি কনফিগারেশন যাচাই করে। যোগ্যতা যাচাই কোনো নেটওয়ার্ক আহ্বানের প্রতিবেদন করে না। উপাদান ম্যানিফেস্টটি গেট ছাড়াই `legal.registry.read` এবং গেটসহ `legal.orientation.handoff` ঘোষণা করে; কোনোটিই পার্শ্বপ্রতিক্রিয়া ঘোষণা করে না। এটি স্থানীয় মেটাডাটা যোগ্যতা এবং একটি পৃথকভাবে গেটকৃত হস্তান্তর নথিভুক্ত করে, পরবর্তী সংশোধনের জন্য কোনো আইনি মূল্যায়ন বা সামঞ্জস্যের নিশ্চয়তা নয়।
+FolderHome উৎস কমিট [51d5dc71](https://github.com/ellmos-ai/FolderHome/commit/51d5dc71ec11f1cde4598c528323483a50f6e52c)-এ, `law-checker` উপাদানটি এই রিপোজিটরিকে [সংশোধন a5b0cd51](https://github.com/open201miles/rechtsabteilung/commit/a5b0cd51bc3666962f2fae8017c855dea0a712a2)-এ পিন করে। এর ব্রিজটি `law-checker` এজেন্ট ওয়ার্কফ্লো আমদানি না করেই বা কোনো আইনি-পর্যালোচনা API উন্মুক্ত না করেই পিনকৃত `pyproject.toml`, মডিউল ম্যানিফেস্ট এবং স্থানীয় রেজিস্ট্রি কনফিগারেশন যাচাই করে। যোগ্যতা যাচাই কোনো নেটওয়ার্ক আহ্বানের প্রতিবেদন করে না। উপাদান ম্যানিফেস্টটি গেট ছাড়াই `legal.registry.read` এবং গেটসহ `legal.orientation.handoff` ঘোষণা করে; কোনোটিই পার্শ্বপ্রতিক্রিয়া ঘোষণা করে না। এটি স্থানীয় মেটাডাটা যোগ্যতা এবং একটি পৃথকভাবে গেটকৃত হস্তান্তর নথিভুক্ত করে, পরবর্তী সংশোধনের জন্য কোনো আইনি মূল্যায়ন বা সামঞ্জস্যের নিশ্চয়তা নয়।
 
 ---
 
@@ -262,7 +262,7 @@ FolderHome উৎস কমিট [51d5dc71](https://github.com/ellmos-ai/Folder
 ### 1. রিপোজিটরি ক্লোন করুন এবং ডিপেন্ডেন্সি ইনস্টল করুন
 
 ```bash
-git clone https://github.com/ellmos-ai/rechtsabteilung.git
+git clone https://github.com/open201miles/rechtsabteilung.git
 cd rechtsabteilung
 
 # Install editable package (requires Python >=3.10)
@@ -299,7 +299,7 @@ Claude Code-এ আহ্বান করুন:
 ### 4. আপনার LLM দিয়ে ইনস্টল করুন
 
 ```text
-স্থানীয়ভাবে https://github.com/ellmos-ai/rechtsabteilung ইনস্টল ও যাচাই করুন (পিন করা commit বা রিলিজ ট্যাগ অগ্রাধিকার দিন; অবিশ্বস্ত স্ক্রিপ্ট কখনোই সরাসরি শেলে পাইপ করবেন না):
+স্থানীয়ভাবে https://github.com/open201miles/rechtsabteilung ইনস্টল ও যাচাই করুন (পিন করা commit বা রিলিজ ট্যাগ অগ্রাধিকার দিন; অবিশ্বস্ত স্ক্রিপ্ট কখনোই সরাসরি শেলে পাইপ করবেন না):
 1. প্রথমে রিপোজিটরি রুটে থাকা llms.txt এবং SKILL.md পড়ুন।
 2. একটি বিচ্ছিন্ন ভার্চুয়াল এনভায়রনমেন্ট (.venv) তৈরি করুন এবং llms.txt-এ নথিভুক্ত নির্দেশ অনুযায়ী `pip install -e .` চালান।
 3. `PYTHONIOENCODING=utf-8 python _tools/gesetze_fetch.py --list` এবং `python -m pytest -q` দিয়ে সেটআপ যাচাই করুন, তারপর ফলাফল রিপোর্ট করুন।
@@ -451,8 +451,8 @@ rechtsabteilung/
 ## নিরাপত্তা নীতি
 
 নিরাপত্তা, গোপনীয়তা এবং ডেটা সুরক্ষা মৌলিক ভিত্তি। নিরাপত্তা দুর্বলতা জানানোর জন্য অনুগ্রহ করে নিম্নলিখিত মাধ্যম ব্যবহার করুন:
-- [GitHub Private Vulnerability Reporting](https://github.com/ellmos-ai/rechtsabteilung/security/advisories/new) (পছন্দসই গোপনীয় রিপোর্টিং মাধ্যম)।
-- বিকল্প উপায় (যদি এই রিপোজিটরির জন্য Private Vulnerability Reporting এখনো সক্রিয় না হয়ে থাকে): শুধুমাত্র ইংরেজি শব্দ `"Security contact request"` সংবলিত একটি [বিস্তারিত-মুক্ত নিরাপত্তা যোগাযোগ অনুরোধ](https://github.com/ellmos-ai/rechtsabteilung/issues/new?title=Security%20contact%20request) খুলুন — এতে কোনো দুর্বলতার বিবরণ, এক্সপ্লয়েট ধাপ, লগ, পাথ বা কেস ডেটা যুক্ত করবেন না। এরপর একজন মেইনটেইনার একটি ব্যক্তিগত চ্যানেল স্থাপন করবেন।
+- [GitHub Private Vulnerability Reporting](https://github.com/open201miles/rechtsabteilung/security/advisories/new) (পছন্দসই গোপনীয় রিপোর্টিং মাধ্যম)।
+- বিকল্প উপায় (যদি এই রিপোজিটরির জন্য Private Vulnerability Reporting এখনো সক্রিয় না হয়ে থাকে): শুধুমাত্র ইংরেজি শব্দ `"Security contact request"` সংবলিত একটি [বিস্তারিত-মুক্ত নিরাপত্তা যোগাযোগ অনুরোধ](https://github.com/open201miles/rechtsabteilung/issues/new?title=Security%20contact%20request) খুলুন — এতে কোনো দুর্বলতার বিবরণ, এক্সপ্লয়েট ধাপ, লগ, পাথ বা কেস ডেটা যুক্ত করবেন না। এরপর একজন মেইনটেইনার একটি ব্যক্তিগত চ্যানেল স্থাপন করবেন।
 - বর্তমানে কোনো পর্যবেক্ষণাধীন নিরাপত্তা ইমেইল ইনবক্স নেই; অনুগ্রহ করে ইমেইলের মাধ্যমে রিপোর্ট করবেন না এবং সর্বজনীন Issue-তে কখনোই দুর্বলতার বিবরণ প্রকাশ করবেন না।
 
 **প্রতিক্রিয়া লক্ষ্য (Response Targets):** মেইনটেইনাররা 48 ঘণ্টার মধ্যে প্রাপ্তিস্বীকার এবং 5 কার্যদিবসের মধ্যে প্রাথমিক মূল্যায়ন (ট্রায়াজ) করার লক্ষ্য রাখেন (বাধ্যতামূলক নয় এমন কার্যলক্ষ্য, কোনো চুক্তিভিত্তিক SLA প্রতিশ্রুতি নয়)। সম্পূর্ণ বিবরণ [`SECURITY.md`](SECURITY.md)-এ নথিভুক্ত রয়েছে।
