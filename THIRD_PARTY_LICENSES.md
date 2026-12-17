@@ -1,6 +1,6 @@
 # Third-Party Licenses & Software Bill of Materials (SBOM)
 
-**Project:** `law-checker` (`ellmos-ai/rechtsabteilung`)  
+**Project:** `law-checker` (`open201miles/rechtsabteilung`)  
 **Status:** Certified Open Source (MIT)  
 **Audit Date:** 2026-09-19  
 **Specification Level:** Level 1 Compliant (Strict Invariant Tracking)

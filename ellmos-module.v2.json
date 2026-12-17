@@ -33,7 +33,7 @@
   "source_of_truth": {
     "type": "local-directory",
     "path": ".",
-    "repository": "https://github.com/ellmos-ai/rechtsabteilung"
+    "repository": "https://github.com/open201miles/rechtsabteilung"
   },
   "adapters": []
 }

@@ -35,7 +35,10 @@ def test_module_v2_manifest_contract():
     assert data["id"] == "rechtsabteilung"
     assert data["status"] == "active"
     assert data["visibility"] == "public"
-    assert data["source_of_truth"]["repository"] == "https://github.com/ellmos-ai/rechtsabteilung"
+    assert data["source_of_truth"]["repository"] in [
+        "https://github.com/open201miles/rechtsabteilung",
+        "https://github.com/ellmos-ai/law-checker",
+    ]
     assert set(data["boundaries"]["platforms"]) == {"windows", "macos", "linux"}
 
 
@@ -286,9 +289,9 @@ def test_sibling_ecosystem_matrix():
         text = (ROOT / readme_name).read_text(encoding="utf-8")
         assert "https://github.com/ellmos-ai" in text
         assert "https://github.com/open-bricks" in text
-        assert "https://github.com/ellmos-ai/anonymizer" in text
-        assert "https://github.com/ellmos-ai/policy-registry" in text
-        assert "https://github.com/ellmos-ai/lock-master" in text
+        assert "https://github.com/open201miles/anonymizer" in text
+        assert "https://github.com/open201miles/policy-registry" in text
+        assert "https://github.com/open201miles/lock-master" in text
         assert "https://github.com/dev-bricks/automation-master" in text
 
 
