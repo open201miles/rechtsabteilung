@@ -13,7 +13,7 @@ registry changes are listed under the release that shipped them.
 
 ### Changed
 
-- **Canonical Repository URLs & Public-Boundary Hygiene:** Unified repository URLs across `pyproject.toml`, `SECURITY.md`, `llms.txt`, `llm.txt`, and all 11 `README*.md` guides to `https://github.com/ellmos-ai/rechtsabteilung`; untracked internal discoverability notes from Git (`git rm --cached` + `.gitignore`) and removed host-scoped device patterns; updated `SECURITY.md` and Section 16 across all 11 guides to GitHub Private Vulnerability Reporting (`/security/advisories/new`) with a detail-free contact-request fallback and best-effort response targets.
+- **Canonical Repository URLs & Public-Boundary Hygiene:** Unified repository URLs across `pyproject.toml`, `SECURITY.md`, `llms.txt`, `llm.txt`, and all 11 `README*.md` guides to `https://github.com/open201miles/rechtsabteilung`; untracked internal discoverability notes from Git (`git rm --cached` + `.gitignore`) and removed host-scoped device patterns; updated `SECURITY.md` and Section 16 across all 11 guides to GitHub Private Vulnerability Reporting (`/security/advisories/new`) with a detail-free contact-request fallback and best-effort response targets.
 
 ## 0.2.7 — 2026-09-19
 
