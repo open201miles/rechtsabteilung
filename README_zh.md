@@ -7,10 +7,9 @@
 [![Version: 0.2.7](https://img.shields.io/badge/Version-0.2.7-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![CI Matrix](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
-[![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
+[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-blue.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
@@ -34,7 +33,7 @@
 
 1. [项目概述](#sec-01)
 2. [目标群体与高意图应用场景](#sec-02)
-3. [架构对比矩阵](#sec-03)
+3. [特性一览](#sec-03)
 4. [系统架构](#sec-04)
 5. [工作流生命周期](#sec-05)
 6. [治理原则与运行时不变量](#sec-06)
@@ -109,22 +108,20 @@
 ---
 
 <a id="sec-03"></a>
-## 架构对比矩阵
+## 特性一览
 
-从 10 个关键架构维度将 `law-checker` 与常见替代方案进行横向对比：
-
-| 架构维度 | 裸 LLM 对话（ChatGPT/Claude 直出） | 传统商业法律数据库（Beck/Juris） | 通用法律 RAG / 向量检索 | 无辅助网页搜索 / 论坛 | `law-checker`（Rechtsabteilung） |
-|---|---|---|---|---|---|
-| **1. 规范级溯源** | ❌ 无（依赖参数记忆） | ⚠️ 仅支持人工检索 | ⚠️ 部分支持（分块易断裂） | ❌ 仅二手转述来源 | ✅ **严格原文引证（§, Abs., S.）** |
-| **2. 抗幻觉能力** | ❌ 频繁编造法条编号 | ✅ 高（官方权威文本） | ❌ 易产生上下文幻觉 | ❌ 风险高（帖子常过时） | ✅ **100% 官方 XML 法规缓存** |
-| **3. 化身纪律约束** | ❌ 混淆个人观点与法条 | ❌ 不适用（人工阅读） | ❌ 混同评注与法律条文 | ❌ 充斥主观臆测 | ✅ **“你就是法典本身”** |
-| **4. 判例法核验** | ❌ 编造案号与 ECLI | ✅ 完整全面（付费墙限制） | ⚠️ 存在未核验引用 | ⚠️ 准确度参差不齐 | ✅ **仅采用实时联网核验判例** |
-| **5. 零外泄隐私保护** | ❌ 提示词全量外发 | ⚠️ 检索记录留存于服务端 | ⚠️ 向量嵌入上传云端 | ❌ 追踪器与搜索日志风险 | ✅ **100% 本地优先 / Git 忽略敏感目录** |
-| **6. 监管边界界定** | ❌ 免责声明往往薄弱 | ⚠️ 依赖企业版服务条款 | ❌ 责任边界不清晰 | ❌ 存在违规提供法律咨询风险 | ✅ **严格遵守 § 2 RDG 自用声明** |
-| **7. 期限优先级分流** | ❌ 完全忽略 | ❌ 依赖人工日程提醒 | ❌ 忽略 | ❌ 极易遗漏法定期限 | ✅ **第 2 步优先期限关卡** |
-| **8. 版本化法规注册表** | ❌ 黑盒训练知识截止期 | ⚠️ 静默更新难追踪 | ❌ 无版本控制索引 | ❌ 搜索引擎结果波动 | ✅ **可审计的 `config.json`（v5）** |
-| **9. 跨系统 CI 测试** | ❌ 不适用 | ❌ 闭源商业软件 | ⚠️ 零散的临时单元测试 | ❌ 不适用 | ✅ **Ubuntu / Windows / macOS CI** |
-| **10. 成本与许可** | ⚠️ 每席位 $20–$200/月 | ❌ 每年 €1,500–€5,000+ | ⚠️ 基础设施算力开销 | ✅ 免费（但耗时巨大） | ✅ **100% 免费且开源（MIT）** |
+| 架构维度 | `law-checker`（Rechtsabteilung） |
+|---|---|
+| **1. 规范级溯源** | ✅ **严格原文引证（§, Abs., S.）** |
+| **2. 法规文本** | ✅ **官方 XML 法规缓存** |
+| **3. 化身纪律约束** | ✅ **“你就是法典本身”** |
+| **4. 判例法核验** | ✅ **仅采用实时联网核验判例** |
+| **5. 零外泄隐私保护** | ✅ **100% 本地优先 / Git 忽略敏感目录** |
+| **6. 监管边界界定** | ✅ **严格遵守 § 2 RDG 自用声明** |
+| **7. 期限优先级分流** | ✅ **第 2 步优先期限关卡** |
+| **8. 版本化法规注册表** | ✅ **可审计的 `config.json`（v5）** |
+| **9. 跨系统 CI 测试** | ✅ **Ubuntu / Windows / macOS CI** |
+| **10. 成本与许可** | ✅ **100% 免费且开源（MIT）** |
 
 ---
 

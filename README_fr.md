@@ -7,10 +7,9 @@
 [![Version : 0.2.7](https://img.shields.io/badge/Version-0.2.7-blue.svg)](CHANGELOG.md)
 [![Licence : MIT](https://img.shields.io/badge/Licence-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![Matrice CI](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
-[![Zero-Egress](https://img.shields.io/badge/Confidentialit%C3%A9-100%25%20Hors--ligne%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
+[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-blue.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Niveau%201%20Conforme-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Objectif Sécurité](https://img.shields.io/badge/S%C3%A9curit%C3%A9-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Conforme-brightgreen.svg)](#legal-framework--rdg-classification)
@@ -34,7 +33,7 @@
 
 1. [Vue d'ensemble](#sec-01)
 2. [Profils cibles et cas d'usage à forte intention](#sec-02)
-3. [Matrice comparative d'architecture](#sec-03)
+3. [Caractéristiques en bref](#sec-03)
 4. [Architecture du système](#sec-04)
 5. [Cycle de vie du flux de travail](#sec-05)
 6. [Invariants de gouvernance et d'exécution](#sec-06)
@@ -81,7 +80,7 @@ Le système impose une discipline probatoire stricte :
 │ [PERSONA-02] Mainteneurs OSS   │ Clarification rapide : Impressumspflicht,  │
 │                                │ mentions RGPD et attribution de licences.  │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] Architectes IA    │ Incarnation normative sans hallucination   │
+│ [PERSONA-03] Architectes IA    │ Incarnation normative fondée sur la source │
 │                                │ et frontière nette entre norme et doctrine.│
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPO & Conformité  │ Pistes d'audit traçables pour RGPD, EHDS   │
@@ -109,22 +108,20 @@ Le système impose une discipline probatoire stricte :
 ---
 
 <a id="sec-03"></a>
-## Matrice comparative d'architecture
+## Caractéristiques en bref
 
-Comment `law-checker` se compare selon 10 critères architecturaux critiques face aux alternatives courantes :
-
-| Dimension architecturale | Chat LLM naïf (ChatGPT/Claude brut) | Bases juridiques traditionnelles (Beck/Juris) | RAG juridique générique / Vecteurs | Recherche web sans assistance / Forums | `law-checker` (Rechtsabteilung) |
-|---|---|---|---|---|---|
-| **1. Ancrage normatif** | ❌ Aucun (mémoire paramétrique) | ⚠️ Consultation manuelle uniquement | ⚠️ Partiel (coupures de chunks) | ❌ Sources secondaires uniquement | ✅ **Strictement littéral (§, Abs., S.)** |
-| **2. Immunité aux hallucinations** | ❌ §§ fréquemment inventés | ✅ Élevée (texte authentique) | ❌ Hallucine le contexte | ❌ Élevée (publications obsolètes) | ✅ **100 % caches XML officiels** |
-| **3. Discipline d'incarnation** | ❌ Mélange opinion et loi | ❌ N/A (lecteur humain) | ❌ Brouille commentaire et norme | ❌ Spéculation omniprésente | ✅ **« Tu ES le code législatif »** |
-| **4. Vérification jurisprudentielle** | ❌ Az./ECLI confabulés | ✅ Complète (payante) | ⚠️ Citations non vérifiées | ⚠️ Précision inégale | ✅ **Uniquement vérifiée sur le web en direct** |
-| **5. Confidentialité Zero-Egress** | ❌ Sortie intégrale des prompts | ⚠️ Requêtes journalisées | ⚠️ Embeddings envoyés au cloud | ❌ Traceurs et journaux de recherche | ✅ **100 % Local-First / Gitignored** |
-| **6. Délimitation réglementaire** | ❌ Avertissements souvent faibles | ⚠️ Conditions entreprise | ❌ Responsabilité floue | ❌ Risque de conseil non réglementé | ✅ **Mention stricte § 2 RDG usage propre** |
-| **7. Triage des délais** | ❌ Ignoré | ❌ Calendrier manuel | ❌ Ignoré | ❌ Facilement manqué | ✅ **Sas prioritaire de délais Étape 2** |
-| **8. Registre versionné** | ❌ Coupure d'entraînement opaque | ⚠️ Mises à jour silencieuses | ❌ Index non versionnés | ❌ Fluctuation des moteurs | ✅ **`config.json` auditable (v5)** |
-| **9. Tests CI Multi-OS** | ❌ N/A | ❌ Propriétaire fermé | ⚠️ Tests unitaires ad hoc | ❌ N/A | ✅ **CI Ubuntu / Windows / macOS** |
-| **10. Coût et licence** | ⚠️ $20–$200/mois/poste | ❌ €1.500–€5.000+/an | ⚠️ Coûts d'infrastructure | ✅ Gratuit (mais chronophage) | ✅ **100 % gratuit et Open Source (MIT)** |
+| Dimension architecturale | `law-checker` (Rechtsabteilung) |
+|---|---|
+| **1. Ancrage normatif** | ✅ **Strictement littéral (§, Abs., S.)** |
+| **2. Textes de loi** | ✅ **caches XML officiels** |
+| **3. Discipline d'incarnation** | ✅ **« Tu ES le code législatif »** |
+| **4. Vérification jurisprudentielle** | ✅ **Uniquement vérifiée sur le web en direct** |
+| **5. Confidentialité Zero-Egress** | ✅ **100 % Local-First / Gitignored** |
+| **6. Délimitation réglementaire** | ✅ **Mention stricte § 2 RDG usage propre** |
+| **7. Triage des délais** | ✅ **Sas prioritaire de délais Étape 2** |
+| **8. Registre versionné** | ✅ **`config.json` auditable (v5)** |
+| **9. Tests CI Multi-OS** | ✅ **CI Ubuntu / Windows / macOS** |
+| **10. Coût et licence** | ✅ **100 % gratuit et Open Source (MIT)** |
 
 ---
 

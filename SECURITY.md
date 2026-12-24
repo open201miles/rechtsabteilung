@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 This repository contains prompts, a statute registry and a fetch tool. It ships
 no server, no hosted service and no AI model. The security surface that matters
 here is therefore less about the code and more about **what users put into it**:

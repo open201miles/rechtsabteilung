@@ -7,10 +7,8 @@
 [![Version: 0.2.7](https://img.shields.io/badge/Version-0.2.7-blue.svg)](CHANGELOG.md)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![CI-Matrix](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Architektur-Local--First-green.svg)](#datenschutz-und-vertraulichkeit)
-[![Zero-Egress](https://img.shields.io/badge/Datenschutz-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#datenschutz-und-vertraulichkeit)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Konform-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Sicherheits-Reaktionsziel](https://img.shields.io/badge/Sicherheit-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Konform-brightgreen.svg)](#rechtlicher-rahmen-und-rdg-einordnung)
@@ -34,7 +32,7 @@
 
 1. [Übersicht](#übersicht)
 2. [Zielgruppen & Anwendungsfälle](#zielgruppen--anwendungsfälle)
-3. [Vergleichsmatrix & Alternativen](#vergleichsmatrix--alternativen)
+3. [Eigenschaften im Überblick](#vergleichsmatrix--alternativen)
 4. [Systemarchitektur](#systemarchitektur)
 5. [Ablauf- und Prüfungslebenszyklus](#ablauf--und-prüfungslebenszyklus)
 6. [Governance- und Laufzeit-Invarianten](#governance--und-laufzeit-invarianten)
@@ -80,7 +78,7 @@ Die Kernphilosophie beruht auf strikter Belegdisziplin:
 │ [PERSONA-02] OSS-Maintainer    │ Schnelle Klärung zu deutscher Impressums-  │
 │                                │ pflicht, DSGVO-Hinweisen & Lizenz-UrhG.    │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] KI-Architekten    │ Zero-Hallucination-Normverkörperung und    │
+│ [PERSONA-03] KI-Architekten    │ Quellengebundene Normverkörperung und      │
 │                                │ methodisch saubere Auslegungsabgrenzung.   │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPOs & Compliance │ Nachvollziehbare Audit-Trails für DSGVO,   │
@@ -91,39 +89,33 @@ Die Kernphilosophie beruht auf strikter Belegdisziplin:
 - **`[PERSONA-01]` Legal-Tech-Ingenieure & Inhouse-Legal-Operations:**
   - *Kernproblem:* Kommerzielle Fachdatenbanken (Beck-Online, Juris) bieten keine offene LLM-Agenten-Schnittstelle und kosten tausende Euro pro Arbeitsplatz; unkontrollierte Standard-LLMs erfinden Paragraphen.
   - *Lösung:* Skriptbare, quellbelegte CLI- und Skill-Pipeline für Claude Code, basierend auf amtlichen XML-Beständen von BMJ und BfJ.
-  - *Suchintention:* `German legal tech AI first look`, `automatisierte Gesetzesprüfung LLM`, `Inhouse Legal Workflow Agent`.
 - **`[PERSONA-02]` Open-Source-Maintainer & Indie-Entwickler:**
   - *Kernproblem:* Rechtsunsicherheit bezüglich deutscher Informationspflichten (z. B. *Impressumspflicht* nach TDDDG / TMG auf GitHub, DSGVO-Datenschutzerklärungen, MIT/GPL-Lizenzpflichten nach deutschem Urheberrecht).
   - *Lösung:* Deterministische Prüfung anhand des authentischen Gesetzeswortlauts, ob ein privates Entwickler-Repo unter geschäftsmäßige Telemedien fällt oder eine Ausnahme greift.
-  - *Suchintention:* `Impressumspflicht privates GitHub Repo Deutschland`, `TDDDG Impressum Open Source`, `Urheberrecht UrhG Softwarelizenz BGB`.
 - **`[PERSONA-03]` KI-Agenten-Entwickler & Solution Architects:**
   - *Kernproblem:* Vektor-RAG zerstückelt Gesetzestexte an semantischen Chunk-Grenzen, wodurch Tatbestände von Ausnahmetatbeständen (*lex specialis*) getrennt werden und Fehlurteile entstehen.
   - *Lösung:* Das Verkörperungs-Agentenmuster (`agents/gesetzbuch.md`): Das Modell schlüpft in die Rolle des verabschiedeten Gesetzestextes und beachtet strikte Wortlautdisziplin („Mein Wortlaut entscheidet das nicht").
-  - *Suchintention:* `Gesetzbuch Verkörperung KI Agent Prompt`, `Zero Hallucination Legal AI Pattern`, `Claude Code Legal Skill`.
 - **`[PERSONA-04]` Datenschutzbeauftragte (DPOs) & Compliance-Manager:**
   - *Kernproblem:* Digitale Gesundheitsanwendungen, KI-Systeme und Forschungssoftware verlangen belastbare Vorprüfungen zu DSGVO, EHDS (Verordnung (EU) 2025/327) und SGB V mit nachweisbarem Prüfungsprotokoll.
   - *Lösung:* Standardisiertes 6-Punkte-Gutachtenformat mit objektiver Risiko-Ampel (Gering, Mittel, Hoch, Kritisch), Abrufstempeln und Fachanwaltsempfehlung.
-  - *Suchintention:* `EHDS Verordnung EU 2025/327 Compliance Check`, `SGB V Gesundheitsdaten KI Prüfung`, `DSGVO Risiko Ersteinschätzung`.
 
 ---
 
 <a id="vergleichsmatrix--alternativen"></a>
-## Vergleichsmatrix & Alternativen
+## Eigenschaften im Überblick
 
-10-dimensionaler Architekturvergleich von `law-checker` mit herkömmlichen Recherche- und LLM-Ansätzen:
-
-| Dimension | Naive LLM-Prompts (ChatGPT/Claude roh) | Klassische Rechtsdatenbanken (Beck/Juris) | Generische Legal RAG / Vektoren | Manuelle Websuche & Foren | `law-checker` (Rechtsabteilung) |
-|---|---|---|---|---|---|
-| **1. Normtreue & Belege** | ❌ Keine (reines Gedächtnis) | ⚠️ Manuelles Suchen erforderlich | ⚠️ Fragmentiert (Chunk-Splits) | ❌ Nur Sekundärquellen | ✅ **Streng authentisch (§, Abs., S.)** |
-| **2. Halluzinations-Immunität** | ❌ Häufig erfundene Normen | ✅ Hoch (amtliche Texte) | ❌ Kontextuelle Halluzination | ❌ Hoch (veraltete Forenbeiträge) | ✅ **100% amtliche XML-Caches** |
-| **3. Verkörperungs-Disziplin** | ❌ Vermischt Meinung & Text | ❌ Nicht zutreffend (Mensch liest) | ❌ Vermengt Kommentar & Norm | ❌ Reine Spekulation | ✅ **„Du BIST das Gesetzbuch"** |
-| **4. Rechtsprechungsschicht** | ❌ Erfundene Az. & ECLIs | ✅ Vollständig (hinter Paywall) | ⚠️ Unverifizierte Zitate | ⚠️ Durchwachsene Treffer | ✅ **Ausschließlich live verifiziert** |
-| **5. Zero-Egress-Datenschutz** | ❌ Vollständiger Prompt-Egress | ⚠️ Suchanfragen protokolliert | ⚠️ Vektoren an Cloud gesendet | ❌ Tracker & Suchmaschinen-Logs | ✅ **100% lokal / gitignored** |
-| **6. RDG-Rechtsabgrenzung** | ❌ Häufig schwache Hinweise | ⚠️ Enterprise-AGB | ❌ Haftungsfragen ungeklärt | ❌ Abmahnrisiko unbefugter Rat | ✅ **Strikte § 2 RDG Eigenprüfung** |
-| **7. Fristen-Triage** | ❌ Völlig ignoriert | ❌ Nur manuelle Wiedervorlage | ❌ Ignoriert | ❌ Fristversäumnis-Risiko | ✅ **Schritt 2 Vorrang-Fristen-Gate** |
-| **8. Versionierte Registry** | ❌ Unklare Trainings-Cutoffs | ⚠️ Unbemerkte Textänderungen | ❌ Nicht-versionierte Indizes | ❌ Ständige Web-Fluktuation | ✅ **Auditierbare `config.json` (v5)** |
-| **9. Multi-OS CI-Tests** | ❌ Nicht zutreffend | ❌ Proprietär geschlossen | ⚠️ Gelegentliche Unittests | ❌ Nicht zutreffend | ✅ **Ubuntu / Windows / macOS CI** |
-| **10. Kosten & Lizenz** | ⚠️ 20–200 €/Monat/Nutzer | ❌ 1.500–5.000+ €/Jahr/Sitz | ⚠️ Cloud-Infrastrukturkosten | ✅ Kostenlos (aber Zeitfresser) | ✅ **100% Frei & Open Source (MIT)** |
+| Dimension | `law-checker` (Rechtsabteilung) |
+|---|---|
+| **1. Normtreue & Belege** | ✅ **Streng authentisch (§, Abs., S.)** |
+| **2. Normtexte** | ✅ **amtliche XML-Caches** |
+| **3. Verkörperungs-Disziplin** | ✅ **„Du BIST das Gesetzbuch"** |
+| **4. Rechtsprechungsschicht** | ✅ **Ausschließlich live verifiziert** |
+| **5. Zero-Egress-Datenschutz** | ✅ **100% lokal / gitignored** |
+| **6. RDG-Rechtsabgrenzung** | ✅ **Strikte § 2 RDG Eigenprüfung** |
+| **7. Fristen-Triage** | ✅ **Schritt 2 Vorrang-Fristen-Gate** |
+| **8. Versionierte Registry** | ✅ **Auditierbare `config.json` (v5)** |
+| **9. Multi-OS CI-Tests** | ✅ **Ubuntu / Windows / macOS CI** |
+| **10. Kosten & Lizenz** | ✅ **100% Frei & Open Source (MIT)** |
 
 ---
 
