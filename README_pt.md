@@ -80,7 +80,7 @@ O sistema impõe uma rigorosa disciplina probatória:
 │ [PERSONA-02] Mantenedores OSS  │ Clareza rápida sobre Impressumspflicht,    │
 │                                │ avisos RGPD e atribuição de licenças.      │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] Arquitetos de IA  │ Personificação normativa sem alucinações  │
+│ [PERSONA-03] Arquitetos de IA  │ Personificação normativa ligada à fonte   │
 │                                │ e fronteira limpa entre norma e doutrina.  │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPOs e Compliance │ Trilhas auditáveis para RGPD, EHDS         │
@@ -91,19 +91,15 @@ O sistema impõe uma rigorosa disciplina probatória:
 - **`[PERSONA-01]` Engenheiros de Legal Tech e Operações Jurídicas Internas:**
   - *Problema central:* Bases de dados jurídicas comerciais (Beck-Online, Juris) carecem de integração agêntica nativa com LLMs e cobram milhares de euros por licença de assento; chats ingênuos com LLM inventam leis.
   - *Solução:* Pipeline de CLI e skills totalmente automatizável por script e fundamentado em fontes para Claude Code, baseado nos repositórios XML oficiais do BMJ/BfJ.
-  - *Consultas de alta intenção:* `German legal tech AI first look`, `automated statute checker API`, `in-house legal workflow LLM`.
 - **`[PERSONA-02]` Mantenedores de código aberto e desenvolvedores independentes:**
   - *Problema central:* Obrigações regulatórias alemãs pouco claras (por exemplo, *Impressumspflicht* sob TDDDG / TMG, conformidade DSGVO/RGPD no GitHub, avisos de direitos autorais MIT/AGPL sob a UrhG).
   - *Solução:* Verificação rápida e reproduzível demonstrando literalmente se um repositório pessoal de desenvolvedor exige um aviso legal alemão (*Impressum*) ou se enquadra em exceções não comerciais.
-  - *Consultas de alta intenção:* `Is an Impressum required for personal GitHub repo Germany`, `TDDDG Impressum open source`, `German copyright UrhG software license`.
 - **`[PERSONA-03]` Desenvolvedores de agentes de IA e arquitetos de soluções:**
   - *Problema central:* O RAG baseado em vetores trunca textos legais nas fronteiras dos fragmentos (*chunks*), separando disposições gerais de exceções *lex specialis* e produzindo afirmações falsas.
   - *Solução:* O padrão de agente de personificação (`agents/gesetzbuch.md`), no qual o LLM personifica o texto legal promulgado com rigorosa disciplina lexical ("A minha redação não decide isto").
-  - *Consultas de alta intenção:* `Statute embodiment AI agent architecture`, `zero hallucination legal prompt pattern`, `Claude Code legal skill`.
 - **`[PERSONA-04]` Diretores de Compliance e Encarregados de Proteção de Dados (DPOs):**
   - *Problema central:* Aplicativos de saúde digital, produtos de IA e softwares de pesquisa exigem avaliações verificáveis de conformidade com RGPD/DSGVO, EHDS (Regulamento (UE) 2025/327) e SGB V com trilha de auditoria.
   - *Solução:* Formato de parecer (*Gutachten*) em 6 seções com pontuação explícita de risco (Baixo, Médio, Alto, Crítico), carimbos de data e hora das citações legais e escalonamento para encaminhamento jurídico profissional.
-  - *Consultas de alta intenção:* `EHDS Regulation EU 2025/327 legal compliance check`, `SGB V health data AI assessment`, `DSGVO privacy risk triage`.
 
 ---
 

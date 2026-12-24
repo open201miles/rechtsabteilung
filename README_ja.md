@@ -80,7 +80,7 @@
 │ [PERSONA-02] OSS Maintainers   │ ドイツの Impressumspflicht、GDPR 記載事項│
 │                                │ およびライセンス著作権表示の迅速な明確化。 │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] AI Architects     │ ゼロハルシネーション法典体現アーキテクチャ │
+│ [PERSONA-03] AI Architects     │ 原文に基づく法典体現アーキテクチャ       │
 │                                │ と規範対学説の明確な境界設計。             │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPOs & Compliance │ GDPR、EHDS（EU 2025/327）、SGB V デジタル  │
@@ -91,19 +91,15 @@
 - **`[PERSONA-01]` リーガルテックエンジニアおよび社内法務オペレーション（Legal Ops）：**
   - *中核的課題：* 商用法律データベース（Beck-Online、Juris）はネイティブなエージェント型 LLM 連携機能を持たず、1 シートあたり年間数千ユーロの費用がかかる一方、素朴な LLM チャットは法令を捏造します。
   - *解決策：* ドイツ連邦司法省（BMJ）／連邦司法庁（BfJ）の公式 XML リポジトリを根拠とする、完全にスクリプト化可能で出典根拠付きの Claude Code 用 CLI およびスキルパイプライン。
-  - *高意図検索クエリ：* `German legal tech AI first look`、`automated statute checker API`、`in-house legal workflow LLM`。
 - **`[PERSONA-02]` オープンソースメンテナーおよび個人開発者：**
   - *中核的課題：* ドイツの規制義務（例：TDDDG / TMG に基づく*表示義務 Impressumspflicht*、GitHub 上での DSGVO/GDPR 対応、ドイツ著作権法 UrhG に基づく MIT/AGPL ライセンス表示）が不明確。
   - *解決策：* 個人開発者リポジトリにドイツの Impressum が必要か、非営利例外に該当するかを条文原文とともに示す迅速かつ再現可能なチェック。
-  - *高意図検索クエリ：* `Is an Impressum required for personal GitHub repo Germany`、`TDDDG Impressum open source`、`German copyright UrhG software license`。
 - **`[PERSONA-03]` AI エージェント開発者およびソリューションアーキテクト：**
   - *中核的課題：* ベクトルベースの RAG はチャンク境界で法令テキストを分断し、一般規定と特別法例外（*lex specialis*）を切り離して誤った主張を生み出します。
   - *解決策：* LLM が厳格な文言規律（「私の文言はこれを決定しない」）のもとで制定法テキストそのものを体現する Embodiment Agent パターン（`agents/gesetzbuch.md`）。
-  - *高意図検索クエリ：* `Statute embodiment AI agent architecture`、`zero hallucination legal prompt pattern`、`Claude Code legal skill`。
 - **`[PERSONA-04]` コンプライアンス責任者およびデータ保護責任者（DPO）：**
   - *中核的課題：* デジタルヘルスアプリ、AI 製品、研究ソフトウェアには、監査証跡を伴う検証可能な GDPR、EHDS（規則 (EU) 2025/327）、および SGB V コンプライアンス評価が必要です。
   - *解決策：* 明示的なリスクスコア（Low、Medium、High、Critical）、法令取得タイムスタンプ、および専門弁護士紹介エスカレーションを備えた 6 セクション構成の鑑定意見書（Gutachten）フォーマット。
-  - *高意図検索クエリ：* `EHDS Regulation EU 2025/327 legal compliance check`、`SGB V health data AI assessment`、`DSGVO privacy risk triage`。
 
 ---
 

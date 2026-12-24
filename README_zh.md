@@ -80,7 +80,7 @@
 │ [PERSONA-02] 开源项目维护者     │ 快速明确德国版本说明义务（Impressum）、    │
 │                                │ GDPR 隐私声明与开源许可证署名要求。        │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] AI 系统架构师      │ 零幻觉法条化身模式与清晰的法律规范/学理    │
+│ [PERSONA-03] AI 系统架构师      │ 基于原文的法条化身模式与清晰法律规范/学理  │
 │                                │ 解释边界架构设计。                         │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPO 与合规官       │ 面向 GDPR、EHDS（EU 2025/327）及 SGB V     │
@@ -91,19 +91,15 @@
 - **`[PERSONA-01]` 法律科技工程师与企业内部法务运营（Legal Ops）：**
   - *核心痛点：* 商业法律数据库（Beck-Online、Juris）缺乏原生的智能体 LLM 集成接口，且每个席位年费高达数千欧元；而普通 LLM 对话容易编造法条。
   - *解决方案：* 基于德国联邦司法部（BMJ）/ 联邦司法局（BfJ）官方 XML 法规库的完全可脚本化、可溯源 CLI 与 Claude Code Skill 流水线。
-  - *高频检索需求：* `German legal tech AI first look`、`automated statute checker API`、`in-house legal workflow LLM`。
 - **`[PERSONA-02]` 开源项目维护者与独立开发者：**
   - *核心痛点：* 不清楚德国监管义务边界（例如 TDDDG / TMG 下的*网站版本说明义务 Impressumspflicht*、GitHub 上的 DSGVO/GDPR 合规要求、德国著作权法 UrhG 下的 MIT/AGPL 许可署名规则）。
   - *解决方案：* 快速、可复现的核查机制，通过法条原文明确展示个人开发者仓库是否触发德国 Impressum 义务，或属于非商业例外情形。
-  - *高频检索需求：* `Is an Impressum required for personal GitHub repo Germany`、`TDDDG Impressum open source`、`German copyright UrhG software license`。
 - **`[PERSONA-03]` AI 智能体开发者与解决方案架构师：**
   - *核心痛点：* 传统基于向量的 RAG 会在分块（chunk）边界处割裂法条文本，把一般规定与特别法例外（*lex specialis*）拆散，从而导致错误判断。
   - *解决方案：* 法典化身智能体模式（`agents/gesetzbuch.md`），让 LLM 严格受限于已颁布的法条原文开展推理（“我的条文措辞对此不作决定”）。
-  - *高频检索需求：* `Statute embodiment AI agent architecture`、`zero hallucination legal prompt pattern`、`Claude Code legal skill`。
 - **`[PERSONA-04]` 合规官与数据保护官（DPO）：**
   - *核心痛点：* 数字医疗应用、AI 产品与科研软件需要对 DSGVO/GDPR、欧洲健康数据空间条例 EHDS（Regulation (EU) 2025/327）及德国《社会法典第五部》（SGB V）进行可验证且具完整审计轨迹的合规评估。
   - *解决方案：* 标准化的 6 段式法律意见书（Gutachten）格式，包含明确风险评分（低、中、高、极高）、法条抓取时间戳以及专业律师转介升级路径。
-  - *高频检索需求：* `EHDS Regulation EU 2025/327 legal compliance check`、`SGB V health data AI assessment`、`DSGVO privacy risk triage`。
 
 ---
 

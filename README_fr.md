@@ -91,19 +91,15 @@ Le système impose une discipline probatoire stricte :
 - **`[PERSONA-01]` Ingénieurs Legal Tech et opérations juridiques internes :**
   - *Problème central :* Les bases de données juridiques commerciales (Beck-Online, Juris) sont dépourvues d'intégration agentique LLM native et facturent des milliers d'euros par licence utilisateur ; les chats LLM naïfs inventent des textes de loi.
   - *Solution :* Pipeline CLI et de skills entièrement scriptable et fondé sur les sources pour Claude Code, reposant sur les dépôts XML officiels du BMJ/BfJ.
-  - *Requêtes à forte intention :* `German legal tech AI first look`, `automated statute checker API`, `in-house legal workflow LLM`.
 - **`[PERSONA-02]` Mainteneurs Open Source et développeurs indépendants :**
   - *Problème central :* Obligations réglementaires allemandes ambiguës (par ex. *Impressumspflicht* au titre de la TDDDG / TMG, conformité DSGVO/RGPD sur GitHub, mentions de droit d'auteur MIT/AGPL au titre de l'UrhG).
   - *Solution :* Vérification rapide et reproductible démontrant littéralement si un dépôt personnel de développeur exige des mentions légales allemandes (*Impressum*) ou relève d'exceptions non commerciales.
-  - *Requêtes à forte intention :* `Is an Impressum required for personal GitHub repo Germany`, `TDDDG Impressum open source`, `German copyright UrhG software license`.
 - **`[PERSONA-03]` Développeurs d'agents d'IA et architectes de solutions :**
   - *Problème central :* Le RAG vectoriel tronque les textes législatifs aux frontières des segments (*chunks*), séparant les dispositions générales des exceptions *lex specialis* et produisant des affirmations erronées.
   - *Solution :* Le patron d'agent d'incarnation (`agents/gesetzbuch.md`) où le LLM incarne le texte législatif promulgué avec une discipline lexicale stricte (« Mon libellé ne tranche pas cela »).
-  - *Requêtes à forte intention :* `Statute embodiment AI agent architecture`, `zero hallucination legal prompt pattern`, `Claude Code legal skill`.
 - **`[PERSONA-04]` Responsables de la conformité et Délégués à la Protection des Données (DPO) :**
   - *Problème central :* Les applications de santé numérique, les produits d'IA et les logiciels de recherche exigent des évaluations vérifiables de conformité au RGPD/DSGVO, à l'EHDS (Règlement (UE) 2025/327) et au SGB V avec piste d'audit.
   - *Solution :* Format de *Gutachten* en 6 sections avec notation explicite du risque (Faible, Moyen, Élevé, Critique), horodatage des citations normatives et escalade vers un conseil juridique professionnel.
-  - *Requêtes à forte intention :* `EHDS Regulation EU 2025/327 legal compliance check`, `SGB V health data AI assessment`, `DSGVO privacy risk triage`.
 
 ---
 
