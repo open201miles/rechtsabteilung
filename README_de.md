@@ -87,7 +87,7 @@ Die Kernphilosophie beruht auf strikter Belegdisziplin:
 ```
 
 - **`[PERSONA-01]` Legal-Tech-Ingenieure & Inhouse-Legal-Operations:**
-  - *Kernproblem:* Kommerzielle Fachdatenbanken (Beck-Online, Juris) bieten keine offene LLM-Agenten-Schnittstelle und kosten tausende Euro pro Arbeitsplatz; unkontrollierte Standard-LLMs erfinden Paragraphen.
+  - *Kernproblem:* LLM-Chats ohne Zugriff auf den Gesetzestext können Paragraphen erfinden.
   - *Lösung:* Skriptbare, quellbelegte CLI- und Skill-Pipeline für Claude Code, basierend auf amtlichen XML-Beständen von BMJ und BfJ.
 - **`[PERSONA-02]` Open-Source-Maintainer & Indie-Entwickler:**
   - *Kernproblem:* Rechtsunsicherheit bezüglich deutscher Informationspflichten (z. B. *Impressumspflicht* nach TDDDG / TMG auf GitHub, DSGVO-Datenschutzerklärungen, MIT/GPL-Lizenzpflichten nach deutschem Urheberrecht).

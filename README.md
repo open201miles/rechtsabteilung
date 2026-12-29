@@ -88,7 +88,7 @@ The system enforces strict evidentiary discipline:
 ```
 
 - **`[PERSONA-01]` Legal Tech Engineers & In-House Legal Operations:**
-  - *Core Problem:* Commercial legal databases (Beck-Online, Juris) lack native agentic LLM integration and charge thousands of euros per seat license; naive LLM chats hallucinate statutes.
+  - *Core Problem:* LLM chats without access to the statute text can invent legal provisions.
   - *Solution:* Fully scriptable, source-grounded CLI and skill pipeline for Claude Code grounded in official BMJ/BfJ XML repositories.
 - **`[PERSONA-02]` Open-Source Maintainers & Indie Developers:**
   - *Core Problem:* Unclear German regulatory obligations (e.g. *Impressumspflicht* under TDDDG / TMG, DSGVO compliance on GitHub, MIT/AGPL copyright notices under UrhG).

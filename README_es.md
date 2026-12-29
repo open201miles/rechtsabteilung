@@ -89,7 +89,7 @@ El sistema impone una disciplina probatoria estricta:
 ```
 
 - **`[PERSONA-01]` Ingenieros de Legal Tech y Operaciones Jurídicas Internas:**
-  - *Problema central:* Las bases de datos jurídicas comerciales (Beck-Online, Juris) carecen de integración agéntica nativa con LLM y cobran miles de euros por licencia de usuario; los chats ingenuos con LLM inventan leyes.
+  - *Problema central:* Los chats con LLM sin acceso al texto legal pueden inventar disposiciones.
   - *Solución:* Pipeline de CLI y skills totalmente automatizable por script y fundamentado en fuentes para Claude Code, basado en los repositorios XML oficiales del BMJ/BfJ.
 - **`[PERSONA-02]` Mantenedores de código abierto y desarrolladores independientes:**
   - *Problema central:* Obligaciones regulatorias alemanas poco claras (p. ej., *Impressumspflicht* conforme a TDDDG / TMG, cumplimiento de DSGVO/RGPD en GitHub, avisos de derechos de autor MIT/AGPL conforme a la UrhG).

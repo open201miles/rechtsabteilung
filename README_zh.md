@@ -89,7 +89,7 @@
 ```
 
 - **`[PERSONA-01]` 法律科技工程师与企业内部法务运营（Legal Ops）：**
-  - *核心痛点：* 商业法律数据库（Beck-Online、Juris）缺乏原生的智能体 LLM 集成接口，且每个席位年费高达数千欧元；而普通 LLM 对话容易编造法条。
+  - *核心痛点：* 没有法律原文的 LLM 对话可能会编造法条。
   - *解决方案：* 基于德国联邦司法部（BMJ）/ 联邦司法局（BfJ）官方 XML 法规库的完全可脚本化、可溯源 CLI 与 Claude Code Skill 流水线。
 - **`[PERSONA-02]` 开源项目维护者与独立开发者：**
   - *核心痛点：* 不清楚德国监管义务边界（例如 TDDDG / TMG 下的*网站版本说明义务 Impressumspflicht*、GitHub 上的 DSGVO/GDPR 合规要求、德国著作权法 UrhG 下的 MIT/AGPL 许可署名规则）。
