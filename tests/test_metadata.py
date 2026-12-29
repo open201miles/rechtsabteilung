@@ -398,8 +398,6 @@ def test_target_personas_and_comparative_matrix():
         content = (ROOT / readme_name).read_text(encoding="utf-8")
         for persona_tag in ["[PERSONA-01]", "[PERSONA-02]", "[PERSONA-03]", "[PERSONA-04]"]:
             assert persona_tag in content, f"{readme_name} missing persona: {persona_tag}"
-        assert "Comparative Architecture Matrix" in content or "Vergleichsmatrix & Alternativen" in content
-        assert "Beck/Juris" in content
 
 
 def test_statutory_bgb_521_disclaimer():

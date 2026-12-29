@@ -7,10 +7,9 @@
 [![Versión: 0.2.7](https://img.shields.io/badge/Versi%C3%B3n-0.2.7-blue.svg)](CHANGELOG.md)
 [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![Matriz CI](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Arquitectura-Local--First-green.svg)](#data-privacy--confidentiality)
-[![Zero-Egress](https://img.shields.io/badge/Privacidad-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
+[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-blue.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Nivel%201%20Conforme-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Objetivo de Seguridad](https://img.shields.io/badge/Seguridad-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Conforme-brightgreen.svg)](#legal-framework--rdg-classification)
@@ -34,7 +33,7 @@
 
 1. [Descripción general](#sec-01)
 2. [Perfiles destinatarios y casos de uso de alta intención](#sec-02)
-3. [Matriz comparativa de arquitectura](#sec-03)
+3. [Características de un vistazo](#sec-03)
 4. [Arquitectura del sistema](#sec-04)
 5. [Ciclo de vida del flujo de trabajo](#sec-05)
 6. [Invariantes de gobernanza y de ejecución](#sec-06)
@@ -81,7 +80,7 @@ El sistema impone una disciplina probatoria estricta:
 │ [PERSONA-02] Mantenedores OSS  │ Claridad rápida sobre Impressumspflicht,   │
 │                                │ avisos RGPD y atribución de licencias.     │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] Arquitectos de IA │ Encarnación normativa sin alucinaciones y  │
+│ [PERSONA-03] Arquitectos de IA │ Encarnación normativa basada en fuente y  │
 │                                │ separación limpia entre norma y doctrina.  │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPO y Cumplimiento│ Trazas auditables para RGPD, EHDS          │
@@ -90,41 +89,35 @@ El sistema impone una disciplina probatoria estricta:
 ```
 
 - **`[PERSONA-01]` Ingenieros de Legal Tech y Operaciones Jurídicas Internas:**
-  - *Problema central:* Las bases de datos jurídicas comerciales (Beck-Online, Juris) carecen de integración agéntica nativa con LLM y cobran miles de euros por licencia de usuario; los chats ingenuos con LLM inventan leyes.
+  - *Problema central:* Los chats con LLM sin acceso al texto legal pueden inventar disposiciones.
   - *Solución:* Pipeline de CLI y skills totalmente automatizable por script y fundamentado en fuentes para Claude Code, basado en los repositorios XML oficiales del BMJ/BfJ.
-  - *Consultas de alta intención:* `German legal tech AI first look`, `automated statute checker API`, `in-house legal workflow LLM`.
 - **`[PERSONA-02]` Mantenedores de código abierto y desarrolladores independientes:**
   - *Problema central:* Obligaciones regulatorias alemanas poco claras (p. ej., *Impressumspflicht* conforme a TDDDG / TMG, cumplimiento de DSGVO/RGPD en GitHub, avisos de derechos de autor MIT/AGPL conforme a la UrhG).
   - *Solución:* Comprobación rápida y reproducible que muestra literalmente si un repositorio personal de desarrollador requiere un aviso legal alemán (*Impressum*) o entra dentro de las excepciones no comerciales.
-  - *Consultas de alta intención:* `Is an Impressum required for personal GitHub repo Germany`, `TDDDG Impressum open source`, `German copyright UrhG software license`.
 - **`[PERSONA-03]` Desarrolladores de agentes de IA y arquitectos de soluciones:**
   - *Problema central:* El RAG basado en vectores trunca los textos legales entre límites de fragmentos (*chunks*), separando disposiciones generales de excepciones *lex specialis* y generando afirmaciones falsas.
   - *Solución:* El patrón de agente de encarnación (`agents/gesetzbuch.md`), donde el LLM encarna el texto legal promulgado con estricta disciplina léxica («Mi tenor literal no decide esto»).
-  - *Consultas de alta intención:* `Statute embodiment AI agent architecture`, `zero hallucination legal prompt pattern`, `Claude Code legal skill`.
 - **`[PERSONA-04]` Responsables de cumplimiento y Delegados de Protección de Datos (DPO):**
   - *Problema central:* Las aplicaciones de salud digital, los productos de IA y el software de investigación exigen evaluaciones verificables de cumplimiento del RGPD/DSGVO, EHDS (Reglamento (UE) 2025/327) y SGB V con pista de auditoría.
   - *Solución:* Formato de dictamen (*Gutachten*) en 6 secciones con puntuación explícita de riesgo (Bajo, Medio, Alto, Crítico), marcas temporales de citas normativas y escalado de derivación a asesoramiento jurídico profesional.
-  - *Consultas de alta intención:* `EHDS Regulation EU 2025/327 legal compliance check`, `SGB V health data AI assessment`, `DSGVO privacy risk triage`.
 
 ---
 
 <a id="sec-03"></a>
-## Matriz comparativa de arquitectura
+## Características de un vistazo
 
-Cómo se compara `law-checker` en 10 criterios arquitectónicos críticos frente a las alternativas habituales:
-
-| Dimensión arquitectónica | Chat LLM ingenuo (ChatGPT/Claude sin herramientas) | Bases de datos jurídicas tradicionales (Beck/Juris) | RAG jurídico genérico / Vectores | Búsqueda web sin asistencia / Foros | `law-checker` (Rechtsabteilung) |
-|---|---|---|---|---|---|
-| **1. Fundamentación normativa** | ❌ Ninguna (memoria paramétrica) | ⚠️ Solo consulta manual | ⚠️ Parcial (cortes por fragmentos) | ❌ Solo fuentes secundarias | ✅ **Literal estricto (§, Abs., S.)** |
-| **2. Inmunidad a alucinaciones** | ❌ Frecuentes §§ inventados | ✅ Alta (texto auténtico) | ❌ Alucina contexto | ❌ Alta (publicaciones obsoletas) | ✅ **100 % cachés XML oficiales** |
-| **3. Disciplina de encarnación** | ❌ Mezcla opinión y ley | ❌ N/A (lector humano) | ❌ Difumina comentario y norma | ❌ Especulación descontrolada | ✅ **«Tú ERES el código legal»** |
-| **4. Verificación jurisprudencial** | ❌ Az./ECLI confabulados | ✅ Exhaustiva (de pago) | ⚠️ Citas no verificadas | ⚠️ Precisión irregular | ✅ **Solo verificada en web en vivo** |
-| **5. Privacidad Zero-Egress** | ❌ Salida completa de prompts | ⚠️ Consultas registradas | ⚠️ Embeddings enviados a la nube | ❌ Rastreadores y registros de búsqueda | ✅ **100 % Local-First / Gitignored** |
-| **6. Delimitación regulatoria** | ❌ Avisos a menudo débiles | ⚠️ Condiciones empresariales | ❌ Responsabilidad poco clara | ❌ Riesgo de asesoramiento no regulado | ✅ **Aviso estricto § 2 RDG uso propio** |
-| **7. Triaje de plazos** | ❌ Ignorado | ❌ Calendario manual | ❌ Ignorado | ❌ Fácil de pasar por alto | ✅ **Puerta prioritaria de plazos Paso 2** |
-| **8. Registro versionado** | ❌ Corte de entrenamiento opaco | ⚠️ Actualizaciones silenciosas | ❌ Índices sin versionar | ❌ Fluctuación de buscadores | ✅ **`config.json` auditable (v5)** |
-| **9. Pruebas CI Multi-OS** | ❌ N/A | ❌ Propietario cerrado | ⚠️ Pruebas unitarias ad hoc | ❌ N/A | ✅ **CI en Ubuntu / Windows / macOS** |
-| **10. Coste y licencia** | ⚠️ $20–$200/mes/usuario | ❌ €1.500–€5.000+/año | ⚠️ Cómputo de infraestructura | ✅ Gratis (pero consume mucho tiempo) | ✅ **100 % gratuito y Open Source (MIT)** |
+| Dimensión arquitectónica | `law-checker` (Rechtsabteilung) |
+|---|---|
+| **1. Fundamentación normativa** | ✅ **Literal estricto (§, Abs., S.)** |
+| **2. Textos legales** | ✅ **cachés XML oficiales** |
+| **3. Disciplina de encarnación** | ✅ **«Tú ERES el código legal»** |
+| **4. Verificación jurisprudencial** | ✅ **Solo verificada en web en vivo** |
+| **5. Privacidad Zero-Egress** | ✅ **100 % Local-First / Gitignored** |
+| **6. Delimitación regulatoria** | ✅ **Aviso estricto § 2 RDG uso propio** |
+| **7. Triaje de plazos** | ✅ **Puerta prioritaria de plazos Paso 2** |
+| **8. Registro versionado** | ✅ **`config.json` auditable (v5)** |
+| **9. Pruebas CI Multi-OS** | ✅ **CI en Ubuntu / Windows / macOS** |
+| **10. Coste y licencia** | ✅ **100 % gratuito y Open Source (MIT)** |
 
 ---
 

@@ -7,10 +7,9 @@
 [![Version: 0.2.7](https://img.shields.io/badge/Version-0.2.7-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![CI Matrix](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
-[![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
+[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-blue.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
@@ -34,7 +33,7 @@
 
 1. [项目概述](#sec-01)
 2. [目标群体与高意图应用场景](#sec-02)
-3. [架构对比矩阵](#sec-03)
+3. [特性一览](#sec-03)
 4. [系统架构](#sec-04)
 5. [工作流生命周期](#sec-05)
 6. [治理原则与运行时不变量](#sec-06)
@@ -81,7 +80,7 @@
 │ [PERSONA-02] 开源项目维护者     │ 快速明确德国版本说明义务（Impressum）、    │
 │                                │ GDPR 隐私声明与开源许可证署名要求。        │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] AI 系统架构师      │ 零幻觉法条化身模式与清晰的法律规范/学理    │
+│ [PERSONA-03] AI 系统架构师      │ 基于原文的法条化身模式与清晰法律规范/学理  │
 │                                │ 解释边界架构设计。                         │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPO 与合规官       │ 面向 GDPR、EHDS（EU 2025/327）及 SGB V     │
@@ -90,41 +89,35 @@
 ```
 
 - **`[PERSONA-01]` 法律科技工程师与企业内部法务运营（Legal Ops）：**
-  - *核心痛点：* 商业法律数据库（Beck-Online、Juris）缺乏原生的智能体 LLM 集成接口，且每个席位年费高达数千欧元；而普通 LLM 对话容易编造法条。
+  - *核心痛点：* 没有法律原文的 LLM 对话可能会编造法条。
   - *解决方案：* 基于德国联邦司法部（BMJ）/ 联邦司法局（BfJ）官方 XML 法规库的完全可脚本化、可溯源 CLI 与 Claude Code Skill 流水线。
-  - *高频检索需求：* `German legal tech AI first look`、`automated statute checker API`、`in-house legal workflow LLM`。
 - **`[PERSONA-02]` 开源项目维护者与独立开发者：**
   - *核心痛点：* 不清楚德国监管义务边界（例如 TDDDG / TMG 下的*网站版本说明义务 Impressumspflicht*、GitHub 上的 DSGVO/GDPR 合规要求、德国著作权法 UrhG 下的 MIT/AGPL 许可署名规则）。
   - *解决方案：* 快速、可复现的核查机制，通过法条原文明确展示个人开发者仓库是否触发德国 Impressum 义务，或属于非商业例外情形。
-  - *高频检索需求：* `Is an Impressum required for personal GitHub repo Germany`、`TDDDG Impressum open source`、`German copyright UrhG software license`。
 - **`[PERSONA-03]` AI 智能体开发者与解决方案架构师：**
   - *核心痛点：* 传统基于向量的 RAG 会在分块（chunk）边界处割裂法条文本，把一般规定与特别法例外（*lex specialis*）拆散，从而导致错误判断。
   - *解决方案：* 法典化身智能体模式（`agents/gesetzbuch.md`），让 LLM 严格受限于已颁布的法条原文开展推理（“我的条文措辞对此不作决定”）。
-  - *高频检索需求：* `Statute embodiment AI agent architecture`、`zero hallucination legal prompt pattern`、`Claude Code legal skill`。
 - **`[PERSONA-04]` 合规官与数据保护官（DPO）：**
   - *核心痛点：* 数字医疗应用、AI 产品与科研软件需要对 DSGVO/GDPR、欧洲健康数据空间条例 EHDS（Regulation (EU) 2025/327）及德国《社会法典第五部》（SGB V）进行可验证且具完整审计轨迹的合规评估。
   - *解决方案：* 标准化的 6 段式法律意见书（Gutachten）格式，包含明确风险评分（低、中、高、极高）、法条抓取时间戳以及专业律师转介升级路径。
-  - *高频检索需求：* `EHDS Regulation EU 2025/327 legal compliance check`、`SGB V health data AI assessment`、`DSGVO privacy risk triage`。
 
 ---
 
 <a id="sec-03"></a>
-## 架构对比矩阵
+## 特性一览
 
-从 10 个关键架构维度将 `law-checker` 与常见替代方案进行横向对比：
-
-| 架构维度 | 裸 LLM 对话（ChatGPT/Claude 直出） | 传统商业法律数据库（Beck/Juris） | 通用法律 RAG / 向量检索 | 无辅助网页搜索 / 论坛 | `law-checker`（Rechtsabteilung） |
-|---|---|---|---|---|---|
-| **1. 规范级溯源** | ❌ 无（依赖参数记忆） | ⚠️ 仅支持人工检索 | ⚠️ 部分支持（分块易断裂） | ❌ 仅二手转述来源 | ✅ **严格原文引证（§, Abs., S.）** |
-| **2. 抗幻觉能力** | ❌ 频繁编造法条编号 | ✅ 高（官方权威文本） | ❌ 易产生上下文幻觉 | ❌ 风险高（帖子常过时） | ✅ **100% 官方 XML 法规缓存** |
-| **3. 化身纪律约束** | ❌ 混淆个人观点与法条 | ❌ 不适用（人工阅读） | ❌ 混同评注与法律条文 | ❌ 充斥主观臆测 | ✅ **“你就是法典本身”** |
-| **4. 判例法核验** | ❌ 编造案号与 ECLI | ✅ 完整全面（付费墙限制） | ⚠️ 存在未核验引用 | ⚠️ 准确度参差不齐 | ✅ **仅采用实时联网核验判例** |
-| **5. 零外泄隐私保护** | ❌ 提示词全量外发 | ⚠️ 检索记录留存于服务端 | ⚠️ 向量嵌入上传云端 | ❌ 追踪器与搜索日志风险 | ✅ **100% 本地优先 / Git 忽略敏感目录** |
-| **6. 监管边界界定** | ❌ 免责声明往往薄弱 | ⚠️ 依赖企业版服务条款 | ❌ 责任边界不清晰 | ❌ 存在违规提供法律咨询风险 | ✅ **严格遵守 § 2 RDG 自用声明** |
-| **7. 期限优先级分流** | ❌ 完全忽略 | ❌ 依赖人工日程提醒 | ❌ 忽略 | ❌ 极易遗漏法定期限 | ✅ **第 2 步优先期限关卡** |
-| **8. 版本化法规注册表** | ❌ 黑盒训练知识截止期 | ⚠️ 静默更新难追踪 | ❌ 无版本控制索引 | ❌ 搜索引擎结果波动 | ✅ **可审计的 `config.json`（v5）** |
-| **9. 跨系统 CI 测试** | ❌ 不适用 | ❌ 闭源商业软件 | ⚠️ 零散的临时单元测试 | ❌ 不适用 | ✅ **Ubuntu / Windows / macOS CI** |
-| **10. 成本与许可** | ⚠️ 每席位 $20–$200/月 | ❌ 每年 €1,500–€5,000+ | ⚠️ 基础设施算力开销 | ✅ 免费（但耗时巨大） | ✅ **100% 免费且开源（MIT）** |
+| 架构维度 | `law-checker`（Rechtsabteilung） |
+|---|---|
+| **1. 规范级溯源** | ✅ **严格原文引证（§, Abs., S.）** |
+| **2. 法规文本** | ✅ **官方 XML 法规缓存** |
+| **3. 化身纪律约束** | ✅ **“你就是法典本身”** |
+| **4. 判例法核验** | ✅ **仅采用实时联网核验判例** |
+| **5. 零外泄隐私保护** | ✅ **100% 本地优先 / Git 忽略敏感目录** |
+| **6. 监管边界界定** | ✅ **严格遵守 § 2 RDG 自用声明** |
+| **7. 期限优先级分流** | ✅ **第 2 步优先期限关卡** |
+| **8. 版本化法规注册表** | ✅ **可审计的 `config.json`（v5）** |
+| **9. 跨系统 CI 测试** | ✅ **Ubuntu / Windows / macOS CI** |
+| **10. 成本与许可** | ✅ **100% 免费且开源（MIT）** |
 
 ---
 

@@ -7,10 +7,9 @@
 [![Version: 0.2.7](https://img.shields.io/badge/Version-0.2.7-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![CI Matrix](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-green.svg)](#data-privacy--confidentiality)
-[![Zero-Egress](https://img.shields.io/badge/Privacy-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
+[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-blue.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-Level%201%20Compliant-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Security Target](https://img.shields.io/badge/Security-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Compliant-brightgreen.svg)](#legal-framework--rdg-classification)
@@ -34,7 +33,7 @@
 
 1. [概要](#sec-01)
 2. [対象ペルソナと高意図ユースケース](#sec-02)
-3. [アーキテクチャ比較マトリクス](#sec-03)
+3. [特徴の一覧](#sec-03)
 4. [システムアーキテクチャ](#sec-04)
 5. [ワークフローライフサイクル](#sec-05)
 6. [ガバナンスとランタイム不変条件](#sec-06)
@@ -81,7 +80,7 @@
 │ [PERSONA-02] OSS Maintainers   │ ドイツの Impressumspflicht、GDPR 記載事項│
 │                                │ およびライセンス著作権表示の迅速な明確化。 │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] AI Architects     │ ゼロハルシネーション法典体現アーキテクチャ │
+│ [PERSONA-03] AI Architects     │ 原文に基づく法典体現アーキテクチャ       │
 │                                │ と規範対学説の明確な境界設計。             │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPOs & Compliance │ GDPR、EHDS（EU 2025/327）、SGB V デジタル  │
@@ -90,41 +89,35 @@
 ```
 
 - **`[PERSONA-01]` リーガルテックエンジニアおよび社内法務オペレーション（Legal Ops）：**
-  - *中核的課題：* 商用法律データベース（Beck-Online、Juris）はネイティブなエージェント型 LLM 連携機能を持たず、1 シートあたり年間数千ユーロの費用がかかる一方、素朴な LLM チャットは法令を捏造します。
+  - *中核的課題：* 法令の原文を参照しない LLM チャットは、条文を捏造することがあります。
   - *解決策：* ドイツ連邦司法省（BMJ）／連邦司法庁（BfJ）の公式 XML リポジトリを根拠とする、完全にスクリプト化可能で出典根拠付きの Claude Code 用 CLI およびスキルパイプライン。
-  - *高意図検索クエリ：* `German legal tech AI first look`、`automated statute checker API`、`in-house legal workflow LLM`。
 - **`[PERSONA-02]` オープンソースメンテナーおよび個人開発者：**
   - *中核的課題：* ドイツの規制義務（例：TDDDG / TMG に基づく*表示義務 Impressumspflicht*、GitHub 上での DSGVO/GDPR 対応、ドイツ著作権法 UrhG に基づく MIT/AGPL ライセンス表示）が不明確。
   - *解決策：* 個人開発者リポジトリにドイツの Impressum が必要か、非営利例外に該当するかを条文原文とともに示す迅速かつ再現可能なチェック。
-  - *高意図検索クエリ：* `Is an Impressum required for personal GitHub repo Germany`、`TDDDG Impressum open source`、`German copyright UrhG software license`。
 - **`[PERSONA-03]` AI エージェント開発者およびソリューションアーキテクト：**
   - *中核的課題：* ベクトルベースの RAG はチャンク境界で法令テキストを分断し、一般規定と特別法例外（*lex specialis*）を切り離して誤った主張を生み出します。
   - *解決策：* LLM が厳格な文言規律（「私の文言はこれを決定しない」）のもとで制定法テキストそのものを体現する Embodiment Agent パターン（`agents/gesetzbuch.md`）。
-  - *高意図検索クエリ：* `Statute embodiment AI agent architecture`、`zero hallucination legal prompt pattern`、`Claude Code legal skill`。
 - **`[PERSONA-04]` コンプライアンス責任者およびデータ保護責任者（DPO）：**
   - *中核的課題：* デジタルヘルスアプリ、AI 製品、研究ソフトウェアには、監査証跡を伴う検証可能な GDPR、EHDS（規則 (EU) 2025/327）、および SGB V コンプライアンス評価が必要です。
   - *解決策：* 明示的なリスクスコア（Low、Medium、High、Critical）、法令取得タイムスタンプ、および専門弁護士紹介エスカレーションを備えた 6 セクション構成の鑑定意見書（Gutachten）フォーマット。
-  - *高意図検索クエリ：* `EHDS Regulation EU 2025/327 legal compliance check`、`SGB V health data AI assessment`、`DSGVO privacy risk triage`。
 
 ---
 
 <a id="sec-03"></a>
-## アーキテクチャ比較マトリクス
+## 特徴の一覧
 
-一般的な代替手段と `law-checker` を 10 の重要アーキテクチャ基準で比較した結果は以下の通りです：
-
-| アーキテクチャ評価軸 | 素朴な LLM チャット（素の ChatGPT/Claude） | 従来の法律 DB（Beck/Juris） | 汎用 Legal RAG / ベクトル検索 | 非支援の Web 検索 / フォーラム | `law-checker`（Rechtsabteilung） |
-|---|---|---|---|---|---|
-| **1. 規範レベルの根拠付け** | ❌ なし（パラメータ記憶のみ） | ⚠️ 手動検索のみ | ⚠️ 部分的（チャンク分断あり） | ❌ 二次情報源のみ | ✅ **厳格な原文引用（§, Abs., S.）** |
-| **2. ハルシネーション耐性** | ❌ 架空の §§ を頻繁に生成 | ✅ 高い（真正な公式テキスト） | ❌ 文脈のハルシネーションあり | ❌ 高い（古い投稿が多い） | ✅ **100% 制定法 XML キャッシュ** |
-| **3. 体現規律（Embodiment）** | ❌ 意見と法律を混同 | ❌ 該当なし（人間が閲読） | ❌ 注釈と規範を混在 | ❌ 憶測が横行 | ✅ **「あなた自身が法典である」** |
-| **4. 判例法検証** | ❌ 事件番号・ECLI を捏造 | ✅ 網羅的（ペイウォールあり） | ⚠️ 未検証の引用が混入 | ⚠️ 精度がまちまち | ✅ **ライブ Web 検証済みのみ採用** |
-| **5. ゼロエグレス・プライバシー** | ❌ プロンプト全文が外部送信 | ⚠️ 検索クエリが記録される | ⚠️ 埋め込みベクトルをクラウド送信 | ❌ トラッカー・検索ログあり | ✅ **100% ローカル優先 / Gitignored** |
-| **6. 法的規制区分** | ❌ 免責事項が不十分な場合あり | ⚠️ 法人契約規約に依存 | ❌ 責任範囲が不明確 | ❌ 無資格助言リスク | ✅ **厳格な § 2 RDG 自己利用明記** |
-| **7. 期限トリアージ** | ❌ 無視される | ❌ 手動カレンダー管理 | ❌ 無視される | ❌ 見落としやすい | ✅ **ステップ 2 優先期限ゲート** |
-| **8. バージョン管理レジストリ** | ❌ ブラックボックスな学習基準日 | ⚠️ サイレント更新 | ❌ バージョン非管理インデックス | ❌ 検索結果の変動 | ✅ **監査可能な `config.json`（v5）** |
-| **9. マルチ OS CI テスト** | ❌ 該当なし | ❌ 閉じた商用製品 | ⚠️ 場当たり的な単体テスト | ❌ 該当なし | ✅ **Ubuntu / Windows / macOS CI** |
-| **10. コストとライセンス** | ⚠️ 月額 $20–$200/シート | ❌ 年額 €1,500–€5,000+ | ⚠️ インフラ計算コスト | ✅ 無料（ただし多大な時間消費） | ✅ **100% 無料＆オープンソース（MIT）** |
+| アーキテクチャ評価軸 | `law-checker`（Rechtsabteilung） |
+|---|---|
+| **1. 規範レベルの根拠付け** | ✅ **厳格な原文引用（§, Abs., S.）** |
+| **2. 法令本文** | ✅ **制定法 XML キャッシュ** |
+| **3. 体現規律（Embodiment）** | ✅ **「あなた自身が法典である」** |
+| **4. 判例法検証** | ✅ **ライブ Web 検証済みのみ採用** |
+| **5. ゼロエグレス・プライバシー** | ✅ **100% ローカル優先 / Gitignored** |
+| **6. 法的規制区分** | ✅ **厳格な § 2 RDG 自己利用明記** |
+| **7. 期限トリアージ** | ✅ **ステップ 2 優先期限ゲート** |
+| **8. バージョン管理レジストリ** | ✅ **監査可能な `config.json`（v5）** |
+| **9. マルチ OS CI テスト** | ✅ **Ubuntu / Windows / macOS CI** |
+| **10. コストとライセンス** | ✅ **100% 無料＆オープンソース（MIT）** |
 
 ---
 

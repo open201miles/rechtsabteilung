@@ -7,10 +7,9 @@
 [![Versão: 0.2.7](https://img.shields.io/badge/Vers%C3%A3o-0.2.7-blue.svg)](CHANGELOG.md)
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-29%20passed-brightgreen.svg)](tests/)
 [![Matriz CI](https://img.shields.io/badge/CI-Multi--OS%20%7C%20Ubuntu%20%7C%20Windows%20%7C%20macOS-blue.svg)](.github/workflows/ci.yml)
 [![Local-First](https://img.shields.io/badge/Arquitetura-Local--First-green.svg)](#data-privacy--confidentiality)
-[![Zero-Egress](https://img.shields.io/badge/Privacidade-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](#data-privacy--confidentiality)
+[![Privacy Policy](https://img.shields.io/badge/Privacy-Policy-blue.svg)](#data-privacy--confidentiality)
 [![SBOM](https://img.shields.io/badge/SBOM-N%C3%ADvel%201%20Conforme-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Meta de Segurança](https://img.shields.io/badge/Seguran%C3%A7a-48h%20Target-blue.svg)](SECURITY.md)
 [![RDG](https://img.shields.io/badge/RDG-%C2%A7%202%20Abs.%201%20Conforme-brightgreen.svg)](#legal-framework--rdg-classification)
@@ -34,7 +33,7 @@
 
 1. [Visão geral](#sec-01)
 2. [Personas-alvo e casos de uso de alta intenção](#sec-02)
-3. [Matriz comparativa de arquitetura](#sec-03)
+3. [Características em resumo](#sec-03)
 4. [Arquitetura do sistema](#sec-04)
 5. [Ciclo de vida do fluxo de trabalho](#sec-05)
 6. [Invariantes de governança e de execução](#sec-06)
@@ -81,7 +80,7 @@ O sistema impõe uma rigorosa disciplina probatória:
 │ [PERSONA-02] Mantenedores OSS  │ Clareza rápida sobre Impressumspflicht,    │
 │                                │ avisos RGPD e atribuição de licenças.      │
 ├────────────────────────────────┼────────────────────────────────────────────┤
-│ [PERSONA-03] Arquitetos de IA  │ Personificação normativa sem alucinações  │
+│ [PERSONA-03] Arquitetos de IA  │ Personificação normativa ligada à fonte   │
 │                                │ e fronteira limpa entre norma e doutrina.  │
 ├────────────────────────────────┼────────────────────────────────────────────┤
 │ [PERSONA-04] DPOs e Compliance │ Trilhas auditáveis para RGPD, EHDS         │
@@ -90,41 +89,35 @@ O sistema impõe uma rigorosa disciplina probatória:
 ```
 
 - **`[PERSONA-01]` Engenheiros de Legal Tech e Operações Jurídicas Internas:**
-  - *Problema central:* Bases de dados jurídicas comerciais (Beck-Online, Juris) carecem de integração agêntica nativa com LLMs e cobram milhares de euros por licença de assento; chats ingênuos com LLM inventam leis.
+  - *Problema central:* Chats com LLM sem acesso ao texto legal podem inventar disposições.
   - *Solução:* Pipeline de CLI e skills totalmente automatizável por script e fundamentado em fontes para Claude Code, baseado nos repositórios XML oficiais do BMJ/BfJ.
-  - *Consultas de alta intenção:* `German legal tech AI first look`, `automated statute checker API`, `in-house legal workflow LLM`.
 - **`[PERSONA-02]` Mantenedores de código aberto e desenvolvedores independentes:**
   - *Problema central:* Obrigações regulatórias alemãs pouco claras (por exemplo, *Impressumspflicht* sob TDDDG / TMG, conformidade DSGVO/RGPD no GitHub, avisos de direitos autorais MIT/AGPL sob a UrhG).
   - *Solução:* Verificação rápida e reproduzível demonstrando literalmente se um repositório pessoal de desenvolvedor exige um aviso legal alemão (*Impressum*) ou se enquadra em exceções não comerciais.
-  - *Consultas de alta intenção:* `Is an Impressum required for personal GitHub repo Germany`, `TDDDG Impressum open source`, `German copyright UrhG software license`.
 - **`[PERSONA-03]` Desenvolvedores de agentes de IA e arquitetos de soluções:**
   - *Problema central:* O RAG baseado em vetores trunca textos legais nas fronteiras dos fragmentos (*chunks*), separando disposições gerais de exceções *lex specialis* e produzindo afirmações falsas.
   - *Solução:* O padrão de agente de personificação (`agents/gesetzbuch.md`), no qual o LLM personifica o texto legal promulgado com rigorosa disciplina lexical ("A minha redação não decide isto").
-  - *Consultas de alta intenção:* `Statute embodiment AI agent architecture`, `zero hallucination legal prompt pattern`, `Claude Code legal skill`.
 - **`[PERSONA-04]` Diretores de Compliance e Encarregados de Proteção de Dados (DPOs):**
   - *Problema central:* Aplicativos de saúde digital, produtos de IA e softwares de pesquisa exigem avaliações verificáveis de conformidade com RGPD/DSGVO, EHDS (Regulamento (UE) 2025/327) e SGB V com trilha de auditoria.
   - *Solução:* Formato de parecer (*Gutachten*) em 6 seções com pontuação explícita de risco (Baixo, Médio, Alto, Crítico), carimbos de data e hora das citações legais e escalonamento para encaminhamento jurídico profissional.
-  - *Consultas de alta intenção:* `EHDS Regulation EU 2025/327 legal compliance check`, `SGB V health data AI assessment`, `DSGVO privacy risk triage`.
 
 ---
 
 <a id="sec-03"></a>
-## Matriz comparativa de arquitetura
+## Características em resumo
 
-Como o `law-checker` se compara em 10 critérios arquiteturais críticos em relação às alternativas comuns:
-
-| Dimensão arquitetural | Chat LLM ingênuo (ChatGPT/Claude bruto) | Bancos jurídicos tradicionais (Beck/Juris) | RAG jurídico genérico / Vetores | Busca web sem assistência / Fóruns | `law-checker` (Rechtsabteilung) |
-|---|---|---|---|---|---|
-| **1. Fundamentação normativa** | ❌ Nenhuma (memória paramétrica) | ⚠️ Apenas consulta manual | ⚠️ Parcial (cortes por chunks) | ❌ Apenas fontes secundárias | ✅ **Literal estrito (§, Abs., S.)** |
-| **2. Imunidade a alucinações** | ❌ §§ frequentemente inventados | ✅ Alta (texto autêntico) | ❌ Alucina contexto | ❌ Alta (postagens desatualizadas) | ✅ **100% caches XML oficiais** |
-| **3. Disciplina de personificação** | ❌ Mistura opinião e lei | ❌ N/A (leitor humano) | ❌ Embaralha comentário e norma | ❌ Especulação desenfreada | ✅ **"Você É o código legal"** |
-| **4. Verificação jurisprudencial** | ❌ Az./ECLI confabulados | ✅ Abrangente (pago) | ⚠️ Citações não verificadas | ⚠️ Precisão irregular | ✅ **Apenas verificada na web ao vivo** |
-| **5. Privacidade Zero-Egress** | ❌ Saída total de prompts | ⚠️ Pesquisas registradas | ⚠️ Embeddings enviados à nuvem | ❌ Rastreadores e logs de busca | ✅ **100% Local-First / Gitignored** |
-| **6. Delimitação regulatória** | ❌ Avisos frequentemente fracos | ⚠️ Termos corporativos | ❌ Responsabilidade indefinida | ❌ Risco de aconselhamento irregular | ✅ **Aviso estrito § 2 RDG uso próprio** |
-| **7. Triagem de prazos** | ❌ Ignorado | ❌ Calendário manual | ❌ Ignorado | ❌ Facilmente perdido | ✅ **Portal prioritário de prazos Passo 2** |
-| **8. Registro versionado** | ❌ Corte de treinamento opaco | ⚠️ Atualizações silenciosas | ❌ Índices sem versionamento | ❌ Flutuação de mecanismos de busca | ✅ **`config.json` auditável (v5)** |
-| **9. Testes CI Multi-OS** | ❌ N/A | ❌ Proprietário fechado | ⚠️ Testes unitários ad hoc | ❌ N/A | ✅ **CI Ubuntu / Windows / macOS** |
-| **10. Custo e licença** | ⚠️ $20–$200/mês/usuário | ❌ €1.500–€5.000+/ano | ⚠️ Custo de infraestrutura | ✅ Gratuito (mas consome tempo) | ✅ **100% gratuito e Open Source (MIT)** |
+| Dimensão arquitetural | `law-checker` (Rechtsabteilung) |
+|---|---|
+| **1. Fundamentação normativa** | ✅ **Literal estrito (§, Abs., S.)** |
+| **2. Textos legais** | ✅ **caches XML oficiais** |
+| **3. Disciplina de personificação** | ✅ **"Você É o código legal"** |
+| **4. Verificação jurisprudencial** | ✅ **Apenas verificada na web ao vivo** |
+| **5. Privacidade Zero-Egress** | ✅ **100% Local-First / Gitignored** |
+| **6. Delimitação regulatória** | ✅ **Aviso estrito § 2 RDG uso próprio** |
+| **7. Triagem de prazos** | ✅ **Portal prioritário de prazos Passo 2** |
+| **8. Registro versionado** | ✅ **`config.json` auditável (v5)** |
+| **9. Testes CI Multi-OS** | ✅ **CI Ubuntu / Windows / macOS** |
+| **10. Custo e licença** | ✅ **100% gratuito e Open Source (MIT)** |
 
 ---
 
